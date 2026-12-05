@@ -350,6 +350,27 @@ select { font-family: inherit; cursor: pointer; }
 .qr-preview { max-width: 100%; max-height: 300px; border-radius: 10px; border: 1px solid var(--line); display: block; margin: 16px auto 0; }
 .sm-note { margin-top: 16px; }
 
+/* ========== 取证与编码扩展工具 ========== */
+.info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-top: 16px; }
+.info-card { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+.info-card span { display: block; font-size: 11px; color: var(--dim); margin-bottom: 6px; }
+.info-card b { font-family: var(--mono); font-size: 13px; color: var(--accent-2); word-break: break-all; }
+.result-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 12px; }
+.result-table th, .result-table td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+.result-table th { color: var(--dim); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: .5px; }
+.result-table td { font-family: var(--mono); color: var(--text); word-break: break-all; }
+.badge { display: inline-block; font-size: 11px; font-family: var(--mono); padding: 2px 9px; border-radius: 10px; }
+.badge.ok { background: rgba(0,229,176,.14); color: var(--accent); }
+.badge.warn { background: rgba(255,184,77,.14); color: var(--warn); }
+.badge.bad { background: rgba(255,92,122,.14); color: var(--danger); }
+.zw-mark { background: rgba(255,92,122,.22); border-bottom: 1px dashed var(--danger); color: var(--danger); }
+.img-preview { max-width: 100%; max-height: 320px; border-radius: 10px; border: 1px solid var(--line); display: block; margin: 16px auto 0; }
+.bar-row { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 12px; }
+.bar-row span:first-child { width: 92px; color: var(--muted); font-family: var(--mono); }
+.bar-track { flex: 1; height: 8px; background: var(--bg-soft); border-radius: 4px; overflow: hidden; }
+.bar-track i { display: block; height: 100%; background: var(--accent); }
+.bar-row b { width: 52px; text-align: right; font-family: var(--mono); color: var(--accent-2); }
+
 /* ========== 对称 / 非对称密码 ========== */
 .crypto-note {
   margin-top: 18px; font-size: 12px; color: var(--muted); line-height: 1.8;
@@ -487,7 +508,7 @@ select { font-family: inherit; cursor: pointer; }
       <h1 class="hero-title">让密码学学习<span class="accent">触手可及</span></h1>
       <p class="hero-desc">一个面向网络安全专业学生的 CTF 与密码学学习工具箱。<br>把课堂理论变成可交互、可练习、可验证的实战能力。</p>
       <div class="hero-stats">
-        <div class="stat"><strong data-count="18">0</strong><span>核心工具</span></div>
+        <div class="stat"><strong data-count="25">0</strong><span>核心工具</span></div>
         <div class="stat"><strong data-count="26">0</strong><span>凯撒爆破空间</span></div>
         <div class="stat"><strong data-count="100">0</strong><span>% 本地运算</span></div>
       </div>
@@ -518,7 +539,7 @@ select { font-family: inherit; cursor: pointer; }
     <aside class="sidebar">
       <div class="side-heading">
         <h2>工具集</h2>
-        <span class="side-count">18</span>
+        <span class="side-count">25</span>
       </div>
       <ul class="tool-list" id="toolList">
         <li class="tool-group">编码转换</li>
@@ -527,6 +548,9 @@ select { font-family: inherit; cursor: pointer; }
         <li><button class="tool-item" data-tool="hex"><span class="tool-icon">0x</span><span class="tool-label">Hex 十六进制</span></button></li>
         <li><button class="tool-item" data-tool="url"><span class="tool-icon">%</span><span class="tool-label">URL 编码</span></button></li>
         <li><button class="tool-item" data-tool="ascii"><span class="tool-icon">A</span><span class="tool-label">ASCII 转换</span></button></li>
+        <li><button class="tool-item" data-tool="imgbase64"><span class="tool-icon">🖼</span><span class="tool-label">图片 Base64 互转</span></button></li>
+        <li><button class="tool-item" data-tool="timestamp"><span class="tool-icon">⏱</span><span class="tool-label">时间戳转换</span></button></li>
+        <li><button class="tool-item" data-tool="encauto"><span class="tool-icon">◎</span><span class="tool-label">编码自动识别</span></button></li>
 
         <li class="tool-group">古典密码</li>
         <li><button class="tool-item" data-tool="caesar"><span class="tool-icon">C</span><span class="tool-label">凯撒密码</span></button></li>
@@ -548,6 +572,10 @@ select { font-family: inherit; cursor: pointer; }
         <li class="tool-group">取证与识别</li>
         <li><button class="tool-item" data-tool="hexview"><span class="tool-icon">◫</span><span class="tool-label">010 十六进制查看器</span></button></li>
         <li><button class="tool-item" data-tool="qrcode"><span class="tool-icon">▦</span><span class="tool-label">二维码识别</span></button></li>
+        <li><button class="tool-item" data-tool="steg"><span class="tool-icon">◈</span><span class="tool-label">图片隐写检测</span></button></li>
+        <li><button class="tool-item" data-tool="filehead"><span class="tool-icon">⌘</span><span class="tool-label">文件头识别 / 修复</span></button></li>
+        <li><button class="tool-item" data-tool="zipfake"><span class="tool-icon">▣</span><span class="tool-label">压缩包伪加密检测</span></button></li>
+        <li><button class="tool-item" data-tool="zerowidth"><span class="tool-icon">⋅</span><span class="tool-label">零宽字符检测</span></button></li>
       </ul>
 
       <div class="side-divider"></div>
@@ -555,7 +583,7 @@ select { font-family: inherit; cursor: pointer; }
         <h2>学习进度</h2>
       </div>
       <div class="progress-box">
-        <div class="progress-row"><span>已体验工具</span><strong id="usedCount">0 / 18</strong></div>
+        <div class="progress-row"><span>已体验工具</span><strong id="usedCount">0 / 25</strong></div>
         <div class="progress-bar"><i id="usedBar" style="width:0%"></i></div>
         <div class="progress-row"><span>测验得分</span><strong id="quizScore">--</strong></div>
         <div class="progress-bar"><i id="quizBar" style="width:0%"></i></div>
@@ -1156,6 +1184,205 @@ select { font-family: inherit; cursor: pointer; }
         <div class="crypto-note">二维码识别依赖浏览器原生 <b>BarcodeDetector API</b>（Edge / Chrome 支持）。若当前浏览器不支持，可尝试用 Chrome/Edge 打开，或把二维码内容手动输入工具箱进行解码分析。</div>
       </div>
 
+      <!-- 图片 Base64 互转 -->
+      <div class="panel" data-panel="imgbase64">
+        <div class="panel-head">
+          <div><h3>图片 Base64 互转</h3><p>图片与 Data URL / Base64 字符串互相转换，便于嵌入网页或传输。</p></div>
+          <span class="panel-tag">编码转换</span>
+        </div>
+        <div class="drop-zone" id="ibDrop" data-action="ib-pick">
+          <span class="dz-icon">🖼</span>
+          <div class="dz-text">点击选择图片，或将图片拖放到这里</div>
+          <div class="dz-hint">支持 PNG / JPG / WebP / GIF · 转换后自动生成 Data URL</div>
+        </div>
+        <input type="file" id="ibFile" accept="image/*" hidden />
+        <div class="panel-actions">
+          <button class="btn primary" data-action="ib-tob64">图片 → Base64</button>
+          <button class="btn" data-action="ib-toimg">Base64 → 图片</button>
+          <button class="btn ghost" data-action="ib-download">下载图片</button>
+          <button class="btn ghost" data-action="ib-clear">清空</button>
+        </div>
+        <div class="io-box" style="margin-top:16px"><label>Base64 / Data URL <span class="copy-btn" data-target="ib-text">复制</span></label><textarea id="ib-text" placeholder="粘贴 Data URL 或纯 Base64；或点击上方选择图片..."></textarea></div>
+        <div id="ibPreview"></div>
+        <div class="info-grid" id="ibInfo" hidden>
+          <div class="info-card"><span>MIME 类型</span><b id="ibMime">-</b></div>
+          <div class="info-card"><span>Base64 长度</span><b id="ibLen">-</b></div>
+        </div>
+        <div class="crypto-note">Data URL 格式为 <b>data:[mime];base64,[data]</b>。新工具会同时保留 MIME 信息，避免还原时丢失图片类型。<b>所有转换均在浏览器本地完成</b>。</div>
+      </div>
+
+      <!-- 时间戳转换 -->
+      <div class="panel" data-panel="timestamp">
+        <div class="panel-head">
+          <div><h3>时间戳转换</h3><p>Unix 时间戳（秒 / 毫秒）与可读日期时间互转，支持本地时区与 UTC。</p></div>
+          <span class="panel-tag">编码转换</span>
+        </div>
+        <div class="io-grid">
+          <div class="io-box"><label>Unix 时间戳（10 位秒 / 13 位毫秒）</label><input type="text" id="ts-input" placeholder="例如 1733404800 或 1733404800000" /></div>
+          <div class="io-box"><label>日期时间（本地）</label><input type="datetime-local" id="ts-date" step="1" /></div>
+        </div>
+        <div class="panel-actions">
+          <button class="btn primary" data-action="ts-ts2date">时间戳 → 日期</button>
+          <button class="btn" data-action="ts-date2ts">日期 → 时间戳</button>
+          <button class="btn accent-btn" data-action="ts-now">填入当前时间</button>
+          <button class="btn ghost" data-action="ts-clear">清空</button>
+        </div>
+        <div class="info-grid" id="tsResult" hidden>
+          <div class="info-card"><span>本地时间</span><b id="tsLocal">-</b></div>
+          <div class="info-card"><span>UTC 时间</span><b id="tsUtc">-</b></div>
+          <div class="info-card"><span>秒级时间戳</span><b id="tsSec">-</b></div>
+          <div class="info-card"><span>毫秒级时间戳</span><b id="tsMs">-</b></div>
+          <div class="info-card"><span>ISO 8601</span><b id="tsIso">-</b></div>
+          <div class="info-card"><span>时间差</span><b id="tsDiff">-</b></div>
+        </div>
+        <div class="crypto-note">Unix 时间戳是从 <b>1970-01-01 00:00:00 UTC</b> 起经过的秒数。10 位为秒、13 位为毫秒，工具会自动判断；转换过程中所有计算均在本机完成。</div>
+      </div>
+
+      <!-- 编码自动识别 -->
+      <div class="panel" data-panel="encauto">
+        <div class="panel-head">
+          <div><h3>编码自动识别</h3><p>对一段未知字符串进行多规则启发式检测，给出可能的编码/算法类型与置信度。</p></div>
+          <span class="panel-tag">编码转换</span>
+        </div>
+        <div class="io-grid">
+          <div class="io-box"><label>待识别内容</label><textarea id="ea-input" placeholder="粘贴任意字符串、密文、哈希值、编码片段..."></textarea></div>
+          <div class="io-box"><label>识别结果</label><textarea id="ea-output" readonly placeholder="点击识别后显示..."></textarea></div>
+        </div>
+        <div class="panel-actions">
+          <button class="btn primary" data-action="ea-run">自动识别</button>
+          <button class="btn ghost" data-action="ea-clear">清空</button>
+        </div>
+        <div class="detect-result" id="eaResult" hidden></div>
+        <div class="crypto-note">检测规则覆盖：<b>Base64 / Hex / Base32 / Base58 / URL / ASCII 数字 / Binary / Morse / JWT / 时间戳 / 常见哈希（MD5、SHA-1、SHA-256、SM3）</b>。多规则命中时按置信度排序，仅供参考。</div>
+      </div>
+
+      <!-- 图片隐写检测 -->
+      <div class="panel" data-panel="steg">
+        <div class="panel-head">
+          <div><h3>图片隐写检测</h3><p>对 PNG / BMP 图片做 LSB 最低有效位统计与卡方分析，并尝试提取隐藏文本。</p></div>
+          <span class="panel-tag">取证与识别</span>
+        </div>
+        <div class="drop-zone" id="stegDrop" data-action="steg-pick">
+          <span class="dz-icon">◈</span>
+          <div class="dz-text">点击选择图片，或将图片拖放到这里</div>
+          <div class="dz-hint">支持 PNG / BMP / WebP · 不上传，仅在本地 Canvas 分析</div>
+        </div>
+        <input type="file" id="stegFile" accept="image/*" hidden />
+        <div class="panel-actions">
+          <button class="btn primary" data-action="steg-run">开始隐写分析</button>
+          <button class="btn ghost" data-action="steg-clear">清空</button>
+        </div>
+        <div id="stegPreview"></div>
+        <div class="info-grid" id="stegStats" hidden>
+          <div class="info-card"><span>图片尺寸</span><b id="stegSize">-</b></div>
+          <div class="info-card"><span>可用 LSB 位数</span><b id="stegBits">-</b></div>
+          <div class="info-card"><span>LSB 0/1 比例</span><b id="stegRatio">-</b></div>
+          <div class="info-card"><span>卡方检验 p 值</span><b id="stegP">-</b></div>
+          <div class="info-card"><span>隐写可疑度</span><b id="stegLevel">-</b></div>
+        </div>
+        <div class="bar-row"><span>R 通道 LSB</span><div class="bar-track"><i id="stegBarR" style="width:0%"></i></div><b id="stegValR">-</b></div>
+        <div class="bar-row"><span>G 通道 LSB</span><div class="bar-track"><i id="stegBarG" style="width:0%"></i></div><b id="stegValG">-</b></div>
+        <div class="bar-row"><span>B 通道 LSB</span><div class="bar-track"><i id="stegBarB" style="width:0%"></i></div><b id="stegValB">-</b></div>
+        <div class="io-box" style="margin-top:16px"><label>提取的 LSB 隐藏文本（前 512 字节） <span class="copy-btn" data-target="steg-output">复制</span></label><textarea id="steg-output" readonly placeholder="分析结果将显示在这里..."></textarea></div>
+        <div class="crypto-note">原理：自然图像的 LSB 低位近似随机分布，而 LSB 隐写会把最低位替换为秘密信息，破坏统计规律。<b>卡方值越接近 1 越可疑</b>；检测结果为启发式判断，不能作为唯一证据。</div>
+      </div>
+
+      <!-- 文件头识别 / 修复 -->
+      <div class="panel" data-panel="filehead">
+        <div class="panel-head">
+          <div><h3>文件头识别 / 修复</h3><p>读取文件魔数判断真实类型，检测扩展名伪装，并可一键修复被破坏的文件头。</p></div>
+          <span class="panel-tag">取证与识别</span>
+        </div>
+        <div class="drop-zone" id="fheadDrop" data-action="fhead-pick">
+          <span class="dz-icon">⌘</span>
+          <div class="dz-text">点击选择文件，或将文件拖放到这里</div>
+          <div class="dz-hint">通过文件头魔数识别真实格式 · 文件仅在本地读取</div>
+        </div>
+        <input type="file" id="fheadFile" hidden />
+        <div class="control-row">
+          <div><label>目标格式（用于修复文件头）</label>
+            <select id="fheadTarget">
+              <option value="">自动（按扩展名猜测）</option>
+              <option value="png">PNG 图片</option>
+              <option value="jpg">JPEG 图片</option>
+              <option value="gif">GIF 图片</option>
+              <option value="pdf">PDF 文档</option>
+              <option value="zip">ZIP 压缩包</option>
+              <option value="gz">GZIP 压缩</option>
+              <option value="elf">ELF 可执行文件</option>
+              <option value="bmp">BMP 图片</option>
+              <option value="webp">WebP 图片</option>
+              <option value="mp4">MP4 视频</option>
+              <option value="mp3">MP3 音频</option>
+              <option value="sqlite">SQLite 数据库</option>
+            </select>
+          </div>
+        </div>
+        <div class="panel-actions">
+          <button class="btn primary" data-action="fhead-run">识别文件头</button>
+          <button class="btn accent-btn" data-action="fhead-fix">修复文件头并下载</button>
+          <button class="btn ghost" data-action="fhead-clear">清空</button>
+        </div>
+        <table class="result-table" id="fheadResult" hidden>
+          <thead><tr><th>项目</th><th>结果</th><th>状态</th></tr></thead>
+          <tbody id="fheadBody"></tbody>
+        </table>
+        <div class="info-grid" id="fheadHex" hidden>
+          <div class="info-card"><span>文件头 Hex</span><b id="fheadHexVal">-</b></div>
+          <div class="info-card"><span>ASCII 预览</span><b id="fheadAscii">-</b></div>
+        </div>
+        <div class="crypto-note">常见伪装：<b>把 EXE 改名为 JPG、把 ZIP 改名为 PNG</b>。工具对比魔数与扩展名是否一致，并在修复时把正确文件头写回，其余字节保持不变。</div>
+      </div>
+
+      <!-- 压缩包伪加密检测 -->
+      <div class="panel" data-panel="zipfake">
+        <div class="panel-head">
+          <div><h3>压缩包伪加密检测</h3><p>检查 ZIP 本地文件头与中央目录的加密标志位，识别并修复「伪加密」压缩包。</p></div>
+          <span class="panel-tag">取证与识别</span>
+        </div>
+        <div class="drop-zone" id="zfDrop" data-action="zf-pick">
+          <span class="dz-icon">▣</span>
+          <div class="dz-text">点击选择 ZIP 文件，或将文件拖放到这里</div>
+          <div class="dz-hint">解析 local header / central directory 标志位 · 在本地完成</div>
+        </div>
+        <input type="file" id="zfFile" accept=".zip,application/zip" hidden />
+        <div class="panel-actions">
+          <button class="btn primary" data-action="zf-run">检测伪加密</button>
+          <button class="btn accent-btn" data-action="zf-fix">修复并下载 ZIP</button>
+          <button class="btn ghost" data-action="zf-clear">清空</button>
+        </div>
+        <table class="result-table" id="zfResult" hidden>
+          <thead><tr><th>文件条目</th><th>本地标志</th><th>中央目录标志</th><th>判定</th></tr></thead>
+          <tbody id="zfBody"></tbody>
+        </table>
+        <div class="info-grid" id="zfSummary" hidden>
+          <div class="info-card"><span>条目总数</span><b id="zfCount">-</b></div>
+          <div class="info-card"><span>疑似伪加密</span><b id="zfFake">-</b></div>
+          <div class="info-card"><span>整体判定</span><b id="zfVerdict">-</b></div>
+        </div>
+        <div class="crypto-note">伪加密：把 ZIP 中央目录或本地文件头的 <b>通用标志位第 0 位（加密位）</b>人为置 1，但数据并未真正加密，导致解压软件提示输入密码。修复即把该位清零。</div>
+      </div>
+
+      <!-- 零宽字符检测 -->
+      <div class="panel" data-panel="zerowidth">
+        <div class="panel-head">
+          <div><h3>零宽字符检测</h3><p>找出文本中隐藏的零宽字符（ZWSP/ZWNJ/ZWJ/BOM 等），可视化并一键清除。</p></div>
+          <span class="panel-tag">取证与识别</span>
+        </div>
+        <div class="io-grid">
+          <div class="io-box"><label>原始文本</label><textarea id="zw-input" placeholder="粘贴可能包含零宽字符的文本..."></textarea></div>
+          <div class="io-box"><label>清除后的文本 <span class="copy-btn" data-target="zw-clean">复制</span></label><textarea id="zw-clean" readonly placeholder="清除结果将显示在这里..."></textarea></div>
+        </div>
+        <div class="panel-actions">
+          <button class="btn primary" data-action="zw-run">检测并清除</button>
+          <button class="btn ghost" data-action="zw-visual">可视化显示</button>
+          <button class="btn ghost" data-action="zw-clear">清空</button>
+        </div>
+        <div class="detect-result" id="zwResult" hidden></div>
+        <div class="io-box" style="margin-top:16px"><label>可视化（红色高亮为零宽字符）</label><div id="zwVisual" style="min-height:60px;padding:12px;border:1px solid var(--line);border-radius:8px;font-family:var(--mono);font-size:13px;line-height:1.9;word-break:break-all;background:var(--bg-soft)"></div></div>
+        <div class="crypto-note">常见隐藏字符：<b>U+200B 零宽空格、U+200C 零宽不连字、U+200D 零宽连字、U+FEFF BOM、U+2060 字接符、U+00AD 软连字符</b>。它们不可见却可被用于水印、隐写或绕过文本过滤。</div>
+      </div>
+
       <!-- 练习平台 -->
       <div class="panel" data-panel="practice">
         <div class="panel-head">
@@ -1363,7 +1590,10 @@ select { font-family: inherit; cursor: pointer; }
     "对称加密": "symmetric", "非对称加密": "asymmetric", "密码强度": "password",
     "010 十六进制查看器": "hexview", "十六进制查看器": "hexview", "栅栏密码": "railfence",
     "Base32/58": "base32", "维吉尼亚": "vigenere", "国密 SM 系列": "sm",
-    "哈希自动识别": "hashdetect", "文件哈希校验": "filehash", "二维码识别": "qrcode"
+    "哈希自动识别": "hashdetect", "文件哈希校验": "filehash", "二维码识别": "qrcode",
+    "图片 Base64 互转": "imgbase64", "时间戳转换": "timestamp", "编码自动识别": "encauto",
+    "图片隐写检测": "steg", "文件头识别 / 修复": "filehead", "文件头识别/修复": "filehead",
+    "压缩包伪加密检测": "zipfake", "零宽字符检测": "zerowidth"
   };
   function recordAction(tool, detail) {
     const hist = load(STORE.history, []);
@@ -1395,8 +1625,8 @@ select { font-family: inherit; cursor: pointer; }
 
   function renderProgress() {
     const used = load(STORE.used, []);
-    $("#usedCount").textContent = used.length + " / 18";
-    $("#usedBar").style.width = (used.length / 18 * 100) + "%";
+    $("#usedCount").textContent = used.length + " / 25";
+    $("#usedBar").style.width = (used.length / 25 * 100) + "%";
     const quiz = load(STORE.quiz, null);
     if (quiz) {
       $("#quizScore").textContent = quiz.score + " / " + quiz.total;
@@ -1667,6 +1897,151 @@ select { font-family: inherit; cursor: pointer; }
 
     return { rules, score, level, color, advice };
   }
+
+  /* ============================================================
+   * 扩展工具函数：图片 / 时间 / 编码识别 / 隐写 / 文件头 / ZIP / 零宽
+   * ============================================================ */
+  function downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1200);
+  }
+  function pad2(n) { return String(n).padStart(2, "0"); }
+  function fmtLocal(d) {
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()) + " " +
+      pad2(d.getHours()) + ":" + pad2(d.getMinutes()) + ":" + pad2(d.getSeconds());
+  }
+  function fmtUtc(d) {
+    return d.getUTCFullYear() + "-" + pad2(d.getUTCMonth() + 1) + "-" + pad2(d.getUTCDate()) + " " +
+      pad2(d.getUTCHours()) + ":" + pad2(d.getUTCMinutes()) + ":" + pad2(d.getUTCSeconds()) + " UTC";
+  }
+  function erf(x) {
+    const sign = x < 0 ? -1 : 1; x = Math.abs(x);
+    const t = 1 / (1 + 0.3275911 * x);
+    const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+    return sign * y;
+  }
+  function normalP(z) { return 0.5 * (1 + erf(z / Math.SQRT2)); }
+  function chiSquareP(chi, df) {
+    if (!df || !isFinite(chi)) return 1;
+    const z = (Math.pow(chi / df, 1 / 3) - (1 - 2 / (9 * df))) / Math.sqrt(2 / (9 * df));
+    return Math.max(0, Math.min(1, 1 - normalP(z)));
+  }
+
+  function detectEncoding(v) {
+    const s = v.trim();
+    const out = [];
+    if (!s) return [{ name: "空内容", note: "请输入待识别内容", confidence: "low" }];
+    const push = (name, note, confidence) => out.push({ name, note, confidence });
+    const isTimestamp = /^-?\d{9,13}$/.test(s);
+    if (/^[01\s]+$/.test(s) && s.replace(/\s/g, "").length >= 8)
+      push("Binary 二进制", "仅含 0/1，共 " + s.replace(/\s/g, "").length + " 位，每 8 位可转一个字符", "high");
+    if (isTimestamp)
+      push("Unix 时间戳", "10 位为秒、13 位为毫秒的整数", "high");
+    if (/^[0-9a-fA-F]+$/.test(s) && !(isTimestamp && /^\d+$/.test(s))) {
+      const n = s.length;
+      let label = "Hex 十六进制";
+      if (n === 32) label = "Hex / MD5";
+      else if (n === 40) label = "Hex / SHA-1";
+      else if (n === 64) label = "Hex / SHA-256 / SM3";
+      else if (n === 128) label = "Hex / SHA-512";
+      push(label, "长度 " + n + " 位十六进制字符", n % 2 === 0 ? "high" : "low");
+    }
+    const isB32 = /^[A-Z2-7]+={0,6}$/.test(s) && s.length >= 8;
+    if (isB32)
+      push("Base32", "仅含 A-Z2-7，符合 RFC 4648 Base32", /^[A-Z2-7]+$/.test(s) ? "high" : "medium");
+    if (/^[A-Za-z0-9+/]+={0,2}$/.test(s) && s.length % 4 === 0)
+      push("Base64", "字符集与长度（4 的倍数）符合 Base64 特征", isB32 ? "medium" : "high");
+    if (/^[1-9A-HJ-NP-Za-km-z]+$/.test(s) && s.length >= 8)
+      push("Base58", "不含 0/O/I/l，符合 Bitcoin Base58", "medium");
+    if (/%[0-9a-fA-F]{2}/.test(s))
+      push("URL 编码", "包含 %XX 转义序列", "high");
+    if (/^[\.\-\/ ]+$/.test(s) && s.replace(/[\/\s]/g, "").length >= 2)
+      push("Morse 摩斯码", "仅含点、划、斜杠与空格", "high");
+    if (/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(s))
+      push("JWT Token", "三段式 base64url 结构（Header.Payload.Signature）", "high");
+    if (/^[0-9 ,]+$/.test(s) && s.split(/[\s,]+/).every(x => +x >= 32 && +x <= 126))
+      push("ASCII 数字序列", "空格/逗号分隔的十进制 ASCII 码", "medium");
+    if (/<[a-z][\s\S]*>/i.test(s)) push("HTML / XML", "包含尖括号标签", "medium");
+    if (/^(\{|\[)[\s\S]*(\}|\])$/.test(s)) { try { JSON.parse(s); push("JSON", "可被 JSON.parse 正常解析", "high"); } catch (e) {} }
+    if (/^[\u4e00-\u9fa5]/.test(s)) push("UTF-8 中文文本", "包含中文字符，非编码密文", "medium");
+    const rank = { high: 0, medium: 1, low: 2 };
+    out.sort((a, b) => rank[a.confidence] - rank[b.confidence]);
+    return out.length ? out : [{ name: "普通文本 / 未知编码", note: "未匹配到已知编码特征，可能是明文或自定义格式", confidence: "low" }];
+  }
+
+  const MAGIC_TABLE = [
+    { name: "PNG 图片", ext: "png", sig: [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A] },
+    { name: "JPEG 图片", ext: "jpg", sig: [0xFF, 0xD8, 0xFF] },
+    { name: "GIF 图片", ext: "gif", sig: [0x47, 0x49, 0x46, 0x38] },
+    { name: "BMP 图片", ext: "bmp", sig: [0x42, 0x4D] },
+    { name: "PDF 文档", ext: "pdf", sig: [0x25, 0x50, 0x44, 0x46] },
+    { name: "ZIP 压缩包", ext: "zip", sig: [0x50, 0x4B, 0x03, 0x04] },
+    { name: "ZIP 空压缩包", ext: "zip", sig: [0x50, 0x4B, 0x05, 0x06] },
+    { name: "GZIP 压缩", ext: "gz", sig: [0x1F, 0x8B] },
+    { name: "RAR 压缩包", ext: "rar", sig: [0x52, 0x61, 0x72, 0x21] },
+    { name: "7-Zip 压缩包", ext: "7z", sig: [0x37, 0x7A, 0xBC, 0xAF, 0x27, 0x1C] },
+    { name: "ELF 可执行文件", ext: "elf", sig: [0x7F, 0x45, 0x4C, 0x46] },
+    { name: "PE / DOS 可执行文件", ext: "exe", sig: [0x4D, 0x5A] },
+    { name: "SQLite 数据库", ext: "sqlite", sig: [0x53, 0x51, 0x4C, 0x69, 0x74, 0x65, 0x20, 0x66, 0x6F, 0x72, 0x6D, 0x61, 0x74, 0x20, 0x33, 0x00] },
+    { name: "WebP 图片", ext: "webp", sig: [0x52, 0x49, 0x46, 0x46, null, null, null, null, 0x57, 0x45, 0x42, 0x50] },
+    { name: "WAV 音频", ext: "wav", sig: [0x52, 0x49, 0x46, 0x46, null, null, null, null, 0x57, 0x41, 0x56, 0x45] },
+    { name: "MP3 音频", ext: "mp3", sig: [0x49, 0x44, 0x33] },
+    { name: "MP4 视频", ext: "mp4", sig: [0x00, 0x00, 0x00, null, 0x66, 0x74, 0x79, 0x70] },
+    { name: "Class 字节码", ext: "class", sig: [0xCA, 0xFE, 0xBA, 0xBE] }
+  ];
+  function matchMagic(data) {
+    for (const m of MAGIC_TABLE) {
+      if (data.length < m.sig.length) continue;
+      let ok = true;
+      for (let i = 0; i < m.sig.length; i++) {
+        if (m.sig[i] !== null && data[i] !== m.sig[i]) { ok = false; break; }
+      }
+      if (ok) return m;
+    }
+    return null;
+  }
+
+  function parseZipFlags(data) {
+    const dv = new DataView(data.buffer, data.byteOffset, data.byteLength);
+    let eocd = -1;
+    for (let i = data.length - 22; i >= 0; i--) {
+      if (dv.getUint32(i, true) === 0x06054B50) { eocd = i; break; }
+    }
+    if (eocd < 0) return null;
+    const count = dv.getUint16(eocd + 10, true);
+    let pos = dv.getUint32(eocd + 16, true);
+    const entries = [];
+    for (let i = 0; i < count && pos + 46 <= data.length; i++) {
+      if (dv.getUint32(pos, true) !== 0x02014B50) break;
+      const cflag = dv.getUint16(pos + 8, true);
+      const method = dv.getUint16(pos + 10, true);
+      const nameLen = dv.getUint16(pos + 28, true);
+      const extraLen = dv.getUint16(pos + 30, true);
+      const commentLen = dv.getUint16(pos + 32, true);
+      const lhoff = dv.getUint32(pos + 42, true);
+      let name = "条目 " + (i + 1);
+      try { name = new TextDecoder().decode(data.subarray(pos + 46, pos + 46 + nameLen)); } catch (e) {}
+      let lflag = null;
+      if (lhoff + 30 <= data.length && dv.getUint32(lhoff, true) === 0x04034B50)
+        lflag = dv.getUint16(lhoff + 6, true);
+      entries.push({ name, cflag, lflag, method, centralOffset: pos + 8, localOffset: lflag === null ? -1 : lhoff + 6 });
+      pos += 46 + nameLen + extraLen + commentLen;
+    }
+    return entries;
+  }
+
+  const ZW_CHARS = [
+    { ch: "\u200B", name: "U+200B 零宽空格" },
+    { ch: "\u200C", name: "U+200C 零宽不连字" },
+    { ch: "\u200D", name: "U+200D 零宽连字" },
+    { ch: "\uFEFF", name: "U+FEFF 字节序标记" },
+    { ch: "\u2060", name: "U+2060 字接符" },
+    { ch: "\u00AD", name: "U+00AD 软连字符" },
+    { ch: "\u180E", name: "U+180E 蒙古元音分隔符" }
+  ];
 
   /* ============================================================
    * 事件绑定：各工具按钮
@@ -2119,6 +2494,299 @@ select { font-family: inherit; cursor: pointer; }
       $("#qrFile").value = ""; $("#qrPreview").innerHTML = ""; setText("qr-output", "");
     }
 
+    /* --- 图片 Base64 互转 --- */
+    if (action === "ib-pick") $("#ibFile").click();
+    if (action === "ib-tob64") {
+      const file = $("#ibFile").files[0];
+      if (!file) return toast("请先选择图片");
+      try {
+        const url = await new Promise((resolve, reject) => {
+          const r = new FileReader(); r.onload = () => resolve(r.result); r.onerror = reject; r.readAsDataURL(file);
+        });
+        setText("ib-text", url);
+        const mime = url.slice(5, url.indexOf(";"));
+        $("#ibInfo").hidden = false;
+        setText("ibMime", mime); setText("ibLen", url.split(",")[1].length + " 字符");
+        $("#ibPreview").innerHTML = `<img class="img-preview" src="${url}" alt="图片预览" />`;
+        window._ibDataUrl = url;
+        recordAction("图片 Base64 互转", file.name);
+        toast("已转换为 Base64");
+      } catch (err) { toast("转换失败：" + err.message); }
+    }
+    if (action === "ib-toimg") {
+      let v = getText("ib-text").trim();
+      if (!v) return toast("请先粘贴 Base64 / Data URL");
+      if (!v.startsWith("data:")) v = "data:image/png;base64," + v.replace(/\s/g, "");
+      try {
+        const img = new Image();
+        await new Promise((resolve, reject) => { img.onload = resolve; img.onerror = reject; img.src = v; });
+        window._ibDataUrl = v;
+        $("#ibPreview").innerHTML = `<img class="img-preview" src="${v}" alt="还原预览" />`;
+        $("#ibInfo").hidden = false;
+        setText("ibMime", v.slice(5, v.indexOf(";")));
+        setText("ibLen", v.split(",")[1].length + " 字符");
+        recordAction("图片 Base64 互转", "Base64 还原图片");
+        toast("Base64 已还原为图片");
+      } catch (err) { toast("还原失败：请检查 Base64 是否完整"); }
+    }
+    if (action === "ib-download") {
+      let url = window._ibDataUrl || getText("ib-text").trim();
+      if (!url) return toast("暂无可下载的图片");
+      if (!url.startsWith("data:")) url = "data:image/png;base64," + url.replace(/\s/g, "");
+      try {
+        const mime = url.slice(5, url.indexOf(";"));
+        const binary = atob(url.split(",")[1]);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        const ext = mime.split("/")[1] || "png";
+        downloadBlob(new Blob([bytes], { type: mime }), "image." + ext);
+        toast("图片已下载");
+      } catch (err) { toast("下载失败：无效的 Base64 数据"); }
+    }
+    if (action === "ib-clear") {
+      $("#ibFile").value = ""; setText("ib-text", ""); $("#ibPreview").innerHTML = "";
+      $("#ibInfo").hidden = true; window._ibDataUrl = null;
+      $("#ibDrop").querySelector(".dz-text").textContent = "点击选择图片，或将图片拖放到这里";
+    }
+
+    /* --- 时间戳转换 --- */
+    if (action === "ts-ts2date") {
+      let v = getText("ts-input").trim();
+      if (!v) return toast("请输入时间戳");
+      if (/^\d+$/.test(v)) v = v.length <= 10 ? (+v) * 1000 : +v;
+      const d = new Date(v);
+      if (isNaN(d.getTime())) return toast("无效的时间戳");
+      const now = Date.now();
+      $("#tsResult").hidden = false;
+      setText("tsLocal", fmtLocal(d)); setText("tsUtc", fmtUtc(d));
+      setText("tsSec", String(Math.floor(d.getTime() / 1000)));
+      setText("tsMs", String(d.getTime())); setText("tsIso", d.toISOString());
+      setText("tsDiff", ((d.getTime() - now) / 1000).toFixed(0) + " 秒（相对现在）");
+      const local = new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 19);
+      setText("ts-date", local);
+      recordAction("时间戳转换", String(v));
+    }
+    if (action === "ts-date2ts") {
+      const v = getText("ts-date");
+      if (!v) return toast("请选择日期时间");
+      const ms = new Date(v).getTime();
+      if (isNaN(ms)) return toast("无效的日期时间");
+      $("#tsResult").hidden = false;
+      setText("ts-input", String(Math.floor(ms / 1000)));
+      setText("tsLocal", fmtLocal(new Date(ms))); setText("tsUtc", fmtUtc(new Date(ms)));
+      setText("tsSec", String(Math.floor(ms / 1000))); setText("tsMs", String(ms));
+      setText("tsIso", new Date(ms).toISOString()); setText("tsDiff", "0 秒（以输入为准）");
+      recordAction("时间戳转换", v);
+    }
+    if (action === "ts-now") {
+      const ms = Date.now();
+      setText("ts-input", String(Math.floor(ms / 1000)));
+      $("#tsResult").hidden = false;
+      setText("tsLocal", fmtLocal(new Date(ms))); setText("tsUtc", fmtUtc(new Date(ms)));
+      setText("tsSec", String(Math.floor(ms / 1000))); setText("tsMs", String(ms));
+      setText("tsIso", new Date(ms).toISOString()); setText("tsDiff", "现在");
+      setText("ts-date", new Date(ms - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 19));
+      recordAction("时间戳转换", "当前时间");
+    }
+    if (action === "ts-clear") {
+      setText("ts-input", ""); setText("ts-date", ""); $("#tsResult").hidden = true;
+    }
+
+    /* --- 编码自动识别 --- */
+    if (action === "ea-run") {
+      const v = getText("ea-input");
+      if (!v.trim()) return toast("请输入待识别内容");
+      const res = detectEncoding(v);
+      const box = $("#eaResult");
+      box.hidden = false;
+      box.innerHTML = res.map(r =>
+        `<div class="detect-chip ${r.confidence === "low" ? "low" : ""}"><b>${escapeHtml(r.name)}</b><span>${r.confidence === "high" ? "高置信" : r.confidence === "medium" ? "中等置信" : "低置信"}</span></div>`
+      ).join("") + `<div class="crypto-note">${escapeHtml(res.map(r => r.note).join("；"))}</div>`;
+      setText("ea-output", res.map(r => r.name + "（" + (r.confidence === "high" ? "高" : r.confidence === "medium" ? "中" : "低") + "）").join("\n"));
+      recordAction("编码自动识别", v.slice(0, 40));
+      toast("识别完成，共 " + res.length + " 种可能");
+    }
+    if (action === "ea-clear") { setText("ea-input", ""); setText("ea-output", ""); $("#eaResult").hidden = true; }
+
+    /* --- 图片隐写检测 --- */
+    if (action === "steg-pick") $("#stegFile").click();
+    if (action === "steg-run") {
+      const file = $("#stegFile").files[0];
+      if (!file) return toast("请先选择图片");
+      try {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        await new Promise((resolve, reject) => { img.onload = resolve; img.onerror = reject; img.src = url; });
+        $("#stegPreview").innerHTML = `<img class="img-preview" src="${url}" alt="待分析图片" />`;
+        const canvas = document.createElement("canvas");
+        canvas.width = img.naturalWidth; canvas.height = img.naturalHeight;
+        const ctx = canvas.getContext("2d", { willReadFrequently: true });
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        const d = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        const chans = [{ one: 0, total: 0, freq: new Array(256).fill(0) }, { one: 0, total: 0, freq: new Array(256).fill(0) }, { one: 0, total: 0, freq: new Array(256).fill(0) }];
+        const bits = [];
+        for (let i = 0; i < d.length; i += 4) {
+          for (let c = 0; c < 3; c++) {
+            const val = d[i + c]; const bit = val & 1;
+            chans[c].one += bit; chans[c].total++; chans[c].freq[val]++;
+            if (bits.length < 512 * 8) bits.push(bit);
+          }
+        }
+        let chi = 0, df = 0;
+        chans.forEach(ch => {
+          for (let k = 0; k < 128; k++) {
+            const a = ch.freq[2 * k], b = ch.freq[2 * k + 1];
+            if (a + b > 4) { const exp = (a + b) / 2; chi += (a - exp) ** 2 / exp + (b - exp) ** 2 / exp; df++; }
+          }
+        });
+        const p = chiSquareP(chi, df);
+        const totalBits = chans[0].total + chans[1].total + chans[2].total;
+        const ones = chans[0].one + chans[1].one + chans[2].one;
+        const ratio = ones / totalBits;
+        let text = "";
+        for (let i = 0; i + 7 < bits.length; i += 8) {
+          let byte = 0; for (let j = 0; j < 8; j++) byte = (byte << 1) | bits[i + j];
+          if (byte >= 32 && byte <= 126) text += String.fromCharCode(byte);
+        }
+        $("#stegStats").hidden = false;
+        setText("stegSize", canvas.width + " × " + canvas.height);
+        setText("stegBits", totalBits.toLocaleString());
+        setText("stegRatio", (ratio * 100).toFixed(2) + "% / " + ((1 - ratio) * 100).toFixed(2) + "%");
+        setText("stegP", p.toFixed(4));
+        const suspicious = p > 0.99 ? "高（疑似 LSB 隐写）" : p > 0.9 ? "中" : "低（接近自然分布）";
+        setText("stegLevel", suspicious);
+        ["R", "G", "B"].forEach((label, i) => {
+          const r = chans[i].one / chans[i].total;
+          $("#stegBar" + label).style.width = (r * 100).toFixed(1) + "%";
+          setText("stegVal" + label, (r * 100).toFixed(1) + "%");
+        });
+        setText("steg-output", text || "未提取到可读的 LSB 文本（可能无隐藏信息，或采用其他嵌入方式）");
+        recordAction("图片隐写检测", file.name);
+        toast("隐写分析完成");
+      } catch (err) { toast("分析失败：" + err.message); }
+    }
+    if (action === "steg-clear") {
+      $("#stegFile").value = ""; $("#stegPreview").innerHTML = ""; $("#stegStats").hidden = true;
+      setText("steg-output", "");
+    }
+
+    /* --- 文件头识别 / 修复 --- */
+    if (action === "fhead-pick") $("#fheadFile").click();
+    if (action === "fhead-run") {
+      const file = $("#fheadFile").files[0];
+      if (!file) return toast("请先选择文件");
+      try {
+        const data = new Uint8Array(await file.arrayBuffer());
+        window._fheadData = data;
+        const match = matchMagic(data);
+        const ext = file.name.includes(".") ? file.name.split(".").pop().toLowerCase() : "(无扩展名)";
+        const hex = Array.from(data.subarray(0, 16)).map(b => b.toString(16).padStart(2, "0").toUpperCase()).join(" ");
+        const ascii = Array.from(data.subarray(0, 16)).map(b => b >= 32 && b <= 126 ? String.fromCharCode(b) : ".").join("");
+        const ok = match ? (ext === match.ext || (match.ext === "jpg" && /jpe?g/.test(ext))) : false;
+        $("#fheadResult").hidden = false; $("#fheadHex").hidden = false;
+        $("#fheadBody").innerHTML = [
+          ["文件名", file.name, ""],
+          ["扩展名", ext, ""],
+          ["真实类型", match ? match.name : "未知格式", match ? "ok" : "warn"],
+          ["扩展名匹配", match ? (ok ? "一致" : "不一致（疑似伪装）") : "无法判断", ok ? "ok" : "bad"],
+          ["文件大小", file.size.toLocaleString() + " 字节", ""]
+        ].map(([k, v, s]) => `<tr><td>${escapeHtml(k)}</td><td>${escapeHtml(v)}</td><td>${s ? `<span class="badge ${s}">${s === "ok" ? "✓" : s === "bad" ? "✗" : "!"}</span>` : ""}</td></tr>`).join("");
+        setText("fheadHexVal", hex); setText("fheadAscii", ascii);
+        recordAction("文件头识别 / 修复", file.name);
+        toast("文件头识别完成");
+      } catch (err) { toast("读取失败：" + err.message); }
+    }
+    if (action === "fhead-fix") {
+      const data = window._fheadData;
+      if (!data) return toast("请先识别文件头");
+      const target = getText("fheadTarget") || (($("#fheadFile").files[0] || {}).name || "").split(".").pop().toLowerCase();
+      const m = MAGIC_TABLE.find(x => x.ext === target);
+      if (!m) return toast("无法识别目标格式，请手动选择");
+      const fixed = new Uint8Array(data);
+      m.sig.forEach((b, i) => { if (b !== null && i < fixed.length) fixed[i] = b; });
+      const name = ($("#fheadFile").files[0] || { name: "fixed.bin" }).name;
+      downloadBlob(new Blob([fixed], { type: "application/octet-stream" }), "fixed-" + name);
+      recordAction("文件头识别 / 修复", "修复为 " + target);
+      toast("已修复文件头并下载");
+    }
+    if (action === "fhead-clear") {
+      $("#fheadFile").value = ""; $("#fheadResult").hidden = true; $("#fheadHex").hidden = true;
+      setText("fheadTarget", ""); window._fheadData = null;
+    }
+
+    /* --- 压缩包伪加密检测 --- */
+    if (action === "zf-pick") $("#zfFile").click();
+    if (action === "zf-run") {
+      const file = $("#zfFile").files[0];
+      if (!file) return toast("请先选择 ZIP 文件");
+      try {
+        const data = new Uint8Array(await file.arrayBuffer());
+        const entries = parseZipFlags(data);
+        if (!entries) return toast("不是有效的 ZIP 文件（未找到中央目录）");
+        window._zfData = data; window._zfEntries = entries;
+        let fake = 0;
+        $("#zfBody").innerHTML = entries.map(e => {
+          const c = !!(e.cflag & 1), l = e.lflag !== null && !!(e.lflag & 1);
+          const suspect = c !== l || (c && e.method === 0);
+          if (suspect) fake++;
+          return `<tr><td>${escapeHtml(e.name)}</td><td>${e.lflag === null ? "缺失" : (l ? "加密" : "未加密")}</td><td>${c ? "加密" : "未加密"}</td><td><span class="badge ${suspect ? "bad" : "ok"}">${suspect ? "疑似伪加密" : "正常"}</span></td></tr>`;
+        }).join("");
+        $("#zfResult").hidden = false; $("#zfSummary").hidden = false;
+        setText("zfCount", String(entries.length)); setText("zfFake", String(fake));
+        setText("zfVerdict", fake ? "发现 " + fake + " 处异常" : "未发现伪加密");
+        recordAction("压缩包伪加密检测", file.name);
+        toast(fake ? `发现 ${fake} 处疑似伪加密` : "未发现伪加密");
+      } catch (err) { toast("检测失败：" + err.message); }
+    }
+    if (action === "zf-fix") {
+      if (!window._zfData || !window._zfEntries) return toast("请先检测压缩包");
+      const data = new Uint8Array(window._zfData);
+      const dv = new DataView(data.buffer, data.byteOffset, data.byteLength);
+      window._zfEntries.forEach(e => {
+        dv.setUint16(e.centralOffset, dv.getUint16(e.centralOffset, true) & ~1, true);
+        if (e.localOffset >= 0) dv.setUint16(e.localOffset, dv.getUint16(e.localOffset, true) & ~1, true);
+      });
+      const name = ($("#zfFile").files[0] || { name: "fixed.zip" }).name;
+      downloadBlob(new Blob([data], { type: "application/zip" }), "unlocked-" + name);
+      recordAction("压缩包伪加密检测", "修复伪加密");
+      toast("已清除加密标志并下载");
+    }
+    if (action === "zf-clear") {
+      $("#zfFile").value = ""; $("#zfResult").hidden = true; $("#zfSummary").hidden = true;
+      window._zfData = null; window._zfEntries = null;
+    }
+
+    /* --- 零宽字符检测 --- */
+    if (action === "zw-run" || action === "zw-visual") {
+      const v = getText("zw-input");
+      if (!v) return toast("请输入文本");
+      const counts = {};
+      let cleaned = "";
+      for (const ch of v) {
+        const hit = ZW_CHARS.find(z => z.ch === ch);
+        if (hit) counts[hit.name] = (counts[hit.name] || 0) + 1;
+        else cleaned += ch;
+      }
+      setText("zw-clean", cleaned);
+      const total = Object.values(counts).reduce((a, b) => a + b, 0);
+      const box = $("#zwResult");
+      box.hidden = false;
+      if (!total) {
+        box.innerHTML = `<div class="detect-chip">✓ 未检测到零宽字符</div>`;
+      } else {
+        box.innerHTML = `<div class="detect-chip low"><b>发现 ${total} 个零宽字符</b></div>` +
+          Object.entries(counts).map(([name, n]) => `<div class="detect-chip"><b>${escapeHtml(name)}</b><span>× ${n}</span></div>`).join("");
+      }
+      $("#zwVisual").innerHTML = Array.from(v).map(ch => {
+        const hit = ZW_CHARS.find(z => z.ch === ch);
+        return hit ? `<span class="zw-mark" title="${escapeHtml(hit.name)}">${escapeHtml(hit.name.replace("U+", "U+"))}</span>` : escapeHtml(ch);
+      }).join("");
+      if (action === "zw-run") { recordAction("零宽字符检测", "发现 " + total + " 个"); toast(total ? `发现 ${total} 个零宽字符` : "未发现零宽字符"); }
+    }
+    if (action === "zw-clear") {
+      setText("zw-input", ""); setText("zw-clean", ""); $("#zwResult").hidden = true; $("#zwVisual").innerHTML = "";
+    }
+
     /* --- 测验 --- */
     if (action === "quiz-restart") startQuiz();
   });
@@ -2135,7 +2803,8 @@ select { font-family: inherit; cursor: pointer; }
   });
 
   /* 文件拖放 */
-  [["fhDrop", "fhFile"], ["qrDrop", "qrFile"]].forEach(([zoneId, inputId]) => {
+  [["fhDrop", "fhFile"], ["qrDrop", "qrFile"], ["ibDrop", "ibFile"], ["stegDrop", "stegFile"],
+   ["fheadDrop", "fheadFile"], ["zfDrop", "zfFile"]].forEach(([zoneId, inputId]) => {
     const zone = $("#" + zoneId), input = $("#" + inputId);
     if (!zone) return;
     zone.addEventListener("dragover", e => { e.preventDefault(); zone.classList.add("dragover"); });
