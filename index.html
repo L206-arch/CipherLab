@@ -440,6 +440,34 @@ select { font-family: inherit; cursor: pointer; }
 .about-card li span { color: var(--dim); }
 .about-card li strong { color: var(--text); text-align: right; }
 
+/* ========== 知识体系图 ========== */
+.km-toolbar { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; margin-bottom: 16px; }
+.km-toolbar .btn { padding: 7px 14px; font-size: 12px; }
+.km-legend { display: flex; gap: 16px; flex-wrap: wrap; margin-left: auto; font-size: 11px; color: var(--muted); }
+.km-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+.km-canvas { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 12px; padding: 8px; overflow-x: auto; }
+.km-svg { width: 100%; min-width: 880px; height: auto; display: block; }
+.km-node { cursor: pointer; }
+.km-node .km-box { transition: .18s; }
+.km-node:hover .km-box { filter: brightness(1.35); }
+.km-node.km-dim { opacity: .2; pointer-events: none; }
+.km-link { fill: none; stroke-width: 1.6; opacity: .55; transition: .18s; }
+.km-link.hot { opacity: 1; stroke-width: 2.6; }
+.km-detail { background: var(--bg-soft); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 10px; padding: 16px 18px; margin-top: 18px; }
+.km-detail h4 { font-size: 15px; margin-bottom: 6px; }
+.km-detail p { font-size: 13px; color: var(--muted); line-height: 1.75; }
+.km-detail-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.km-chip { font-size: 11px; font-family: var(--mono); color: var(--accent-2); background: rgba(0,184,255,.08); border: 1px solid rgba(0,184,255,.25); border-radius: 6px; padding: 4px 9px; }
+.km-path { display: grid; grid-template-columns: repeat(auto-fit, minmax(168px, 1fr)); gap: 10px; margin-top: 18px; }
+.km-step { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; cursor: pointer; transition: .18s; }
+.km-step:hover { border-color: var(--accent); transform: translateY(-2px); }
+.km-step-no { font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: 1px; }
+.km-step h5 { font-size: 13px; margin: 6px 0 5px; }
+.km-step p { font-size: 11px; color: var(--dim); line-height: 1.55; }
+.km-summary { display: flex; gap: 22px; flex-wrap: wrap; margin-bottom: 16px; }
+.km-summary div { font-size: 12px; color: var(--muted); }
+.km-summary b { display: block; font-family: var(--mono); font-size: 22px; color: var(--accent); line-height: 1.3; }
+
 /* ========== 页脚 / Toast ========== */
 .footer { border-top: 1px solid var(--line-soft); padding: 40px 20px; text-align: center; background: var(--bg-soft); }
 .footer-brand { display: flex; align-items: center; justify-content: center; gap: 9px; font-weight: 700; font-size: 16px; margin-bottom: 10px; }
@@ -492,6 +520,7 @@ select { font-family: inherit; cursor: pointer; }
       <a href="#tools">工具箱</a>
       <a href="#tools" data-go="practice">练习平台</a>
       <a href="#latest">前沿动态</a>
+      <a href="#tools" data-go="knowledge">知识体系图</a>
       <a href="#features">学习体系</a>
       <a href="#about">关于项目</a>
     </nav>
@@ -587,7 +616,7 @@ select { font-family: inherit; cursor: pointer; }
         <div class="progress-bar"><i id="usedBar" style="width:0%"></i></div>
         <div class="progress-row"><span>测验得分</span><strong id="quizScore">--</strong></div>
         <div class="progress-bar"><i id="quizBar" style="width:0%"></i></div>
-        <div class="progress-row"><span>练习闯关</span><strong id="pracProgress">0 / 15</strong></div>
+        <div class="progress-row"><span>练习闯关</span><strong id="pracProgress">0 / 27</strong></div>
         <div class="progress-bar"><i id="pracBar" style="width:0%"></i></div>
       </div>
 
@@ -597,6 +626,9 @@ select { font-family: inherit; cursor: pointer; }
 
       <button class="quiz-entry" data-tool="quiz">
         <span>🎯 CTF 小测验</span><span class="quiz-arrow">→</span>
+      </button>
+      <button class="quiz-entry" data-tool="knowledge" style="background:rgba(0,184,255,.08);border-color:rgba(0,184,255,.3)">
+        <span>🗺 知识体系图</span><span class="quiz-arrow">→</span>
       </button>
 
       <div class="side-divider"></div>
@@ -1404,6 +1436,39 @@ select { font-family: inherit; cursor: pointer; }
         <div class="prac-detail" id="pracDetail" hidden></div>
       </div>
 
+      <!-- 知识体系图 -->
+      <div class="panel" data-panel="knowledge">
+        <div class="panel-head">
+          <div><h3>密码学知识体系图</h3><p>五大知识域、25 个工具节点与六阶段学习路径；点击节点可查看知识要点并直达对应工具。</p></div>
+          <span class="panel-tag">学习体系</span>
+        </div>
+        <div class="km-summary">
+          <div><b id="kmDomain">5</b>知识域</div>
+          <div><b id="kmNodes">25</b>工具节点</div>
+          <div><b id="kmMastered">0</b>已掌握</div>
+          <div><b id="kmProgress">0%</b>图谱进度</div>
+        </div>
+        <div class="km-toolbar">
+          <button class="btn primary" data-action="km-all">全部显示</button>
+          <button class="btn" data-action="km-todo">只看未掌握</button>
+          <button class="btn" data-action="km-done">只看已掌握</button>
+          <button class="btn ghost" data-action="km-reset">重置视图</button>
+          <div class="km-legend">
+            <span><i style="background:#00e5b0"></i>已掌握</span>
+            <span><i style="background:#5d708c"></i>未掌握</span>
+          </div>
+        </div>
+        <div class="km-canvas"><svg class="km-svg" id="kmSvg" viewBox="0 0 1180 760" role="img" aria-label="密码学知识体系图谱"></svg></div>
+        <div class="km-detail" id="kmDetail">
+          <h4>从编码到取证：一张图看懂密码学学习路径</h4>
+          <p>中心节点是「密码学」，向外延伸出五大知识域，每个知识域再连接到具体工具。点击任意节点查看该知识点说明，点击工具节点右下角的「→ 打开工具」可直接跳转实践。</p>
+          <div class="km-detail-meta"><span class="km-chip">编码 → 古典 → 现代 → 哈希 → 取证</span><span class="km-chip">25 工具 / 25 测验 / 27 关卡</span></div>
+        </div>
+        <div class="crypto-subhead">推荐学习路径 · 六阶段</div>
+        <div class="km-path" id="kmPath"></div>
+        <div class="crypto-note">图谱中的<b>掌握状态</b>来自本地「已体验工具」记录，随使用自动点亮。学习路径按「先表示、再替换、后加密、终取证」的认知顺序编排，适合课堂自学与 CTF 入门。</div>
+      </div>
+
       <!-- CTF 测验 -->
       <div class="panel" data-panel="quiz">
         <div class="panel-head">
@@ -1411,7 +1476,7 @@ select { font-family: inherit; cursor: pointer; }
           <span class="panel-tag">练习</span>
         </div>
         <div class="quiz-box" id="quizBox">
-          <div class="quiz-progress">题目 <strong id="quizCurrent">1</strong> / <span id="quizTotal">15</span></div>
+          <div class="quiz-progress">题目 <strong id="quizCurrent">1</strong> / <span id="quizTotal">25</span></div>
           <h4 id="quizQuestion">加载中...</h4>
           <div class="quiz-options" id="quizOptions"></div>
           <div class="quiz-feedback" id="quizFeedback" hidden></div>
@@ -1476,8 +1541,8 @@ select { font-family: inherit; cursor: pointer; }
     <div class="feature-grid">
       <div class="feature-card"><div class="feature-icon">⚡</div><h3>即时反馈</h3><p>所有运算在浏览器本地完成，输入即得结果，学习过程零延迟。</p></div>
       <div class="feature-card"><div class="feature-icon">🔒</div><h3>数据安全</h3><p>纯前端架构，数据不离开你的设备，演练敏感内容也安心。</p></div>
-      <div class="feature-card"><div class="feature-icon">🧩</div><h3>分类体系</h3><p>五大分类 18 个工具：编码转换、古典密码、现代密码（含国密 SM 系列）、哈希校验与取证识别。</p></div>
-      <div class="feature-card"><div class="feature-icon">🚀</div><h3>闯关练习</h3><p>15 道三档难度实战关卡，配套逐级提示与积分系统，从解码新手练到密码高手。</p></div>
+      <div class="feature-card"><div class="feature-icon">🧩</div><h3>分类体系</h3><p>五大分类 25 个工具：编码转换、古典密码、现代密码（含国密 SM 系列）、哈希校验与取证识别，并配交互式知识体系图。</p></div>
+      <div class="feature-card"><div class="feature-icon">🚀</div><h3>闯关练习</h3><p>27 道三档难度实战关卡与 25 题 CTF 测验，配套逐级提示与积分系统，从解码新手练到密码高手。</p></div>
       <div class="feature-card"><div class="feature-icon">📈</div><h3>进度可视</h3><p>自动记录工具使用、练习闯关与测验成绩，学习成果一目了然。</p></div>
     </div>
   </section>
@@ -1648,6 +1713,8 @@ select { font-family: inherit; cursor: pointer; }
       startQuiz();
     } else if (name === "practice") {
       closeChallenge();
+    } else if (name === "knowledge") {
+      renderKnowledge();
     } else {
       const used = load(STORE.used, []);
       if (!used.includes(name)) { used.push(name); save(STORE.used, used); renderProgress(); }
@@ -2787,8 +2854,37 @@ select { font-family: inherit; cursor: pointer; }
       setText("zw-input", ""); setText("zw-clean", ""); $("#zwResult").hidden = true; $("#zwVisual").innerHTML = "";
     }
 
+    /* --- 知识体系图 --- */
+    if (action.startsWith("km-")) {
+      if (action === "km-all" || action === "km-todo" || action === "km-done") {
+        kmFilter = action === "km-all" ? "all" : action === "km-todo" ? "todo" : "done";
+        renderKnowledge();
+        toast(kmFilter === "all" ? "显示全部节点" : kmFilter === "todo" ? "仅显示未掌握节点" : "仅显示已掌握节点");
+      }
+      if (action === "km-reset") { kmFilter = "all"; kmSelected = null; renderKnowledge(); }
+      if (action === "km-open") {
+        if (kmSelected && kmSelected.type === "tool") switchTool(kmSelected.id);
+        else toast("请先点击一个工具节点");
+      }
+    }
+
     /* --- 测验 --- */
     if (action === "quiz-restart") startQuiz();
+  });
+
+  /* 知识图谱节点点击（SVG 事件委托） */
+  document.addEventListener("click", e => {
+    const node = e.target.closest(".km-node, .km-step");
+    if (!node) return;
+    if (node.dataset.kmTool) {
+      kmShowDetail("tool", node.dataset.kmTool);
+      // 高亮该节点所属链路
+      $$(".km-link").forEach(l => l.classList.toggle("hot", l.dataset.kmDomain ===
+        (KM_DOMAINS.find(d => d.tools.some(t => t.id === node.dataset.kmTool)) || {}).id));
+    } else if (node.dataset.kmDomain) {
+      kmShowDetail("domain", node.dataset.kmDomain);
+      $$(".km-link").forEach(l => l.classList.toggle("hot", l.dataset.kmDomain === node.dataset.kmDomain));
+    }
   });
 
   /* 子标签切换（Base32/58、SM 系列） */
@@ -3423,7 +3519,71 @@ select { font-family: inherit; cursor: pointer; }
       title: "终极组合", clue: "SGVsbG8=",
       desc: "先 Base64 解码得到明文，再把结果用凯撒加密（偏移 3）。最终字符串是什么？",
       answer: ["Khoor"],
-      hints: ["第一步解码结果是 \"Hello\"。", "H→K，e→h，l→o。", "两步分别用 Base64 工具和凯撒工具。"] }
+      hints: ["第一步解码结果是 \"Hello\"。", "H→K，e→h，l→o。", "两步分别用 Base64 工具和凯撒工具。"] },
+    // —— 新增：编码扩展 ——
+    { id: "b32-1", level: 1, cat: "编码", points: 10, tool: "base32",
+      title: "Base32 初见", clue: "JBSWY3DP",
+      desc: "这段 Base32 字符串解出后是一句英文问候，还原它。",
+      answer: ["Hello"],
+      hints: ["Base32 只用 A-Z 与数字 2-7。", "每 8 个字符编码 5 个字节。", "用 Base32 / Base58 工具的「Base32 解码」。"] },
+    { id: "b58-1", level: 2, cat: "编码", points: 20, tool: "base32",
+      title: "Base58 解码", clue: "JxF12TrwUP45BMd",
+      desc: "Bitcoin 风格编码，字符集里没有 0、O、I、l。解出里面的英文。",
+      answer: ["Hello World", "HelloWorld"],
+      hints: ["这是 Bitcoin 地址常用的编码。", "解码结果是一句两个单词的问候。", "用工具的「Base58 解码」按钮。"] },
+    { id: "ts-1", level: 1, cat: "编码", points: 10, tool: "timestamp",
+      title: "时间戳位数", clue: "1700000000",
+      desc: "10 位整数。它是秒级还是毫秒级时间戳？只填「秒」或「毫秒」。",
+      answer: ["秒", "秒级"],
+      hints: ["13 位才是毫秒。", "10 位整数从 1970 年起按秒累计。", "时间戳工具会自动判断位数。"] },
+    { id: "ea-1", level: 2, cat: "编码", points: 20, tool: "encauto",
+      title: "一眼识编码", clue: "SGVsbG8gQ1RG",
+      desc: "不用解码，先判断这段字符串最可能是哪种编码。填名称。",
+      answer: ["Base64", "base64", "BASE64"],
+      hints: ["字符集含大小写字母与数字，长度是 4 的倍数。", "结尾没有 = 也可能是合法 Base64。", "编码自动识别工具会给出高置信结论。"] },
+    // —— 新增：哈希与校验 ——
+    { id: "hd-1", level: 2, cat: "哈希", points: 20, tool: "hashdetect",
+      title: "摘要猜算法", clue: "8b1a9953c4611296a827abf8c47804d7",
+      desc: "这是字符串 Hello 的摘要。数一数长度，判断最可能是哪种哈希算法。",
+      answer: ["MD5", "md5"],
+      hints: ["数一下十六进制字符个数。", "32 个十六进制字符 = 128 位。", "哈希自动识别工具可直接给出结论。"] },
+    { id: "fh-1", level: 2, cat: "哈希", points: 20, tool: "filehash",
+      title: "完整性校验", clue: "官方发布 SHA-256 摘要",
+      desc: "下载文件后与官方哈希比对，主要目的是验证什么？只填两个字。",
+      answer: ["完整性", "完整"],
+      hints: ["不是为了加密文件内容。", "哈希是单向的，可以检测文件是否被改动。", "文件哈希校验工具会自动给出 ✓ / ✗。"] },
+    // —— 新增：取证与识别 ——
+    { id: "steg-1", level: 2, cat: "取证", points: 20, tool: "steg",
+      title: "LSB 是什么位", clue: "Least Significant Bit",
+      desc: "LSB 隐写把信息写在像素通道的哪一位？填中文简称（三个字）。",
+      answer: ["最低位", "最低有效位", "LSB", "最低比特位"],
+      hints: ["与 MSB（最高有效位）相对。", "改动它对颜色影响最小。", "图片隐写检测工具统计的正是这一位。"] },
+    { id: "fhead-1", level: 1, cat: "取证", points: 10, tool: "filehead",
+      title: "被改名的文件", clue: "25 50 44 46 2D 31 2E 37",
+      desc: "某个「.jpg」文件开头其实是这串魔数，它真实是什么格式？填英文缩写。",
+      answer: ["PDF", "pdf"],
+      hints: ["这四个字节对应 ASCII 的 %PDF。", "JPEG 应该是 FF D8 FF。", "文件头识别工具会判定扩展名伪装。"] },
+    { id: "zf-1", level: 3, cat: "取证", points: 30, tool: "zipfake",
+      title: "伪加密的开关", clue: "General Purpose Bit Flag",
+      desc: "ZIP 伪加密篡改的是通用标志位的第几位？只填数字。",
+      answer: ["0", "第0位", "第0", "bit0"],
+      hints: ["这一位也叫加密位。", "把它清零即可解锁压缩包。", "压缩包伪加密检测工具会比对两处标志位。"] },
+    { id: "zw-1", level: 3, cat: "取证", points: 30, tool: "zerowidth",
+      title: "看不见的字符", clue: "U+200B",
+      desc: "这个 Unicode 码点的通用名称是什么？填中文（四个字）。",
+      answer: ["零宽空格", "零宽度空格", "ZWSP"],
+      hints: ["它不可见但会占一个码位。", "常与 U+200C、U+200D 一起用于隐写。", "零宽字符检测工具会把它高亮标出。"] },
+    // —— 新增：综合挑战 ——
+    { id: "qr-1", level: 3, cat: "前沿", points: 30, tool: "qrcode",
+      title: "本地解码 API", clue: "BarcodeDetector",
+      desc: "浏览器原生二维码识别依赖哪个 API？填英文名称。",
+      answer: ["BarcodeDetector", "barcodedetector"],
+      hints: ["以 Barcode 开头。", "Edge / Chrome 支持，无需上传图片。", "二维码识别面板下方有说明。"] },
+    { id: "sm2-1", level: 3, cat: "非对称加密", points: 30, tool: "sm",
+      title: "国密签名算法", clue: "SM2",
+      desc: "国密 SM 系列中，用于数字签名与密钥交换的是哪个算法？填编号。",
+      answer: ["SM2", "sm2"],
+      hints: ["SM3 是杂凑，SM4 是分组加密。", "它基于椭圆曲线公钥密码。", "国密 SM 系列面板有子标签说明。"] }
   ];
 
   const LEVEL_NAME = { 1: "入门", 2: "进阶", 3: "挑战" };
@@ -3559,6 +3719,152 @@ select { font-family: inherit; cursor: pointer; }
   });
 
   /* ============================================================
+   * 知识体系图
+   * ============================================================ */
+  const KM_DOMAINS = [
+    {
+      id: "enc", name: "编码转换", color: "#00e5b0", icon: "01",
+      desc: "把二进制数据表示成文本或另一种进制，是所有密码学操作的起点。编码不提供保密性，只解决「如何表示与传输」。",
+      points: ["二进制 / 十六进制 / ASCII 的关系", "Base 系列字符集差异", "UTF-8 多字节字符处理"],
+      tools: [
+        { id: "base64", name: "Base64" }, { id: "base32", name: "Base32/58" },
+        { id: "hex", name: "Hex" }, { id: "url", name: "URL" },
+        { id: "ascii", name: "ASCII" }, { id: "imgbase64", name: "图片 Base64" },
+        { id: "timestamp", name: "时间戳" }, { id: "encauto", name: "编码识别" }
+      ]
+    },
+    {
+      id: "classic", name: "古典密码", color: "#8b6cff", icon: "02",
+      desc: "在计算机出现之前以手工运算为主的密码：替换与换位两大流派。它们是理解密钥空间、频率分析与暴力破解的最佳教具。",
+      points: ["替换密码 vs 换位密码", "密钥空间与爆破", "多表替换与 Kasiski 分析"],
+      tools: [
+        { id: "caesar", name: "凯撒" }, { id: "vigenere", name: "维吉尼亚" },
+        { id: "morse", name: "摩斯" }, { id: "railfence", name: "栅栏" }
+      ]
+    },
+    {
+      id: "modern", name: "现代密码", color: "#00b8ff", icon: "03",
+      desc: "基于计算复杂度与数学难题的现代算法，提供机密性、完整性与身份认证，并延伸至抗量子的后量子密码。",
+      points: ["对称 / 非对称密钥分工", "AEAD 认证加密与 IV", "国密 SM2 / SM3 / SM4"],
+      tools: [
+        { id: "symmetric", name: "AES-GCM" }, { id: "asymmetric", name: "RSA" }, { id: "sm", name: "国密 SM" }
+      ]
+    },
+    {
+      id: "hash", name: "哈希与校验", color: "#ffb84d", icon: "04",
+      desc: "单向函数把任意长度输入压缩为定长摘要，用于完整性校验、口令存储与数字签名，不可逆、抗碰撞是关键性质。",
+      points: ["单向性与抗碰撞", "摘要长度识别算法", "文件完整性比对"],
+      tools: [
+        { id: "hash", name: "哈希计算" }, { id: "hashdetect", name: "哈希识别" },
+        { id: "filehash", name: "文件哈希" }, { id: "password", name: "密码强度" }
+      ]
+    },
+    {
+      id: "forensic", name: "取证与识别", color: "#ff5c7a", icon: "05",
+      desc: "CTF 与数字取证中的实战技能：从字节、文件结构、像素低位与不可见字符中找出被刻意隐藏的信息。",
+      points: ["文件头魔数与伪装", "LSB 隐写与统计检测", "ZIP 结构与零宽字符"],
+      tools: [
+        { id: "hexview", name: "010 查看器" }, { id: "qrcode", name: "二维码" },
+        { id: "steg", name: "图片隐写" }, { id: "filehead", name: "文件头" },
+        { id: "zipfake", name: "伪加密" }, { id: "zerowidth", name: "零宽字符" }
+      ]
+    }
+  ];
+
+  const KM_PATH = [
+    { no: "STEP 01", title: "数据表示", desc: "Base64 / Hex / ASCII / URL", tool: "base64" },
+    { no: "STEP 02", title: "古典替换", desc: "凯撒、维吉尼亚与频率分析", tool: "caesar" },
+    { no: "STEP 03", title: "现代加密", desc: "AES-GCM、RSA 与国密 SM", tool: "symmetric" },
+    { no: "STEP 04", title: "摘要校验", desc: "SHA / MD5 / SM3 与文件完整性", tool: "hash" },
+    { no: "STEP 05", title: "取证实战", desc: "文件头、隐写、伪加密、零宽", tool: "hexview" },
+    { no: "STEP 06", title: "综合测评", desc: "15+ 关练习与 25 题测验", tool: "practice" }
+  ];
+
+  let kmFilter = "all";
+  let kmSelected = null;
+
+  function kmMasteredSet() {
+    return new Set(load(STORE.used, []));
+  }
+  function renderKnowledge() {
+    const mastered = kmMasteredSet();
+    const allTools = KM_DOMAINS.flatMap(d => d.tools);
+    const doneN = allTools.filter(t => mastered.has(t.id)).length;
+    setText("kmDomain", String(KM_DOMAINS.length));
+    setText("kmNodes", String(allTools.length));
+    setText("kmMastered", String(doneN));
+    setText("kmProgress", Math.round(doneN / allTools.length * 100) + "%");
+
+    const cx = 150, cy = 380, rootR = 74;
+    const DOMAIN_Y = [96, 238, 380, 522, 664];
+    const COL_X = [700, 950];
+    let links = "", nodes = "";
+    KM_DOMAINS.forEach((d, di) => {
+      const dx = 445, dy = DOMAIN_Y[di];
+      links += `<path class="km-link" fill="none" data-km-domain="${d.id}" d="M ${cx + rootR} ${cy} C ${cx + 160} ${cy}, ${dx - 170} ${dy}, ${dx - 80} ${dy}" stroke="${d.color}" />`;
+      nodes += `<g class="km-node" data-km-domain="${d.id}">
+        <rect class="km-box" x="${dx - 80}" y="${dy - 26}" width="160" height="52" rx="10" fill="${d.color}" fill-opacity=".13" stroke="${d.color}" stroke-width="1.5" />
+        <text x="${dx}" y="${dy - 4}" text-anchor="middle" font-size="15" font-weight="700" fill="${d.color}">${escapeHtml(d.name)}</text>
+        <text x="${dx}" y="${dy + 15}" text-anchor="middle" font-size="11" fill="#8a9bb5" font-family="monospace">${d.tools.length} TOOLS · ${d.icon}</text>
+      </g>`;
+      d.tools.forEach((t, ti) => {
+        const col = ti % 2, row = Math.floor(ti / 2);
+        const rows = Math.ceil(d.tools.length / 2);
+        const ty = dy + (row - (rows - 1) / 2) * 38;
+        const tx = COL_X[col];
+        const isDone = mastered.has(t.id);
+        const dim = kmFilter === "todo" ? isDone : kmFilter === "done" ? !isDone : false;
+        links += `<path class="km-link" fill="none" data-km-domain="${d.id}" d="M ${dx + 80} ${dy} C ${dx + 150} ${dy}, ${tx - 150} ${ty}, ${tx - 108} ${ty}" stroke="${d.color}" opacity=".32" />`;
+        nodes += `<g class="km-node${dim ? " km-dim" : ""}" data-km-tool="${t.id}">
+          <rect class="km-box" x="${tx - 108}" y="${ty - 16}" width="216" height="32" rx="8"
+            fill="${isDone ? d.color : "#0c1320"}" fill-opacity="${isDone ? ".18" : "1"}"
+            stroke="${isDone ? d.color : "#1e2d44"}" stroke-width="1.2" />
+          <circle cx="${tx - 90}" cy="${ty}" r="4.5" fill="${isDone ? d.color : "#5d708c"}" />
+          <text x="${tx - 77}" y="${ty + 5}" font-size="13" fill="${isDone ? "#e6edf7" : "#8a9bb5"}">${escapeHtml(t.name)}</text>
+          <text x="${tx + 94}" y="${ty + 5}" text-anchor="end" font-size="12" fill="${isDone ? d.color : "#5d708c"}">${isDone ? "✓" : "→"}</text>
+        </g>`;
+      });
+    });
+    const root = `<g>
+      <circle cx="${cx}" cy="${cy}" r="${rootR}" fill="#00e5b0" fill-opacity=".09" stroke="#00e5b0" stroke-width="2" />
+      <circle cx="${cx}" cy="${cy}" r="${rootR - 10}" fill="none" stroke="#00e5b0" stroke-opacity=".25" stroke-dasharray="4 5" />
+      <text x="${cx}" y="${cy - 8}" text-anchor="middle" font-size="20" font-weight="800" fill="#00e5b0">密码学</text>
+      <text x="${cx}" y="${cy + 14}" text-anchor="middle" font-size="11" fill="#8a9bb5" font-family="monospace">KNOWLEDGE MAP</text>
+      <text x="${cx}" y="${cy + 32}" text-anchor="middle" font-size="10" fill="#5d708c">5 域 · 25 工具</text>
+    </g>`;
+    $("#kmSvg").innerHTML = links + root + nodes;
+
+    $("#kmPath").innerHTML = KM_PATH.map(s =>
+      `<div class="km-step" data-km-tool="${s.tool}"><div class="km-step-no">${s.no}</div><h5>${escapeHtml(s.title)}</h5><p>${escapeHtml(s.desc)}</p></div>`
+    ).join("");
+  }
+
+  function kmShowDetail(type, id) {
+    const box = $("#kmDetail");
+    if (type === "domain") {
+      const d = KM_DOMAINS.find(x => x.id === id);
+      if (!d) return;
+      box.style.borderLeftColor = d.color;
+      box.innerHTML = `<h4>${escapeHtml(d.name)} · 知识域</h4><p>${escapeHtml(d.desc)}</p>
+        <div class="km-detail-meta">${d.points.map(p => `<span class="km-chip">${escapeHtml(p)}</span>`).join("")}
+        <span class="km-chip">关联工具 ${d.tools.length} 个</span></div>`;
+      kmSelected = { type, id };
+    } else {
+      const parent = KM_DOMAINS.find(d => d.tools.some(t => t.id === id));
+      const t = parent && parent.tools.find(x => x.id === id);
+      if (!t) return;
+      const isDone = kmMasteredSet().has(id);
+      box.style.borderLeftColor = parent.color;
+      box.innerHTML = `<h4>${escapeHtml(t.name)} · ${escapeHtml(parent.name)}</h4>
+        <p>${escapeHtml(parent.desc)}</p>
+        <div class="km-detail-meta"><span class="km-chip">所属知识域：${escapeHtml(parent.name)}</span>
+        <span class="km-chip">状态：${isDone ? "已掌握 ✓" : "尚未体验"}</span>
+        <button class="btn primary" data-action="km-open" style="padding:5px 12px;font-size:11px">→ 打开工具</button></div>`;
+      kmSelected = { type, id };
+    }
+  }
+
+  /* ============================================================
    * CTF 测验
    * ============================================================ */
   const QUIZ = [
@@ -3651,6 +3957,66 @@ select { font-family: inherit; cursor: pointer; }
       options: ["64 bit / 128 bit", "128 bit / 128 bit", "128 bit / 256 bit", "256 bit / 256 bit"],
       answer: 1,
       explain: "SM4（GB/T 32907-2016）分组长度 128 bit、密钥长度 128 bit，采用 32 轮非线性迭代结构。"
+    },
+    {
+      q: "LSB 隐写主要改动了图像像素的哪一部分？",
+      options: ["最高有效位（MSB）", "最低有效位（LSB）", "Alpha 透明通道整体", "文件扩展名"],
+      answer: 1,
+      explain: "LSB（Least Significant Bit）隐写把秘密信息写入像素 RGB 通道的最低一位，肉眼几乎无法察觉，但会改变最低位的统计分布。"
+    },
+    {
+      q: "判断一个文件真实格式时，最可靠的依据是？",
+      options: ["文件扩展名", "文件大小", "文件头魔数（Magic Number）", "文件名"],
+      answer: 2,
+      explain: "扩展名可以随意修改，而文件头魔数是格式规范固定的字节序列，例如 PNG 为 89 50 4E 47，ZIP 为 50 4B 03 04。"
+    },
+    {
+      q: "ZIP「伪加密」是通过篡改什么实现的？",
+      options: ["压缩算法字段", "通用标志位中的加密位（第 0 位）", "文件名长度", "CRC32 校验值"],
+      answer: 1,
+      explain: "伪加密把本地文件头或中央目录的通用标志位第 0 位（加密位）置 1，但数据并未真正加密，解压软件会误提示输入密码。"
+    },
+    {
+      q: "下列哪个字符属于常见的「零宽字符」？",
+      options: ["U+0020 普通空格", "U+200B 零宽空格", "U+00A0 不换行空格", "U+3000 全角空格"],
+      answer: 1,
+      explain: "U+200B（ZWSP）是不可见的零宽空格，常与 U+200C、U+200D、U+FEFF 一起被用于文本水印、隐写或绕过过滤。"
+    },
+    {
+      q: "Unix 时间戳 10 位整数与 13 位整数分别表示？",
+      options: ["秒 / 毫秒", "毫秒 / 微秒", "分钟 / 秒", "天 / 小时"],
+      answer: 0,
+      explain: "10 位为自 1970-01-01 UTC 起的秒数，13 位为毫秒数；转换时 10 位需乘以 1000 再交给 Date 处理。"
+    },
+    {
+      q: "Data URL「data:image/png;base64,....」中 image/png 表示什么？",
+      options: ["文件名", "MIME 类型", "编码字符集", "哈希算法"],
+      answer: 1,
+      explain: "data:[<mime>];base64,<data> 中的 mime 字段标明数据格式，还原图片时需要它来选择正确类型。"
+    },
+    {
+      q: "Base32 编码使用的字符集是？",
+      options: ["A-Z 与 2-7", "0-9 与 A-F", "A-Z、a-z、0-9、+、/", "去掉 0/O/I/l 的 58 个字符"],
+      answer: 0,
+      explain: "RFC 4648 Base32 使用大写 A-Z 加数字 2-7 共 32 个字符，不足位用 = 补齐；最后一项描述的是 Base58。"
+    },
+    {
+      q: "浏览器本地识别二维码通常依赖哪个原生 API？",
+      options: ["Web Crypto", "BarcodeDetector", "FileReader", "Canvas 2D 的 getImageData"],
+      answer: 1,
+      explain: "BarcodeDetector 是浏览器原生条码/二维码检测接口（Edge、Chrome 支持），可直接在本地图片上解码，无需上传。"
+    },
+    {
+      q: "维吉尼亚密码分析中，用于估计密钥长度的两种经典方法是？",
+      options: ["频率直方图与卡方检验", "Kasiski 检验与重合指数（IC）", "欧拉定理与辗转相除", "PBKDF2 与盐值"],
+      answer: 1,
+      explain: "Kasiski 检验通过重复密文片段的间距推测密钥长度，重合指数（Index of Coincidence）通过统计字母分布验证猜测。"
+    },
+    {
+      q: "国密 SM2 算法基于下列哪一类数学结构？",
+      options: ["大整数分解难题", "椭圆曲线离散对数（ECC）", "格密码（Lattice）", "置换与代换网络"],
+      answer: 1,
+      explain: "SM2 是基于椭圆曲线公钥密码的数字签名与密钥交换算法；SM3 为杂凑、SM4 为分组密码，三者共同构成国密基础算法体系。"
     }
   ];
 
@@ -3743,6 +4109,7 @@ select { font-family: inherit; cursor: pointer; }
     renderHistory();
     renderProgress();
     renderPractice();
+    renderKnowledge();
     animateCounters();
     // 预填一些结果方便演示
     setText("b64-output", "");
