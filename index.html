@@ -278,6 +278,50 @@ select { font-family: inherit; cursor: pointer; }
 .quiz-result h3 { font-size: 28px; font-family: var(--mono); color: var(--accent); margin-bottom: 8px; }
 .quiz-result p { color: var(--muted); font-size: 14px; }
 
+/* ========== 练习平台 ========== */
+.prac-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 22px; }
+.prac-stat { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.prac-stat strong { display: block; font-family: var(--mono); font-size: 22px; color: var(--accent); line-height: 1.2; }
+.prac-stat span { font-size: 12px; color: var(--muted); }
+.prac-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.prac-filter { background: transparent; border: 1px solid var(--line); color: var(--muted); border-radius: 20px; padding: 6px 15px; font-size: 12px; cursor: pointer; transition: .18s; }
+.prac-filter:hover { border-color: var(--accent); color: var(--accent); }
+.prac-filter.active { background: rgba(0,229,176,.12); border-color: var(--accent); color: var(--accent); }
+.prac-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.prac-card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; cursor: pointer; transition: .18s; position: relative; overflow: hidden; }
+.prac-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,229,176,.08); }
+.prac-card.done { border-color: rgba(0,229,176,.35); }
+.prac-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
+.prac-card-title { font-size: 14px; font-weight: 600; color: var(--text); }
+.prac-card-badge { font-size: 10px; font-family: var(--mono); padding: 2px 8px; border-radius: 10px; white-space: nowrap; }
+.prac-badge-1 { background: rgba(0,229,176,.12); color: var(--accent); }
+.prac-badge-2 { background: rgba(255,184,77,.12); color: var(--warn); }
+.prac-badge-3 { background: rgba(255,92,122,.12); color: var(--danger); }
+.prac-card-desc { font-size: 12px; color: var(--muted); line-height: 1.5; min-height: 36px; }
+.prac-card-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; font-size: 11px; color: var(--dim); }
+.prac-stars { color: var(--warn); letter-spacing: 1px; }
+.prac-card-status { font-family: var(--mono); }
+.prac-card-status.done { color: var(--accent); }
+.prac-detail { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin-top: 20px; }
+.prac-detail-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.prac-detail-head h4 { font-size: 16px; }
+.prac-detail-meta { font-size: 11px; color: var(--dim); font-family: var(--mono); margin-top: 3px; }
+.prac-clue { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; font-family: var(--mono); font-size: 14px; color: var(--accent-2); word-break: break-all; margin: 12px 0; position: relative; }
+.prac-clue-label { font-family: var(--sans, inherit); font-size: 11px; color: var(--dim); display: block; margin-bottom: 8px; }
+.prac-task { font-size: 13px; color: var(--muted); line-height: 1.65; }
+.prac-answer-row { display: flex; gap: 10px; margin-top: 16px; }
+.prac-answer-row input { flex: 1; }
+.prac-hints { margin-top: 16px; }
+.prac-hint-btn { background: transparent; border: 1px dashed var(--purple); color: #c4b5ff; border-radius: 8px; padding: 7px 14px; font-size: 12px; cursor: pointer; }
+.prac-hint-btn:hover { background: rgba(139,108,255,.1); }
+.prac-hint-list { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.prac-hint-item { font-size: 12px; color: var(--muted); background: rgba(139,108,255,.06); border-left: 2px solid var(--purple); padding: 7px 11px; border-radius: 0 6px 6px 0; line-height: 1.5; }
+.prac-feedback { margin-top: 14px; font-size: 13px; padding: 12px 14px; border-radius: 8px; line-height: 1.6; }
+.prac-feedback.good { background: rgba(0,229,176,.08); border: 1px solid rgba(0,229,176,.25); color: var(--accent); }
+.prac-feedback.bad { background: rgba(255,92,122,.08); border: 1px solid rgba(255,92,122,.25); color: #ffa8ba; }
+.prac-nav-btn { background: transparent; border: 1px solid var(--line); color: var(--muted); border-radius: 8px; padding: 7px 13px; font-size: 12px; cursor: pointer; }
+.prac-nav-btn:hover { border-color: var(--accent); color: var(--accent); }
+
 /* ========== 对称 / 非对称密码 ========== */
 .crypto-note {
   margin-top: 18px; font-size: 12px; color: var(--muted); line-height: 1.8;
@@ -397,6 +441,7 @@ select { font-family: inherit; cursor: pointer; }
     </a>
     <nav class="topnav">
       <a href="#tools">工具箱</a>
+      <a href="#tools" data-go="practice">练习平台</a>
       <a href="#latest">前沿动态</a>
       <a href="#features">学习体系</a>
       <a href="#about">关于项目</a>
@@ -471,7 +516,13 @@ select { font-family: inherit; cursor: pointer; }
         <div class="progress-bar"><i id="usedBar" style="width:0%"></i></div>
         <div class="progress-row"><span>测验得分</span><strong id="quizScore">--</strong></div>
         <div class="progress-bar"><i id="quizBar" style="width:0%"></i></div>
+        <div class="progress-row"><span>练习闯关</span><strong id="pracProgress">0 / 15</strong></div>
+        <div class="progress-bar"><i id="pracBar" style="width:0%"></i></div>
       </div>
+
+      <button class="quiz-entry" data-tool="practice" style="background:rgba(139,108,255,.1);border-color:rgba(139,108,255,.35)">
+        <span>🚀 练习平台</span><span class="quiz-arrow">→</span>
+      </button>
 
       <button class="quiz-entry" data-tool="quiz">
         <span>🎯 CTF 小测验</span><span class="quiz-arrow">→</span>
@@ -879,6 +930,27 @@ select { font-family: inherit; cursor: pointer; }
         <div class="crypto-note">栅栏密码属于<b>换位密码（Transposition）</b>，不改变字符本身，只改变排列顺序。空格、标点也会参与换位；解密必须使用与加密相同的栅栏数。</div>
       </div>
 
+      <!-- 练习平台 -->
+      <div class="panel" data-panel="practice">
+        <div class="panel-head">
+          <div><h3>密码学练习平台</h3><p>闯关式实战训练：解码、爆破、组合密码 —— 用工具箱验证你的答案。</p></div>
+          <span class="panel-tag">闯关练习</span>
+        </div>
+        <div class="prac-summary">
+          <div class="prac-stat"><strong id="pracDone">0</strong><span>已通关</span></div>
+          <div class="prac-stat"><strong id="pracPoints">0</strong><span>累计积分</span></div>
+          <div class="prac-stat"><strong id="pracRate">0%</strong><span>完成度</span></div>
+        </div>
+        <div class="prac-filters" id="pracFilters">
+          <button class="prac-filter active" data-level="all">全部</button>
+          <button class="prac-filter" data-level="1">入门</button>
+          <button class="prac-filter" data-level="2">进阶</button>
+          <button class="prac-filter" data-level="3">挑战</button>
+        </div>
+        <div class="prac-grid" id="pracGrid"></div>
+        <div class="prac-detail" id="pracDetail" hidden></div>
+      </div>
+
       <!-- CTF 测验 -->
       <div class="panel" data-panel="quiz">
         <div class="panel-head">
@@ -1045,7 +1117,8 @@ select { font-family: inherit; cursor: pointer; }
   const STORE = {
     history: "cipherlab_history",
     used: "cipherlab_used",
-    quiz: "cipherlab_quiz"
+    quiz: "cipherlab_quiz",
+    practice: "cipherlab_practice"
   };
   function load(key, fallback) {
     try {
@@ -1100,6 +1173,12 @@ select { font-family: inherit; cursor: pointer; }
       $("#quizScore").textContent = quiz.score + " / " + quiz.total;
       $("#quizBar").style.width = (quiz.score / quiz.total * 100) + "%";
     }
+    if ($("#pracProgress")) {
+      const done = getPractice().done;
+      const n = Object.keys(done).filter(k => done[k] > 0).length;
+      $("#pracProgress").textContent = n + " / " + PRACTICE.length;
+      $("#pracBar").style.width = (n / PRACTICE.length * 100) + "%";
+    }
   }
 
   /* ---------- 工具切换 ---------- */
@@ -1108,6 +1187,8 @@ select { font-family: inherit; cursor: pointer; }
     $$(".panel").forEach(p => p.classList.toggle("active", p.dataset.panel === name));
     if (name === "quiz") {
       startQuiz();
+    } else if (name === "practice") {
+      closeChallenge();
     } else {
       const used = load(STORE.used, []);
       if (!used.includes(name)) { used.push(name); save(STORE.used, used); renderProgress(); }
@@ -1119,6 +1200,7 @@ select { font-family: inherit; cursor: pointer; }
     if (btn) switchTool(btn.dataset.tool);
   });
   $$(".quiz-entry").forEach(b => b.addEventListener("click", () => switchTool(b.dataset.tool)));
+  $$("[data-go]").forEach(b => b.addEventListener("click", () => switchTool(b.dataset.go)));
 
   /* ---------- 复制按钮 ---------- */
   document.addEventListener("click", e => {
@@ -1733,6 +1815,222 @@ select { font-family: inherit; cursor: pointer; }
   }
 
   /* ============================================================
+   * 练习平台（闯关式训练）
+   * ============================================================ */
+  const PRACTICE = [
+    // —— 入门 ——
+    { id: "b64-1", level: 1, cat: "编码", points: 10, tool: "base64",
+      title: "Base64 初探", clue: "SGVsbG8gQ2lwaGVyTGFi",
+      desc: "这段 Base64 藏着一句英文问候，解码后人话是什么？",
+      answer: ["Hello CipherLab"],
+      hints: ["Base64 每 4 个字符编码 3 个字节。", "结尾的 bGFi 对应 \"Lab\"。", "用左侧 Base64 工具的「解码」按钮。"] },
+    { id: "caesar-1", level: 1, cat: "古典密码", points: 10, tool: "caesar",
+      title: "凯撒的问候", clue: "Khoor Zruog",
+      desc: "尤利乌斯·凯撒把每个字母后移了 3 位。还原明文。",
+      answer: ["Hello World", "HelloWorld"],
+      hints: ["试试把每个字母向前移 3 位。", "K→H，h→e，o→l。", "凯撒工具里把偏移设为 3，点「解密」。"] },
+    { id: "hex-1", level: 1, cat: "编码", points: 10, tool: "hex",
+      title: "十六进制密文", clue: "48 65 6c 6c 6f",
+      desc: "每两个十六进制数字代表一个 ASCII 字节，解出原文。",
+      answer: ["Hello"],
+      hints: ["48 是 'H'，65 是 'e'。", "这是标准的 ASCII 十六进制表示。", "用 Hex 工具的「十六进制 → 文本」。"] },
+    { id: "morse-1", level: 1, cat: "古典密码", points: 10, tool: "morse",
+      title: "摩斯信号", clue: ".... ..",
+      desc: "一段简短的摩斯电码，译出两个字母。",
+      answer: ["HI", "H I"],
+      hints: ["点（.）代表短信号，划（-）代表长信号。", "四个点是一个很常见的字母。", "E 是一个点，I 是两个点，H 是四个点。"] },
+    { id: "url-1", level: 1, cat: "编码", points: 10, tool: "url",
+      title: "URL 里的中文", clue: "CTF%20%E5%AF%86%E7%A0%81",
+      desc: "%20 和 %E5... 是被百分号编码的字符，还原后是什么？",
+      answer: ["CTF 密码", "CTF密码"],
+      hints: ["%20 代表空格。", "%XX 形式编码的是 UTF-8 字节。", "用 URL 工具的「解码」。"] },
+    // —— 进阶 ——
+    { id: "ascii-1", level: 2, cat: "编码", points: 20, tool: "ascii",
+      title: "数字背后", clue: "72 101 108 108 111",
+      desc: "这是一串十进制 ASCII 码，转成对应字符。",
+      answer: ["Hello"],
+      hints: ["每个数字对应一个字符的 ASCII 值。", "72 是大写 H，101 是小写 e。", "ASCII 工具选择「十进制 → 字符」。"] },
+    { id: "rail-1", level: 2, cat: "古典密码", points: 20, tool: "railfence",
+      title: "栅栏重组", clue: "HloolelWrd  （栅栏数 = 2）",
+      desc: "字符被按 zigzag 路线重新排列，用两栏还原原文。",
+      answer: ["HelloWorld", "Hello World"],
+      hints: ["这是换位密码，字符本身没有改变。", "奇数位和偶数位分别属于两行。", "栅栏工具选「解密」，栏数填 2。"] },
+    { id: "caesar-2", level: 2, cat: "古典密码", points: 20, tool: "caesar",
+      title: "未知偏移", clue: "Wkh Iodj Lv",
+      desc: "偏移量未知，但明文是英文。用 26 种偏移暴力破解。",
+      answer: ["The Flag Is", "TheFlagIs", "The flag is"],
+      hints: ["一共只有 26 种可能，逐个试。", "\"Wkh\" 很可能是 \"The\"。", "凯撒工具的「暴力破解」会列出全部 26 种结果。"] },
+    { id: "hash-1", level: 2, cat: "哈希", points: 20, tool: "hash",
+      title: "哈希指纹", clue: "c18073362d17a17bde83be3449fd24c645bbcd6dd0a5c8f26a04a76928237b45",
+      desc: "这是字符串 \"ctf\" 的摘要。它是哪种哈希算法生成的？",
+      answer: ["SHA-256", "SHA256", "sha256"],
+      hints: ["数一下十六进制字符个数：64 个。", "64 个十六进制字符 = 256 位。", "哈希工具里分别算 SHA-1 和 SHA-256 对比长度。"] },
+    { id: "b64-2", level: 2, cat: "编码", points: 20, tool: "base64",
+      title: "双重编码", clue: "NDM1NDQ2",
+      desc: "先 Base64 解码，你会得到一串十六进制；再解一次得到最终答案。",
+      answer: ["CTF"],
+      hints: ["第一次解码结果是 6 个字符。", "得到的是 \"435446\"。", "把 435446 当作十六进制再解一次。"] },
+    // —— 挑战 ——
+    { id: "aes-1", level: 3, cat: "对称加密", points: 30, tool: "symmetric",
+      title: "AEAD 的认证位", clue: "AES-256-GCM",
+      desc: "GCM 模式会附加一个认证标签用于检测篡改。这个标签默认是多少位？填数字。",
+      answer: ["128", "128位", "128 bit"],
+      hints: ["它和 AES 的密钥长度不是一回事。", "标签占用 16 个字节。", "16 字节 × 8 = ?"] },
+    { id: "rsa-1", level: 3, cat: "非对称加密", points: 30, tool: "asymmetric",
+      title: "公钥还是私钥", clue: "RSA-OAEP",
+      desc: "有人想给你发加密消息，他应该用你的哪把密钥加密？只填「公钥」或「私钥」。",
+      answer: ["公钥"],
+      hints: ["加密和签名用的密钥方向相反。", "任何人都能拿到那把钥匙。", "私钥只用于解密和签名。"] },
+    { id: "magic-1", level: 3, cat: "取证", points: 30, tool: "hexview",
+      title: "文件头识别", clue: "FF D8 FF E0 00 10 4A 46 49 46",
+      desc: "010 Editor 里看到这组 magic number，这是什么格式的文件？填英文缩写。",
+      answer: ["JPEG", "JPG"],
+      hints: ["这是最常见的图片格式之一。", "结尾的 4A 46 49 46 是 \"JFIF\"。", "PNG 是 89 50 4E 47，这个是 FF D8 FF。"] },
+    { id: "pqc-1", level: 3, cat: "前沿", points: 30, tool: "quiz",
+      title: "后量子标准", clue: "FIPS 203",
+      desc: "NIST 2024 年发布的 FIPS 203 对应哪个后量子算法？填英文名称。",
+      answer: ["ML-KEM", "MLKEM", "Kyber", "CRYSTALS-Kyber"],
+      hints: ["它原本叫 CRYSTALS-Kyber。", "用于密钥建立（KEM）。", "FIPS 204 是 ML-DSA，FIPS 205 是 SLH-DSA。"] },
+    { id: "combo-1", level: 3, cat: "组合", points: 30, tool: "base64",
+      title: "终极组合", clue: "SGVsbG8=",
+      desc: "先 Base64 解码得到明文，再把结果用凯撒加密（偏移 3）。最终字符串是什么？",
+      answer: ["Khoor"],
+      hints: ["第一步解码结果是 \"Hello\"。", "H→K，e→h，l→o。", "两步分别用 Base64 工具和凯撒工具。"] }
+  ];
+
+  const LEVEL_NAME = { 1: "入门", 2: "进阶", 3: "挑战" };
+  let pracFilter = "all";
+  let pracCurrent = null;
+  let pracHints = 0;
+
+  function getPractice() {
+    const s = load(STORE.practice, null);
+    return s && typeof s === "object" && s.done ? s : { done: {} };
+  }
+  function normAns(s) {
+    return String(s).toLowerCase().replace(/[\s\u3000]+/g, "").replace(/[。.,，!！?？]/g, "");
+  }
+  function practicePoints() {
+    const d = getPractice().done;
+    return PRACTICE.reduce((sum, c) => sum + (d[c.id] || 0), 0);
+  }
+  function renderPractice() {
+    const state = getPractice();
+    const doneCount = Object.keys(state.done).filter(k => state.done[k] > 0).length;
+    $("#pracDone").textContent = doneCount;
+    $("#pracPoints").textContent = practicePoints();
+    $("#pracRate").textContent = Math.round(doneCount / PRACTICE.length * 100) + "%";
+    $("#pracProgress").textContent = doneCount + " / " + PRACTICE.length;
+    $("#pracBar").style.width = (doneCount / PRACTICE.length * 100) + "%";
+
+    const list = PRACTICE.filter(c => pracFilter === "all" || c.level === parseInt(pracFilter, 10));
+    $("#pracGrid").innerHTML = list.map(c => {
+      const pts = state.done[c.id] || 0;
+      return `<div class="prac-card${pts ? " done" : ""}" data-chal="${c.id}">
+        <div class="prac-card-top"><span class="prac-card-title">${escapeHtml(c.title)}</span>
+        <span class="prac-card-badge prac-badge-${c.level}">${LEVEL_NAME[c.level]}</span></div>
+        <div class="prac-card-desc">${escapeHtml(c.desc)}</div>
+        <div class="prac-card-foot"><span><span class="prac-stars">${"★".repeat(c.level)}${"☆".repeat(3 - c.level)}</span> · ${c.cat}</span>
+        <span class="prac-card-status${pts ? " done" : ""}">${pts ? "✓ +" + pts : "未通关"}</span></div>
+      </div>`;
+    }).join("");
+  }
+
+  function openChallenge(id) {
+    const c = PRACTICE.find(x => x.id === id);
+    if (!c) return;
+    pracCurrent = c;
+    pracHints = 0;
+    const state = getPractice();
+    const earned = state.done[c.id] || 0;
+    $("#pracGrid").hidden = true;
+    const box = $("#pracDetail");
+    box.hidden = false;
+    box.innerHTML = `
+      <div class="prac-detail-head">
+        <div><h4>${escapeHtml(c.title)}</h4>
+        <div class="prac-detail-meta">${LEVEL_NAME[c.level]} · ${c.cat} · 满分 ${c.points} 分${earned ? " · 已通关 +" + earned : ""}</div></div>
+        <button class="prac-nav-btn" id="pracBack">← 返回列表</button>
+      </div>
+      <div class="prac-task">${escapeHtml(c.desc)}</div>
+      <div class="prac-clue"><span class="prac-clue-label">密文 / 线索</span>${escapeHtml(c.clue)}</div>
+      <div class="prac-answer-row">
+        <input type="text" id="pracAnswer" placeholder="在这里输入你的答案..." autocomplete="off" />
+        <button class="btn primary" id="pracSubmit">提交答案</button>
+        <button class="btn ghost" id="pracSkip">跳过</button>
+      </div>
+      <div class="prac-hints">
+        <button class="prac-hint-btn" id="pracHint">💡 获取提示（本题最多 3 条）</button>
+        <div class="prac-hint-list" id="pracHintList"></div>
+      </div>
+      <div class="prac-feedback" id="pracFeedback" hidden></div>`;
+
+    $("#pracBack").addEventListener("click", closeChallenge);
+    $("#pracSkip").addEventListener("click", closeChallenge);
+    $("#pracHint").addEventListener("click", () => {
+      if (pracHints >= c.hints.length) { toast("提示已全部解锁"); return; }
+      const list = $("#pracHintList");
+      const item = document.createElement("div");
+      item.className = "prac-hint-item";
+      item.textContent = `提示 ${pracHints + 1}：${c.hints[pracHints]}`;
+      list.appendChild(item);
+      pracHints++;
+      if (pracHints >= c.hints.length) $("#pracHint").disabled = true;
+    });
+    $("#pracSubmit").addEventListener("click", () => {
+      const val = $("#pracAnswer").value.trim();
+      if (!val) return toast("请先输入答案");
+      const ok = c.answer.some(a => normAns(a) === normAns(val));
+      const fb = $("#pracFeedback");
+      fb.hidden = false;
+      if (ok) {
+        const gain = Math.max(5, c.points - pracHints * 3);
+        const state = getPractice();
+        const prev = state.done[c.id] || 0;
+        if (gain > prev) { state.done[c.id] = gain; save(STORE.practice, state); }
+        fb.className = "prac-feedback good";
+        fb.innerHTML = `✓ 通关！本题获得 <b>${gain}</b> 分${pracHints ? `（用了 ${pracHints} 条提示，扣 ${pracHints * 3} 分）` : ""}。${c.tool ? ` 想动手验证？去左侧「${TOOL_LABEL[c.tool] || "工具箱"}」试试。` : ""}<br><button class="prac-nav-btn" id="pracNext" style="margin-top:10px">下一题 →</button>`;
+        renderPractice();
+        $("#pracNext").addEventListener("click", nextChallenge);
+      } else {
+        fb.className = "prac-feedback bad";
+        fb.innerHTML = "✗ 还不对，再想想。可以点下方提示，或去工具箱里实际操作一遍。";
+      }
+    });
+    $("#pracAnswer").addEventListener("keydown", e => { if (e.key === "Enter") $("#pracSubmit").click(); });
+    $("#pracAnswer").focus();
+  }
+  const TOOL_LABEL = {
+    base64: "Base64 编解码", caesar: "凯撒密码", morse: "摩斯密码", hex: "Hex 十六进制",
+    url: "URL 编码", ascii: "ASCII 转换", hash: "哈希计算", symmetric: "对称加密 AES",
+    asymmetric: "非对称加密 RSA", hexview: "010 十六进制查看器", railfence: "栅栏密码", quiz: "CTF 小测验"
+  };
+  function closeChallenge() {
+    pracCurrent = null;
+    $("#pracDetail").hidden = true;
+    $("#pracGrid").hidden = false;
+    renderPractice();
+  }
+  function nextChallenge() {
+    const idx = PRACTICE.findIndex(c => c.id === (pracCurrent && pracCurrent.id));
+    const next = PRACTICE[idx + 1];
+    if (next) openChallenge(next.id);
+    else { toast("全部关卡已完成！"); closeChallenge(); }
+  }
+
+  $("#pracGrid").addEventListener("click", e => {
+    const card = e.target.closest("[data-chal]");
+    if (card) openChallenge(card.dataset.chal);
+  });
+  $("#pracFilters").addEventListener("click", e => {
+    const btn = e.target.closest(".prac-filter");
+    if (!btn) return;
+    pracFilter = btn.dataset.level;
+    $$(".prac-filter").forEach(b => b.classList.toggle("active", b === btn));
+    renderPractice();
+  });
+
+  /* ============================================================
    * CTF 测验
    * ============================================================ */
   const QUIZ = [
@@ -1886,6 +2184,7 @@ select { font-family: inherit; cursor: pointer; }
 
     renderHistory();
     renderProgress();
+    renderPractice();
     animateCounters();
     // 预填一些结果方便演示
     setText("b64-output", "");
