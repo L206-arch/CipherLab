@@ -198,7 +198,7 @@ body {
 .io-box label { font-size: 12px; color: var(--muted); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
 .copy-btn { font-size: 11px; color: var(--accent); cursor: pointer; user-select: none; }
 .copy-btn:hover { text-decoration: underline; }
-textarea, input[type="text"], input[type="password"], select {
+textarea, input[type="text"], input[type="password"], input[type="number"], input[type="file"], select {
   width: 100%; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 9px;
   color: var(--text); font-size: 14px; padding: 12px 13px; outline: none; resize: vertical;
   font-family: var(--mono); transition: border-color .2s, box-shadow .2s;
@@ -285,6 +285,12 @@ select { font-family: inherit; cursor: pointer; }
   padding: 11px 14px; border-radius: 6px;
 }
 .crypto-note b { color: var(--accent-2); }
+.hex-meta {
+  margin-top: 14px; font-size: 12px; color: var(--muted); line-height: 1.8;
+  background: var(--bg-soft); border: 1px solid var(--line); border-radius: 6px;
+  padding: 10px 14px; display: flex; gap: 24px; flex-wrap: wrap;
+}
+.hex-meta b { color: var(--accent-2); font-family: var(--mono); }
 .crypto-subhead {
   font-size: 13px; color: var(--accent); font-weight: 700; margin: 24px 0 10px;
   padding-left: 10px; border-left: 2px solid var(--accent);
@@ -408,7 +414,7 @@ select { font-family: inherit; cursor: pointer; }
       <h1 class="hero-title">让密码学学习<span class="accent">触手可及</span></h1>
       <p class="hero-desc">一个面向网络安全专业学生的 CTF 与密码学学习工具箱。<br>把课堂理论变成可交互、可练习、可验证的实战能力。</p>
       <div class="hero-stats">
-        <div class="stat"><strong data-count="10">0</strong><span>核心工具</span></div>
+        <div class="stat"><strong data-count="12">0</strong><span>核心工具</span></div>
         <div class="stat"><strong data-count="26">0</strong><span>凯撒爆破空间</span></div>
         <div class="stat"><strong data-count="100">0</strong><span>% 本地运算</span></div>
       </div>
@@ -439,7 +445,7 @@ select { font-family: inherit; cursor: pointer; }
     <aside class="sidebar">
       <div class="side-heading">
         <h2>工具集</h2>
-        <span class="side-count">10</span>
+        <span class="side-count">12</span>
       </div>
       <ul class="tool-list" id="toolList">
         <li><button class="tool-item active" data-tool="base64"><span class="tool-icon">64</span><span class="tool-label">Base64 编解码</span></button></li>
@@ -452,6 +458,8 @@ select { font-family: inherit; cursor: pointer; }
         <li><button class="tool-item" data-tool="symmetric"><span class="tool-icon">🔐</span><span class="tool-label">对称加密 AES</span></button></li>
         <li><button class="tool-item" data-tool="asymmetric"><span class="tool-icon">🔑</span><span class="tool-label">非对称加密 RSA</span></button></li>
         <li><button class="tool-item" data-tool="password"><span class="tool-icon">★</span><span class="tool-label">密码强度检测</span></button></li>
+        <li><button class="tool-item" data-tool="hexview"><span class="tool-icon">◫</span><span class="tool-label">010 十六进制查看器</span></button></li>
+        <li><button class="tool-item" data-tool="railfence"><span class="tool-icon">⌇</span><span class="tool-label">栅栏密码</span></button></li>
       </ul>
 
       <div class="side-divider"></div>
@@ -459,7 +467,7 @@ select { font-family: inherit; cursor: pointer; }
         <h2>学习进度</h2>
       </div>
       <div class="progress-box">
-        <div class="progress-row"><span>已体验工具</span><strong id="usedCount">0 / 10</strong></div>
+        <div class="progress-row"><span>已体验工具</span><strong id="usedCount">0 / 12</strong></div>
         <div class="progress-bar"><i id="usedBar" style="width:0%"></i></div>
         <div class="progress-row"><span>测验得分</span><strong id="quizScore">--</strong></div>
         <div class="progress-bar"><i id="quizBar" style="width:0%"></i></div>
@@ -807,6 +815,70 @@ select { font-family: inherit; cursor: pointer; }
         </div>
       </div>
 
+      <!-- 010 Editor 风格十六进制查看器 -->
+      <div class="panel" data-panel="hexview">
+        <div class="panel-head">
+          <div><h3>010 Editor 风格十六进制查看器</h3><p>本地读取文件二进制，按偏移展示十六进制与 ASCII，并识别常见文件头。文件不会离开浏览器。</p></div>
+          <span class="panel-tag">二进制分析</span>
+        </div>
+        <div class="control-row">
+          <div class="select-wrap">
+            <label>选择文件</label>
+            <input type="file" id="hexview-file" />
+          </div>
+        </div>
+        <div class="hex-meta" id="hexview-meta">
+          <span>文件名：<b id="hexview-name">—</b></span>
+          <span>大小：<b id="hexview-size">—</b></span>
+          <span>文件头：<b id="hexview-type">—</b></span>
+        </div>
+        <div class="io-box" style="margin-top:14px">
+          <label>十六进制转储 <span class="copy-btn" data-target="hexview-output">复制</span></label>
+          <textarea id="hexview-output" rows="14" readonly placeholder="选择文件后显示前 4096 字节的十六进制转储..."></textarea>
+        </div>
+        <div class="panel-actions">
+          <button class="btn primary" data-action="hexview-sample">加载示例数据</button>
+          <button class="btn ghost" data-action="hexview-clear">清空</button>
+        </div>
+        <div class="crypto-note">十六进制查看器是 CTF 中分析文件头、隐写数据和二进制结构的基础工具。本工具仅展示<b>前 4096 字节</b>，避免大文件卡顿；如需完整编辑请使用专业软件。</div>
+      </div>
+
+      <!-- 栅栏密码 -->
+      <div class="panel" data-panel="railfence">
+        <div class="panel-head">
+          <div><h3>栅栏密码</h3><p>将明文按“栅栏” zigzag 排列后按行读出完成加密；解密时按相同栅栏数还原排列位置。</p></div>
+          <span class="panel-tag">古典密码</span>
+        </div>
+        <div class="io-grid">
+          <div class="io-box">
+            <label>输入文本</label>
+            <textarea id="rail-input" placeholder="输入要加密或解密的文本..."></textarea>
+          </div>
+          <div class="io-box">
+            <label>输出结果 <span class="copy-btn" data-target="rail-output">复制</span></label>
+            <textarea id="rail-output" readonly placeholder="结果将显示在这里..."></textarea>
+          </div>
+        </div>
+        <div class="control-row">
+          <div class="select-wrap">
+            <label>模式</label>
+            <select id="rail-mode">
+              <option value="encrypt" selected>加密（按行读出）</option>
+              <option value="decrypt">解密（还原排列）</option>
+            </select>
+          </div>
+          <div class="select-wrap">
+            <label>栅栏数（2–10）</label>
+            <input type="number" id="rail-rails" min="2" max="10" value="3" />
+          </div>
+        </div>
+        <div class="panel-actions">
+          <button class="btn primary" data-action="rail-run">执行栅栏变换</button>
+          <button class="btn ghost" data-action="rail-clear">清空</button>
+        </div>
+        <div class="crypto-note">栅栏密码属于<b>换位密码（Transposition）</b>，不改变字符本身，只改变排列顺序。空格、标点也会参与换位；解密必须使用与加密相同的栅栏数。</div>
+      </div>
+
       <!-- CTF 测验 -->
       <div class="panel" data-panel="quiz">
         <div class="panel-head">
@@ -814,7 +886,7 @@ select { font-family: inherit; cursor: pointer; }
           <span class="panel-tag">练习</span>
         </div>
         <div class="quiz-box" id="quizBox">
-          <div class="quiz-progress">题目 <strong id="quizCurrent">1</strong> / <span id="quizTotal">8</span></div>
+          <div class="quiz-progress">题目 <strong id="quizCurrent">1</strong> / <span id="quizTotal">10</span></div>
           <h4 id="quizQuestion">加载中...</h4>
           <div class="quiz-options" id="quizOptions"></div>
           <div class="quiz-feedback" id="quizFeedback" hidden></div>
@@ -959,7 +1031,9 @@ select { font-family: inherit; cursor: pointer; }
 
   function setText(id, value) {
     const el = document.getElementById(id);
-    if (el) el.value = value;
+    if (!el) return el;
+    if ("value" in el && el.tagName !== "BUTTON") el.value = value;
+    else el.textContent = value;
     return el;
   }
   function getText(id) {
@@ -986,7 +1060,8 @@ select { font-family: inherit; cursor: pointer; }
   const TOOL_ID_MAP = {
     "Base64": "base64", "凯撒密码": "caesar", "摩斯密码": "morse", "Hex": "hex",
     "URL编码": "url", "ASCII": "ascii", "哈希": "hash",
-    "对称加密": "symmetric", "非对称加密": "asymmetric", "密码强度": "password"
+    "对称加密": "symmetric", "非对称加密": "asymmetric", "密码强度": "password",
+    "010 十六进制查看器": "hexview", "十六进制查看器": "hexview", "栅栏密码": "railfence"
   };
   function recordAction(tool, detail) {
     const hist = load(STORE.history, []);
@@ -1018,8 +1093,8 @@ select { font-family: inherit; cursor: pointer; }
 
   function renderProgress() {
     const used = load(STORE.used, []);
-    $("#usedCount").textContent = used.length + " / 10";
-    $("#usedBar").style.width = (used.length / 10 * 100) + "%";
+    $("#usedCount").textContent = used.length + " / 12";
+    $("#usedBar").style.width = (used.length / 12 * 100) + "%";
     const quiz = load(STORE.quiz, null);
     if (quiz) {
       $("#quizScore").textContent = quiz.score + " / " + quiz.total;
@@ -1506,6 +1581,42 @@ select { font-family: inherit; cursor: pointer; }
       btn.textContent = isPw ? "隐藏" : "显示";
     }
 
+    /* --- 010 十六进制查看器 --- */
+    if (action === "hexview-sample") {
+      const enc = new TextEncoder();
+      const head = enc.encode("CipherLab\x00\x01\x02\x03");
+      const sig = [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A];
+      const tail = enc.encode("\x00CTF\x00Hello World!");
+      const data = new Uint8Array(head.length + sig.length + tail.length + 8);
+      data.set(head, 0);
+      data.set(sig, head.length);
+      data.set(tail, head.length + sig.length);
+      renderHexDump(data.buffer, "sample.bin");
+      toast("已加载示例二进制数据");
+    }
+    if (action === "hexview-clear") {
+      setText("hexview-output", "");
+      setText("hexview-name", "—");
+      setText("hexview-size", "—");
+      setText("hexview-type", "—");
+      $("#hexview-file").value = "";
+    }
+
+    /* --- 栅栏密码 --- */
+    if (action === "rail-run") {
+      const v = getText("rail-input");
+      if (!v) return toast("请先输入文本");
+      let rails = parseInt($("#rail-rails").value, 10);
+      if (!Number.isFinite(rails) || rails < 2 || rails > 10) return toast("栅栏数需在 2–10 之间");
+      const out = $("#rail-mode").value === "decrypt"
+        ? railFenceDecrypt(v, rails)
+        : railFenceEncrypt(v, rails);
+      setText("rail-output", out);
+      recordAction("栅栏密码", "rails=" + rails + " · " + v);
+      toast("栅栏变换完成");
+    }
+    if (action === "rail-clear") { setText("rail-input", ""); setText("rail-output", ""); }
+
     /* --- 测验 --- */
     if (action === "quiz-restart") startQuiz();
   });
@@ -1534,6 +1645,91 @@ select { font-family: inherit; cursor: pointer; }
       const id = TOOL_ID_MAP[tool] || tool;
       if (!used.includes(id)) { used.push(id); save(STORE.used, used); renderProgress(); }
     }, 800);
+  }
+
+  /* ============================================================
+   * 010 Editor 风格十六进制查看器
+   * ============================================================ */
+  function detectFileType(bytes) {
+    const sig = Array.from(bytes.slice(0, 8)).map(b => b.toString(16).padStart(2, "0").toUpperCase()).join(" ");
+    const has = prefix => sig.startsWith(prefix);
+    if (has("89 50 4E 47")) return "PNG 图像";
+    if (has("FF D8 FF")) return "JPEG 图像";
+    if (has("25 50 44 46")) return "PDF 文档";
+    if (has("47 49 46 38")) return "GIF 图像";
+    if (has("50 4B 03 04")) return "ZIP 压缩包";
+    if (has("7F 45 4C 46")) return "ELF 可执行文件";
+    if (has("4D 5A")) return "PE / DOS 可执行文件";
+    if (has("42 4D")) return "BMP 图像";
+    if (has("52 49 46 46")) return "RIFF 容器（WAV/AVI）";
+    if (has("53 51 4C 69 74 65")) return "SQLite 数据库";
+    return "未知 / 文本文件";
+  }
+
+  function renderHexDump(buffer, name) {
+    const bytes = new Uint8Array(buffer);
+    const limit = Math.min(bytes.length, 4096);
+    const lines = [];
+    for (let off = 0; off < limit; off += 16) {
+      const slice = bytes.slice(off, Math.min(off + 16, limit));
+      const hex = Array.from(slice).map(b => b.toString(16).padStart(2, "0")).join(" ").padEnd(47, " ");
+      const ascii = Array.from(slice).map(b => (b >= 32 && b <= 126) ? String.fromCharCode(b) : ".").join("");
+      lines.push(off.toString(16).padStart(8, "0") + "  " + hex + "  |" + ascii + "|");
+    }
+    if (bytes.length > limit) {
+      lines.push("... 仅显示前 4096 字节，共 " + bytes.length + " 字节");
+    }
+    setText("hexview-output", lines.join("\n"));
+    setText("hexview-name", name);
+    setText("hexview-size", bytes.length.toLocaleString("zh-CN") + " B");
+    setText("hexview-type", detectFileType(bytes));
+    recordAction("010 十六进制查看器", name);
+  }
+
+  $("#hexview-file").addEventListener("change", e => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => renderHexDump(reader.result, file.name);
+    reader.readAsArrayBuffer(file);
+  });
+
+  /* ============================================================
+   * 栅栏密码
+   * ============================================================ */
+  function railFenceEncrypt(text, rails) {
+    if (rails <= 1) return text;
+    const rows = Array.from({ length: rails }, () => []);
+    let rail = 0, dir = 1;
+    for (const ch of text) {
+      rows[rail].push(ch);
+      if (rail === 0) dir = 1;
+      else if (rail === rails - 1) dir = -1;
+      rail += dir;
+    }
+    return rows.map(r => r.join("")).join("");
+  }
+
+  function railFenceDecrypt(text, rails) {
+    if (rails <= 1) return text;
+    const n = text.length;
+    const pattern = [];
+    let rail = 0, dir = 1;
+    for (let i = 0; i < n; i++) {
+      pattern.push(rail);
+      if (rail === 0) dir = 1;
+      else if (rail === rails - 1) dir = -1;
+      rail += dir;
+    }
+    const counts = Array(rails).fill(0);
+    pattern.forEach(r => counts[r]++);
+    const rows = [];
+    let pos = 0;
+    for (let r = 0; r < rails; r++) {
+      rows.push(text.slice(pos, pos + counts[r]).split(""));
+      pos += counts[r];
+    }
+    return pattern.map(r => rows[r].shift()).join("");
   }
 
   /* ============================================================
@@ -1587,6 +1783,18 @@ select { font-family: inherit; cursor: pointer; }
       options: ["RSA-2048", "SHA-256", "ML-KEM（FIPS 203）", "MD5"],
       answer: 2,
       explain: "NIST 在 2024-08-13 发布 FIPS 203（ML-KEM，原 CRYSTALS-Kyber）用于后量子密钥建立，同时发布 FIPS 204 与 FIPS 205 用于数字签名。"
+    },
+    {
+      q: "在 010 Editor 等十六进制工具中，文件头 89 50 4E 47 通常表示什么文件？",
+      options: ["PNG 图像", "JPEG 图像", "PDF 文档", "ZIP 压缩包"],
+      answer: 0,
+      explain: "89 50 4E 47 是 PNG 文件的标准 magic number；JPEG 以 FF D8 FF 开头，PDF 以 25 50 44 46（%PDF）开头，ZIP 以 50 4B 03 04 开头。"
+    },
+    {
+      q: "栅栏密码（Rail Fence）属于哪一类古典密码？",
+      options: ["单表替换密码", "换位密码（Transposition）", "分组密码", "哈希算法"],
+      answer: 1,
+      explain: "栅栏密码把字符按 zigzag 方式重新排列，不改变字符本身，属于换位密码；解密需要使用与加密相同的栅栏数。"
     }
   ];
 
