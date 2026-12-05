@@ -6,13 +6,13 @@ CipherLab 是一个面向网络安全学习者、CTF 入门者与密码学爱好
 
 ## 功能特性
 
-- **12 个核心工具**
-  - 编码转换：Base64、Hex、URL、ASCII
-  - 古典密码：凯撒（含 26 种偏移爆破）、摩斯、栅栏密码（2–10 栏加解密）
-  - 现代密码：AES-GCM 对称加密、RSA 非对称加密（含 OAEP 加解密、PSS 签名验签）
-  - 哈希与口令：SHA-1/256/512、密码强度检测
-  - 二进制分析：010 Editor 风格十六进制查看器（文件头识别、ASCII 转储）
-- **10 题 CTF 小测验**：自动计分、逐题解析，覆盖编码、古典密码、对称/非对称加密、AEAD、后量子标准、文件头识别与栅栏换位。
+- **18 个核心工具，按五大类组织**
+  - **编码转换**：Base64、Base32 / Base58、Hex、URL、ASCII
+  - **古典密码**：凯撒（26 种偏移爆破）、维吉尼亚（含卡西斯基密钥长度分析）、摩斯、栅栏密码
+  - **现代密码**：AES-GCM 对称加密、RSA（OAEP 加解密 / PSS 签名验签）、**国密 SM 系列**（SM2 密钥生成与签名验签、SM3 杂凑、SM4 ECB/CBC 加解密，纯 JS 实现）
+  - **哈希与校验**：SHA-1/224/256/384/512、MD5、SM3、哈希自动识别（按长度与特征推断 MD5/SHA/SM3/bcrypt/Argon2 等）、文件哈希校验（本地计算并比对）、密码强度检测
+  - **取证与识别**：010 Editor 风格十六进制查看器（文件头识别）、二维码识别（浏览器原生 BarcodeDetector）
+- **15 题 CTF 小测验**：自动计分、逐题解析，覆盖编码、古典/现代密码、AEAD、国密标准、后量子标准、文件头识别等。
 - **练习平台（15 关）**：入门 / 进阶 / 挑战三档闯关，涵盖 Base64、凯撒、Hex、摩斯、URL、ASCII、栅栏、哈希、双重编码、AEAD、RSA、文件头、后量子标准与组合题；支持逐级提示（每题最多 3 条，每条扣 3 分）、即时判分、积分累计与本地进度保存。
 - **前沿动态板块**：NIST FIPS 203/204/205、HQC、混合密钥交换、2030/2035 迁移时钟。
 - **学习闭环**：本地记录工具使用进度与测验成绩，刷新不丢失。
@@ -34,6 +34,8 @@ python -m http.server 8000
 - HTML5 + CSS3（科技深色主题、响应式布局）
 - 原生 JavaScript（无框架、无构建步骤）
 - Web Crypto API：`crypto.subtle.digest / encrypt / decrypt / sign / verify / deriveKey`
+- 纯 JS 密码学实现：MD5、SM3、SM4（ECB/CBC + PKCS#7）、SM2（BigInt 椭圆曲线点运算与签名验签）、Base32/Base58
+- 浏览器原生 `BarcodeDetector` API（二维码识别）
 - TextEncoder / TextDecoder（UTF-8 安全编解码）
 - LocalStorage（本地进度存储）
 

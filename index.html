@@ -322,6 +322,34 @@ select { font-family: inherit; cursor: pointer; }
 .prac-nav-btn { background: transparent; border: 1px solid var(--line); color: var(--muted); border-radius: 8px; padding: 7px 13px; font-size: 12px; cursor: pointer; }
 .prac-nav-btn:hover { border-color: var(--accent); color: var(--accent); }
 
+/* ========== 分类侧栏 / 新工具 ========== */
+.tool-group { padding: 14px 10px 5px; font-size: 10px; letter-spacing: 1.2px; color: var(--dim); text-transform: uppercase; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.tool-group::after { content: ""; flex: 1; height: 1px; background: var(--line-soft); }
+.tool-group:first-child { padding-top: 4px; }
+.sub-tabs { display: flex; gap: 8px; margin-bottom: 18px; border-bottom: 1px solid var(--line); }
+.sub-tab { background: transparent; border: none; border-bottom: 2px solid transparent; color: var(--muted); padding: 8px 14px; font-size: 13px; cursor: pointer; transition: .18s; }
+.sub-tab:hover { color: var(--text); }
+.sub-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+.sub-panel { display: none; }
+.sub-panel.active { display: block; }
+.drop-zone { border: 1.5px dashed var(--line); border-radius: 10px; padding: 24px; text-align: center; cursor: pointer; background: rgba(0,0,0,.15); transition: .18s; }
+.drop-zone:hover, .drop-zone.dragover { border-color: var(--accent); background: rgba(0,229,176,.05); }
+.drop-zone .dz-icon { font-size: 26px; display: block; margin-bottom: 8px; }
+.drop-zone .dz-text { font-size: 13px; color: var(--muted); }
+.drop-zone .dz-hint { font-size: 11px; color: var(--dim); margin-top: 4px; }
+.hash-list { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+.hash-row { display: grid; grid-template-columns: 92px 1fr auto; gap: 10px; align-items: center; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; }
+.hash-row .hl-name { font-size: 12px; color: var(--muted); font-family: var(--mono); }
+.hash-row .hl-val { font-family: var(--mono); font-size: 11px; color: var(--accent-2); word-break: break-all; }
+.hash-row .hl-match { font-size: 11px; font-family: var(--mono); padding: 2px 8px; border-radius: 10px; }
+.hl-match.ok { background: rgba(0,229,176,.15); color: var(--accent); }
+.hl-match.no { background: rgba(255,92,122,.12); color: var(--danger); }
+.detect-result { margin-top: 16px; }
+.detect-chip { display: inline-flex; align-items: center; gap: 8px; background: rgba(0,229,176,.1); border: 1px solid rgba(0,229,176,.3); color: var(--accent); border-radius: 8px; padding: 8px 14px; font-size: 13px; margin: 4px 6px 4px 0; }
+.detect-chip.low { background: rgba(255,184,77,.1); border-color: rgba(255,184,77,.3); color: var(--warn); }
+.qr-preview { max-width: 100%; max-height: 300px; border-radius: 10px; border: 1px solid var(--line); display: block; margin: 16px auto 0; }
+.sm-note { margin-top: 16px; }
+
 /* ========== 对称 / 非对称密码 ========== */
 .crypto-note {
   margin-top: 18px; font-size: 12px; color: var(--muted); line-height: 1.8;
@@ -459,7 +487,7 @@ select { font-family: inherit; cursor: pointer; }
       <h1 class="hero-title">让密码学学习<span class="accent">触手可及</span></h1>
       <p class="hero-desc">一个面向网络安全专业学生的 CTF 与密码学学习工具箱。<br>把课堂理论变成可交互、可练习、可验证的实战能力。</p>
       <div class="hero-stats">
-        <div class="stat"><strong data-count="12">0</strong><span>核心工具</span></div>
+        <div class="stat"><strong data-count="18">0</strong><span>核心工具</span></div>
         <div class="stat"><strong data-count="26">0</strong><span>凯撒爆破空间</span></div>
         <div class="stat"><strong data-count="100">0</strong><span>% 本地运算</span></div>
       </div>
@@ -490,21 +518,36 @@ select { font-family: inherit; cursor: pointer; }
     <aside class="sidebar">
       <div class="side-heading">
         <h2>工具集</h2>
-        <span class="side-count">12</span>
+        <span class="side-count">18</span>
       </div>
       <ul class="tool-list" id="toolList">
+        <li class="tool-group">编码转换</li>
         <li><button class="tool-item active" data-tool="base64"><span class="tool-icon">64</span><span class="tool-label">Base64 编解码</span></button></li>
-        <li><button class="tool-item" data-tool="caesar"><span class="tool-icon">C</span><span class="tool-label">凯撒密码</span></button></li>
-        <li><button class="tool-item" data-tool="morse"><span class="tool-icon">·–</span><span class="tool-label">摩斯密码</span></button></li>
+        <li><button class="tool-item" data-tool="base32"><span class="tool-icon">32</span><span class="tool-label">Base32 / Base58</span></button></li>
         <li><button class="tool-item" data-tool="hex"><span class="tool-icon">0x</span><span class="tool-label">Hex 十六进制</span></button></li>
         <li><button class="tool-item" data-tool="url"><span class="tool-icon">%</span><span class="tool-label">URL 编码</span></button></li>
         <li><button class="tool-item" data-tool="ascii"><span class="tool-icon">A</span><span class="tool-label">ASCII 转换</span></button></li>
-        <li><button class="tool-item" data-tool="hash"><span class="tool-icon">#</span><span class="tool-label">哈希计算</span></button></li>
+
+        <li class="tool-group">古典密码</li>
+        <li><button class="tool-item" data-tool="caesar"><span class="tool-icon">C</span><span class="tool-label">凯撒密码</span></button></li>
+        <li><button class="tool-item" data-tool="vigenere"><span class="tool-icon">V</span><span class="tool-label">维吉尼亚密码</span></button></li>
+        <li><button class="tool-item" data-tool="morse"><span class="tool-icon">·–</span><span class="tool-label">摩斯密码</span></button></li>
+        <li><button class="tool-item" data-tool="railfence"><span class="tool-icon">⌇</span><span class="tool-label">栅栏密码</span></button></li>
+
+        <li class="tool-group">现代密码</li>
         <li><button class="tool-item" data-tool="symmetric"><span class="tool-icon">🔐</span><span class="tool-label">对称加密 AES</span></button></li>
         <li><button class="tool-item" data-tool="asymmetric"><span class="tool-icon">🔑</span><span class="tool-label">非对称加密 RSA</span></button></li>
+        <li><button class="tool-item" data-tool="sm"><span class="tool-icon">国密</span><span class="tool-label">国密 SM 系列</span></button></li>
+
+        <li class="tool-group">哈希与校验</li>
+        <li><button class="tool-item" data-tool="hash"><span class="tool-icon">#</span><span class="tool-label">哈希计算</span></button></li>
+        <li><button class="tool-item" data-tool="hashdetect"><span class="tool-icon">?</span><span class="tool-label">哈希自动识别</span></button></li>
+        <li><button class="tool-item" data-tool="filehash"><span class="tool-icon">✓</span><span class="tool-label">文件哈希校验</span></button></li>
         <li><button class="tool-item" data-tool="password"><span class="tool-icon">★</span><span class="tool-label">密码强度检测</span></button></li>
+
+        <li class="tool-group">取证与识别</li>
         <li><button class="tool-item" data-tool="hexview"><span class="tool-icon">◫</span><span class="tool-label">010 十六进制查看器</span></button></li>
-        <li><button class="tool-item" data-tool="railfence"><span class="tool-icon">⌇</span><span class="tool-label">栅栏密码</span></button></li>
+        <li><button class="tool-item" data-tool="qrcode"><span class="tool-icon">▦</span><span class="tool-label">二维码识别</span></button></li>
       </ul>
 
       <div class="side-divider"></div>
@@ -512,7 +555,7 @@ select { font-family: inherit; cursor: pointer; }
         <h2>学习进度</h2>
       </div>
       <div class="progress-box">
-        <div class="progress-row"><span>已体验工具</span><strong id="usedCount">0 / 12</strong></div>
+        <div class="progress-row"><span>已体验工具</span><strong id="usedCount">0 / 18</strong></div>
         <div class="progress-bar"><i id="usedBar" style="width:0%"></i></div>
         <div class="progress-row"><span>测验得分</span><strong id="quizScore">--</strong></div>
         <div class="progress-bar"><i id="quizBar" style="width:0%"></i></div>
@@ -930,6 +973,189 @@ select { font-family: inherit; cursor: pointer; }
         <div class="crypto-note">栅栏密码属于<b>换位密码（Transposition）</b>，不改变字符本身，只改变排列顺序。空格、标点也会参与换位；解密必须使用与加密相同的栅栏数。</div>
       </div>
 
+      <!-- Base32 / Base58 -->
+      <div class="panel" data-panel="base32">
+        <div class="panel-head">
+          <div><h3>Base32 / Base58 编解码</h3><p>两种常见的安全文本编码：Base32 大小写不敏感，Base58 去掉了易混淆字符。</p></div>
+          <span class="panel-tag">编码转换</span>
+        </div>
+        <div class="sub-tabs" data-tabs="base32tabs">
+          <button class="sub-tab active" data-sub="b32">Base32</button>
+          <button class="sub-tab" data-sub="b58">Base58</button>
+        </div>
+        <div class="sub-panel active" data-subpanel="b32">
+          <div class="io-grid">
+            <div class="io-box"><label>输入内容（文本或 Base32 字符串）</label><textarea id="b32-input" placeholder="输入文本或 A-Z2-7 编码串..."></textarea></div>
+            <div class="io-box"><label>输出结果 <button class="copy-btn" data-target="b32-output">复制</button></label><textarea id="b32-output" readonly placeholder="结果将显示在这里..."></textarea></div>
+          </div>
+          <div class="panel-actions">
+            <button class="btn primary" data-action="b32-encode">Base32 编码</button>
+            <button class="btn" data-action="b32-decode">Base32 解码</button>
+            <button class="btn ghost" data-action="b32-clear">清空</button>
+          </div>
+          <div class="crypto-note">Base32 使用 <b>A–Z、2–7</b> 共 32 个字符，每 5 bit 编一个符号，常用于密钥备份（如 Google Authenticator）；Base58 去掉了 0/O/I/l 等易混淆字符。</div>
+        </div>
+        <div class="sub-panel" data-subpanel="b58">
+          <div class="io-grid">
+            <div class="io-box"><label>输入内容（文本或 Base58 字符串）</label><textarea id="b58-input" placeholder="输入文本或 Base58 字符串..."></textarea></div>
+            <div class="io-box"><label>输出结果 <button class="copy-btn" data-target="b58-output">复制</button></label><textarea id="b58-output" readonly placeholder="结果将显示在这里..."></textarea></div>
+          </div>
+          <div class="panel-actions">
+            <button class="btn primary" data-action="b58-encode">Base58 编码</button>
+            <button class="btn" data-action="b58-decode">Base58 解码</button>
+            <button class="btn ghost" data-action="b58-clear">清空</button>
+          </div>
+          <div class="crypto-note">Base58 广泛用于 <b>Bitcoin 地址、IPFS CID</b> 等场景。它不使用 0（零）、O（大写字母）、I（大写 i）、l（小写 L）以及 + / 符号，人工抄写更可靠。</div>
+        </div>
+      </div>
+
+      <!-- 维吉尼亚密码 -->
+      <div class="panel" data-panel="vigenere">
+        <div class="panel-head">
+          <div><h3>维吉尼亚密码</h3><p>多表替换密码的经典代表，用关键词循环移位，16 世纪由意大利人发明。</p></div>
+          <span class="panel-tag">古典密码</span>
+        </div>
+        <div class="io-grid">
+          <div class="io-box"><label>输入文本</label><textarea id="vig-input" placeholder="输入明文或密文..."></textarea></div>
+          <div class="io-box"><label>输出结果 <button class="copy-btn" data-target="vig-output">复制</button></label><textarea id="vig-output" readonly placeholder="结果将显示在这里..."></textarea></div>
+        </div>
+        <div class="control-row">
+          <div><label>密钥（关键词）</label><input type="text" id="vig-key" value="CIPHER" placeholder="例如 CIPHER" /></div>
+          <div><label>保留非字母字符</label><input type="checkbox" id="vig-keep" checked /></div>
+        </div>
+        <div class="panel-actions">
+          <button class="btn primary" data-action="vig-encrypt">加密 →</button>
+          <button class="btn" data-action="vig-decrypt">解密 →</button>
+          <button class="btn accent-btn" data-action="vig-analyze">分析密钥长度</button>
+          <button class="btn ghost" data-action="vig-clear">清空</button>
+        </div>
+        <div class="brute-result" id="vigAnalysis" hidden></div>
+        <div class="crypto-note">维吉尼亚密码用关键词的每个字母决定一行的凯撒位移，<b>同一明文字母在不同位置会被加密成不同密文</b>，有效抵抗单表频率分析。但密钥重复使用会留下周期规律，可用<b>卡西斯基（Kasiski）检验</b>与重合指数推测密钥长度。</div>
+      </div>
+
+      <!-- 国密 SM 系列 -->
+      <div class="panel" data-panel="sm">
+        <div class="panel-head">
+          <div><h3>国密 SM 系列</h3><p>SM2 椭圆曲线公钥密码、SM3 密码杂凑、SM4 分组密码 —— 全部本地实现。</p></div>
+          <span class="panel-tag">现代密码</span>
+        </div>
+        <div class="sub-tabs" data-tabs="smtabs">
+          <button class="sub-tab active" data-sub="sm2">SM2 密钥与签名</button>
+          <button class="sub-tab" data-sub="sm3">SM3 哈希</button>
+          <button class="sub-tab" data-sub="sm4">SM4 加解密</button>
+        </div>
+        <!-- SM2 -->
+        <div class="sub-panel active" data-subpanel="sm2">
+          <div class="panel-actions" style="margin-top:0"><button class="btn primary" data-action="sm2-gen">生成 SM2 密钥对</button></div>
+          <div class="io-grid" style="margin-top:16px">
+            <div class="io-box"><label>私钥 d（十六进制，256 bit）</label><textarea id="sm2-priv" placeholder="点击上方按钮生成..."></textarea></div>
+            <div class="io-box"><label>公钥 Q = (x, y)，128 位十六进制 <button class="copy-btn" data-target="sm2-pub">复制</button></label><textarea id="sm2-pub" readonly placeholder="点击上方按钮生成..."></textarea></div>
+          </div>
+          <div class="io-grid" style="margin-top:16px">
+            <div class="io-box"><label>待签名消息</label><textarea id="sm2-msg" placeholder="输入消息...">CipherLab 国密测试</textarea></div>
+            <div class="io-box"><label>签名结果 (r || s，128 位十六进制) <button class="copy-btn" data-target="sm2-sig">复制</button></label><textarea id="sm2-sig" readonly placeholder="签名结果..."></textarea></div>
+          </div>
+          <div class="panel-actions">
+            <button class="btn primary" data-action="sm2-sign">SM2 签名</button>
+            <button class="btn" data-action="sm2-verify">验证签名</button>
+            <button class="btn ghost" data-action="sm2-clear">清空</button>
+          </div>
+          <div class="crypto-note sm-note">SM2 基于素数域 GF(p) 上的椭圆曲线，安全强度高于 RSA-2048 且密钥更短。签名采用 <b>SM3 摘要 + 随机 k</b> 的椭圆曲线签名方案。此处为教学演示实现，<b>请勿用于生产环境</b>。</div>
+        </div>
+        <!-- SM3 -->
+        <div class="sub-panel" data-subpanel="sm3">
+          <div class="io-grid">
+            <div class="io-box"><label>输入文本</label><textarea id="sm3-input" placeholder="输入要计算 SM3 摘要的文本..."></textarea></div>
+            <div class="io-box"><label>SM3 摘要（256 bit） <button class="copy-btn" data-target="sm3-output">复制</button></label><textarea id="sm3-output" readonly placeholder="结果将显示在这里..."></textarea></div>
+          </div>
+          <div class="panel-actions">
+            <button class="btn primary" data-action="sm3-run">计算 SM3</button>
+            <button class="btn ghost" data-action="sm3-clear">清空</button>
+          </div>
+          <div class="crypto-note">SM3 是中国国家密码管理局发布的密码杂凑算法（GB/T 32905-2016），输出 <b>256 bit</b> 摘要，结构与 SHA-256 类似但消息扩展和压缩函数不同，广泛用于数字签名与完整性校验。</div>
+        </div>
+        <!-- SM4 -->
+        <div class="sub-panel" data-subpanel="sm4">
+          <div class="io-grid">
+            <div class="io-box"><label>输入文本</label><textarea id="sm4-input" placeholder="输入明文或十六进制密文...">Hello CipherLab 国密</textarea></div>
+            <div class="io-box"><label>输出结果 <button class="copy-btn" data-target="sm4-output">复制</button></label><textarea id="sm4-output" readonly placeholder="结果将显示在这里..."></textarea></div>
+          </div>
+          <div class="control-row">
+            <div><label>密钥（32 位十六进制）</label><input type="text" id="sm4-key" value="0123456789abcdeffedcba9876543210" /></div>
+            <div><label>模式</label><select id="sm4-mode"><option value="ecb-hex">ECB · 输出 Hex</option><option value="cbc-b64">CBC · 输出 Base64</option></select></div>
+          </div>
+          <div class="panel-actions">
+            <button class="btn primary" data-action="sm4-encrypt">加密 →</button>
+            <button class="btn" data-action="sm4-decrypt">解密 →</button>
+            <button class="btn accent-btn" data-action="sm4-random">随机密钥</button>
+            <button class="btn ghost" data-action="sm4-clear">清空</button>
+          </div>
+          <div class="crypto-note">SM4 是国密分组密码算法（GB/T 32907-2016），<b>分组 128 bit、密钥 128 bit</b>，32 轮非线性迭代。明文不足 16 字节时自动 PKCS#7 填充；CBC 模式会生成随机 IV 并拼接在密文前。</div>
+        </div>
+      </div>
+
+      <!-- 哈希自动识别 -->
+      <div class="panel" data-panel="hashdetect">
+        <div class="panel-head">
+          <div><h3>哈希自动识别</h3><p>粘贴一段摘要，通过长度和字符集自动推断可能的哈希算法。</p></div>
+          <span class="panel-tag">哈希与校验</span>
+        </div>
+        <div class="io-grid">
+          <div class="io-box"><label>待识别的哈希值</label><textarea id="hd-input" placeholder="粘贴 MD5 / SHA / SM3 等摘要..."></textarea></div>
+          <div class="io-box"><label>识别结果</label><textarea id="hd-output" readonly placeholder="点击识别后显示..."></textarea></div>
+        </div>
+        <div class="panel-actions">
+          <button class="btn primary" data-action="hd-run">自动识别</button>
+          <button class="btn ghost" data-action="hd-clear">清空</button>
+        </div>
+        <div class="detect-result" id="hdResult" hidden></div>
+        <div class="crypto-note">识别依据：<b>十六进制长度</b>（MD5=32、SHA-1=40、SM3/SHA-256=64、SHA-384=96、SHA-512=128、SHA-224=56、MD4=32、RIPEMD-160=40、CRC32=8）以及 Base64 / bcrypt / $argon2 等格式特征。相同长度的算法（如 SM3 与 SHA-256）需要结合上下文判断。</div>
+      </div>
+
+      <!-- 文件哈希校验 -->
+      <div class="panel" data-panel="filehash">
+        <div class="panel-head">
+          <div><h3>文件哈希校验</h3><p>本地计算文件摘要，与官方提供的哈希值比对，验证文件完整性。</p></div>
+          <span class="panel-tag">哈希与校验</span>
+        </div>
+        <div class="drop-zone" id="fhDrop" data-action="fh-pick">
+          <span class="dz-icon">📁</span>
+          <div class="dz-text">点击选择文件，或将文件拖放到这里</div>
+          <div class="dz-hint">文件仅在浏览器本地读取，不会上传 · 最大支持 200 MB</div>
+        </div>
+        <input type="file" id="fhFile" hidden />
+        <div class="control-row">
+          <div><label>预期哈希值（可选，留空则仅计算）</label><input type="text" id="fhExpected" placeholder="粘贴官方发布的哈希值进行比对" /></div>
+        </div>
+        <div class="panel-actions">
+          <button class="btn primary" data-action="fh-run">计算并校验</button>
+          <button class="btn ghost" data-action="fh-clear">清空</button>
+        </div>
+        <div class="hash-list" id="fhList" hidden></div>
+        <div class="crypto-note">支持 <b>MD5、SHA-1、SHA-224、SHA-256、SHA-384、SHA-512、SM3</b>。其中 SHA 系列使用浏览器原生 Web Crypto，MD5 与 SM3 为本地纯 JS 实现。比对结果以绿色 ✓ / 红色 ✗ 标识。</div>
+      </div>
+
+      <!-- 二维码识别 -->
+      <div class="panel" data-panel="qrcode">
+        <div class="panel-head">
+          <div><h3>二维码识别</h3><p>上传二维码图片，在浏览器本地解析出其中的文本 / 网址 / Wi-Fi 配置。</p></div>
+          <span class="panel-tag">取证与识别</span>
+        </div>
+        <div class="drop-zone" id="qrDrop" data-action="qr-pick">
+          <span class="dz-icon">▦</span>
+          <div class="dz-text">点击选择二维码图片，或将图片拖放到这里</div>
+          <div class="dz-hint">支持 PNG / JPG / WebP / GIF · 使用浏览器原生 BarcodeDetector</div>
+        </div>
+        <input type="file" id="qrFile" accept="image/*" hidden />
+        <div class="panel-actions">
+          <button class="btn primary" data-action="qr-run">识别二维码</button>
+          <button class="btn ghost" data-action="qr-clear">清空</button>
+        </div>
+        <div id="qrPreview"></div>
+        <div class="io-box" style="margin-top:16px"><label>识别结果 <button class="copy-btn" data-target="qr-output">复制</button></label><textarea id="qr-output" readonly placeholder="识别结果将显示在这里..."></textarea></div>
+        <div class="crypto-note">二维码识别依赖浏览器原生 <b>BarcodeDetector API</b>（Edge / Chrome 支持）。若当前浏览器不支持，可尝试用 Chrome/Edge 打开，或把二维码内容手动输入工具箱进行解码分析。</div>
+      </div>
+
       <!-- 练习平台 -->
       <div class="panel" data-panel="practice">
         <div class="panel-head">
@@ -958,7 +1184,7 @@ select { font-family: inherit; cursor: pointer; }
           <span class="panel-tag">练习</span>
         </div>
         <div class="quiz-box" id="quizBox">
-          <div class="quiz-progress">题目 <strong id="quizCurrent">1</strong> / <span id="quizTotal">10</span></div>
+          <div class="quiz-progress">题目 <strong id="quizCurrent">1</strong> / <span id="quizTotal">15</span></div>
           <h4 id="quizQuestion">加载中...</h4>
           <div class="quiz-options" id="quizOptions"></div>
           <div class="quiz-feedback" id="quizFeedback" hidden></div>
@@ -1023,7 +1249,7 @@ select { font-family: inherit; cursor: pointer; }
     <div class="feature-grid">
       <div class="feature-card"><div class="feature-icon">⚡</div><h3>即时反馈</h3><p>所有运算在浏览器本地完成，输入即得结果，学习过程零延迟。</p></div>
       <div class="feature-card"><div class="feature-icon">🔒</div><h3>数据安全</h3><p>纯前端架构，数据不离开你的设备，演练敏感内容也安心。</p></div>
-      <div class="feature-card"><div class="feature-icon">🧩</div><h3>体系覆盖</h3><p>涵盖编码、古典密码、对称加密、非对称加密、哈希、口令安全及后量子前沿。</p></div>
+      <div class="feature-card"><div class="feature-icon">🧩</div><h3>分类体系</h3><p>五大分类 18 个工具：编码转换、古典密码、现代密码（含国密 SM 系列）、哈希校验与取证识别。</p></div>
       <div class="feature-card"><div class="feature-icon">🚀</div><h3>闯关练习</h3><p>15 道三档难度实战关卡，配套逐级提示与积分系统，从解码新手练到密码高手。</p></div>
       <div class="feature-card"><div class="feature-icon">📈</div><h3>进度可视</h3><p>自动记录工具使用、练习闯关与测验成绩，学习成果一目了然。</p></div>
     </div>
@@ -1135,7 +1361,9 @@ select { font-family: inherit; cursor: pointer; }
     "Base64": "base64", "凯撒密码": "caesar", "摩斯密码": "morse", "Hex": "hex",
     "URL编码": "url", "ASCII": "ascii", "哈希": "hash",
     "对称加密": "symmetric", "非对称加密": "asymmetric", "密码强度": "password",
-    "010 十六进制查看器": "hexview", "十六进制查看器": "hexview", "栅栏密码": "railfence"
+    "010 十六进制查看器": "hexview", "十六进制查看器": "hexview", "栅栏密码": "railfence",
+    "Base32/58": "base32", "维吉尼亚": "vigenere", "国密 SM 系列": "sm",
+    "哈希自动识别": "hashdetect", "文件哈希校验": "filehash", "二维码识别": "qrcode"
   };
   function recordAction(tool, detail) {
     const hist = load(STORE.history, []);
@@ -1167,8 +1395,8 @@ select { font-family: inherit; cursor: pointer; }
 
   function renderProgress() {
     const used = load(STORE.used, []);
-    $("#usedCount").textContent = used.length + " / 12";
-    $("#usedBar").style.width = (used.length / 12 * 100) + "%";
+    $("#usedCount").textContent = used.length + " / 18";
+    $("#usedBar").style.width = (used.length / 18 * 100) + "%";
     const quiz = load(STORE.quiz, null);
     if (quiz) {
       $("#quizScore").textContent = quiz.score + " / " + quiz.total;
@@ -1700,8 +1928,228 @@ select { font-family: inherit; cursor: pointer; }
     }
     if (action === "rail-clear") { setText("rail-input", ""); setText("rail-output", ""); }
 
+    /* --- Base32 / Base58 --- */
+    if (action.startsWith("b32-")) {
+      const v = getText("b32-input");
+      if (action === "b32-clear") { setText("b32-input", ""); setText("b32-output", ""); return; }
+      if (!v) return toast("请先输入内容");
+      try {
+        const data = action === "b32-encode" ? new TextEncoder().encode(v) : base32Decode(v);
+        setText("b32-output", action === "b32-encode" ? base32Encode(data) : new TextDecoder().decode(data));
+        recordAction("Base32/58", v);
+      } catch (err) { toast(err.message || "Base32 转换失败"); }
+    }
+    if (action.startsWith("b58-")) {
+      const v = getText("b58-input");
+      if (action === "b58-clear") { setText("b58-input", ""); setText("b58-output", ""); return; }
+      if (!v) return toast("请先输入内容");
+      try {
+        const data = action === "b58-encode" ? new TextEncoder().encode(v) : base58Decode(v);
+        setText("b58-output", action === "b58-encode" ? base58Encode(data) : new TextDecoder().decode(data));
+        recordAction("Base32/58", v);
+      } catch (err) { toast(err.message || "Base58 转换失败"); }
+    }
+
+    /* --- 维吉尼亚 --- */
+    if (action.startsWith("vig-")) {
+      const v = getText("vig-input");
+      if (action === "vig-clear") {
+        setText("vig-input", ""); setText("vig-output", ""); $("#vigAnalysis").hidden = true; return;
+      }
+      if (!v) return toast("请先输入文本");
+      try {
+        if (action === "vig-analyze") {
+          const r = kasiskiAnalysis(v);
+          const box = $("#vigAnalysis");
+          box.hidden = false;
+          box.innerHTML = `<div class="brute-item hit"><span>IC</span><span>重合指数 ≈ ${r.ic.toFixed(4)}（英文文本约 0.0667）</span></div>` +
+            `<div class="brute-item"><span>KAS</span><span>卡西斯基高频周期：${r.ranked.length ? r.ranked.map(([k, c]) => k + "（权重 " + c + "）").join("、") : "未发现明显重复片段"}</span></div>` +
+            `<div class="brute-item hit"><span>KEY</span><span>最可能的密钥长度：<b>${r.bestN}</b> 位</span></div>`;
+          toast("分析完成");
+        } else {
+          const key = getText("vig-key");
+          const keep = $("#vig-keep").checked;
+          setText("vig-output", vigenereTransform(v, key, action === "vig-decrypt", keep));
+          recordAction("维吉尼亚", "key=" + key + " · " + v);
+        }
+      } catch (err) { toast(err.message || "维吉尼亚处理失败"); }
+    }
+
+    /* --- SM 系列 --- */
+    if (action === "sm2-gen") {
+      try {
+        const d = randomN();
+        const pub = ecMul(d, SM2_G);
+        setText("sm2-priv", bigToHex(d));
+        setText("sm2-pub", bigToHex(pub.x) + bigToHex(pub.y));
+        setText("sm2-sig", "");
+        toast("SM2 密钥对已生成");
+      } catch (err) { toast("生成失败：" + err.message); }
+    }
+    if (action === "sm2-sign") {
+      try {
+        const d = hexToBig(getText("sm2-priv"));
+        const ph = getText("sm2-pub").replace(/[\s:]/g, "");
+        if (ph.length !== 128) throw new Error("请先生成或输入 128 位公钥");
+        const pub = { x: BigInt("0x" + ph.slice(0, 64)), y: BigInt("0x" + ph.slice(64)) };
+        const sig = sm2Sign(d, pub, new TextEncoder().encode(getText("sm2-msg")));
+        setText("sm2-sig", bigToHex(sig.r) + bigToHex(sig.s));
+        recordAction("国密 SM 系列", "SM2 sign");
+        toast("签名完成（r || s）");
+      } catch (err) { toast("签名失败：" + err.message); }
+    }
+    if (action === "sm2-verify") {
+      try {
+        const ph = getText("sm2-pub").replace(/[\s:]/g, "");
+        const sh = getText("sm2-sig").replace(/[\s:]/g, "");
+        if (ph.length !== 128 || sh.length !== 128) throw new Error("公钥或签名格式不正确");
+        const pub = { x: BigInt("0x" + ph.slice(0, 64)), y: BigInt("0x" + ph.slice(64)) };
+        const ok = sm2Verify(pub, new TextEncoder().encode(getText("sm2-msg")), BigInt("0x" + sh.slice(0, 64)), BigInt("0x" + sh.slice(64)));
+        toast(ok ? "✓ 签名验证通过" : "✗ 签名验证失败");
+        recordAction("国密 SM 系列", "SM2 verify " + (ok ? "ok" : "fail"));
+      } catch (err) { toast("验证失败：" + err.message); }
+    }
+    if (action === "sm2-clear") {
+      ["sm2-priv", "sm2-pub", "sm2-msg", "sm2-sig"].forEach(id => setText(id, ""));
+    }
+    if (action === "sm3-run") {
+      const v = getText("sm3-input");
+      if (!v) return toast("请先输入文本");
+      try {
+        setText("sm3-output", bytesToHex(sm3Bytes(new TextEncoder().encode(v))));
+        recordAction("国密 SM 系列", "SM3 hash");
+      } catch (err) { toast("SM3 计算失败：" + err.message); }
+    }
+    if (action === "sm3-clear") { setText("sm3-input", ""); setText("sm3-output", ""); }
+    if (action === "sm4-random") {
+      const a = new Uint8Array(16); crypto.getRandomValues(a);
+      setText("sm4-key", bytesToHex(a));
+      toast("已生成随机 128 位密钥");
+    }
+    if (action === "sm4-encrypt" || action === "sm4-decrypt") {
+      try {
+        const key = hexToBytes(getText("sm4-key"));
+        if (key.length !== 16) throw new Error("SM4 密钥必须为 32 位十六进制（16 字节）");
+        const v = getText("sm4-input");
+        if (!v) return toast("请先输入内容");
+        const mode = $("#sm4-mode").value;
+        if (action === "sm4-encrypt") {
+          const data = new TextEncoder().encode(v);
+          const enc = mode === "cbc-b64" ? sm4CbcEncrypt(data, key, crypto.getRandomValues(new Uint8Array(16)))
+                                         : sm4Encrypt(data, key);
+          setText("sm4-output", mode === "cbc-b64" ? btoa(String.fromCharCode(...enc)) : bytesToHex(enc));
+          recordAction("国密 SM 系列", "SM4 " + mode);
+        } else {
+          const data = mode === "cbc-b64" ? Uint8Array.from(atob(v), c => c.charCodeAt(0)) : hexToBytes(v);
+          setText("sm4-output", new TextDecoder().decode(mode === "cbc-b64" ? sm4CbcDecrypt(data, key) : sm4Decrypt(data, key)));
+          recordAction("国密 SM 系列", "SM4 decrypt");
+        }
+      } catch (err) { toast("SM4 处理失败：" + err.message); }
+    }
+    if (action === "sm4-clear") { setText("sm4-input", ""); setText("sm4-output", ""); }
+
+    /* --- 哈希自动识别 --- */
+    if (action === "hd-run") {
+      const v = getText("hd-input");
+      if (!v) return toast("请先粘贴哈希值");
+      const res = detectHash(v);
+      const box = $("#hdResult");
+      box.hidden = false;
+      box.innerHTML = res.map(r =>
+        `<div class="detect-chip ${r.confidence === "low" ? "low" : ""}"><b>${escapeHtml(r.name)}</b><span>${r.confidence === "high" ? "高置信" : r.confidence === "medium" ? "中等置信" : "低置信"}</span></div>`
+      ).join("") + `<div class="crypto-note">${escapeHtml(res.map(r => r.note).join("；"))}</div>`;
+      setText("hd-output", res.map(r => r.name).join(" / "));
+      recordAction("哈希自动识别", v);
+    }
+    if (action === "hd-clear") { setText("hd-input", ""); setText("hd-output", ""); $("#hdResult").hidden = true; }
+
+    /* --- 文件哈希校验 --- */
+    if (action === "fh-pick") $("#fhFile").click();
+    if (action === "fh-run") {
+      const file = $("#fhFile").files[0];
+      if (!file) return toast("请先选择文件");
+      if (file.size > 200 * 1024 * 1024) return toast("文件超过 200 MB 限制");
+      try {
+        const buf = await file.arrayBuffer();
+        const data = new Uint8Array(buf);
+        const list = [];
+        list.push(["MD5", bytesToHex(md5Bytes(data))]);
+        list.push(["SM3", bytesToHex(sm3Bytes(data))]);
+        const names = { "SHA-1": "SHA-1", "SHA-224": "SHA-224", "SHA-256": "SHA-256", "SHA-384": "SHA-384", "SHA-512": "SHA-512" };
+        for (const name of Object.keys(names)) {
+          try { list.push([name, bytesToHex(new Uint8Array(await crypto.subtle.digest(name, buf)))]); }
+          catch (e) { /* 某些浏览器不支持 SHA-224 */ }
+        }
+        const expected = getText("fhExpected").trim().toLowerCase().replace(/[\s:]/g, "");
+        const box = $("#fhList");
+        box.hidden = false;
+        box.innerHTML = `<div class="crypto-note" style="margin-top:0">文件：<b>${escapeHtml(file.name)}</b> · ${(file.size / 1024).toFixed(2)} KB</div>` +
+          list.map(([name, val]) => {
+            const match = expected ? (expected === val ? '<span class="hl-match ok">✓ 匹配</span>' : '<span class="hl-match no">✗ 不匹配</span>') : "";
+            return `<div class="hash-row"><span class="hl-name">${name}</span><span class="hl-val">${val}</span>${match}</div>`;
+          }).join("");
+        recordAction("文件哈希校验", file.name + " · " + file.size + "B");
+        toast("文件摘要计算完成");
+      } catch (err) { toast("文件读取失败：" + err.message); }
+    }
+    if (action === "fh-clear") {
+      $("#fhFile").value = ""; setText("fhExpected", ""); $("#fhList").hidden = true;
+    }
+
+    /* --- 二维码识别 --- */
+    if (action === "qr-pick") $("#qrFile").click();
+    if (action === "qr-run") {
+      const file = $("#qrFile").files[0];
+      if (!file) return toast("请先选择二维码图片");
+      if (!("BarcodeDetector" in window)) return toast("当前浏览器不支持 BarcodeDetector，请用 Edge / Chrome 打开");
+      try {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        await new Promise((resolve, reject) => { img.onload = resolve; img.onerror = reject; img.src = url; });
+        $("#qrPreview").innerHTML = `<img class="qr-preview" src="${url}" alt="二维码预览" />`;
+        const detector = new BarcodeDetector({ formats: ["qr_code"] });
+        const codes = await detector.detect(img);
+        const text = codes.length ? codes.map(c => c.rawValue).join("\n") : "未识别到二维码，请确认图片清晰且完整";
+        setText("qr-output", text);
+        recordAction("二维码识别", file.name);
+        toast(codes.length ? `识别到 ${codes.length} 个二维码` : "未识别到二维码");
+      } catch (err) { toast("识别失败：" + err.message); }
+    }
+    if (action === "qr-clear") {
+      $("#qrFile").value = ""; $("#qrPreview").innerHTML = ""; setText("qr-output", "");
+    }
+
     /* --- 测验 --- */
     if (action === "quiz-restart") startQuiz();
+  });
+
+  /* 子标签切换（Base32/58、SM 系列） */
+  document.addEventListener("click", e => {
+    const tab = e.target.closest(".sub-tab");
+    if (!tab) return;
+    const group = tab.closest("[data-tabs]");
+    if (!group) return;
+    $$(".sub-tab", group).forEach(b => b.classList.toggle("active", b === tab));
+    const panel = tab.closest(".panel");
+    $$(".sub-panel", panel).forEach(p => p.classList.toggle("active", p.dataset.subpanel === tab.dataset.sub));
+  });
+
+  /* 文件拖放 */
+  [["fhDrop", "fhFile"], ["qrDrop", "qrFile"]].forEach(([zoneId, inputId]) => {
+    const zone = $("#" + zoneId), input = $("#" + inputId);
+    if (!zone) return;
+    zone.addEventListener("dragover", e => { e.preventDefault(); zone.classList.add("dragover"); });
+    zone.addEventListener("dragleave", () => zone.classList.remove("dragover"));
+    zone.addEventListener("drop", e => {
+      e.preventDefault(); zone.classList.remove("dragover");
+      if (e.dataTransfer.files.length) {
+        input.files = e.dataTransfer.files;
+        zone.querySelector(".dz-text").textContent = "已选择：" + e.dataTransfer.files[0].name;
+      }
+    });
+    input.addEventListener("change", () => {
+      if (input.files.length) zone.querySelector(".dz-text").textContent = "已选择：" + input.files[0].name;
+    });
   });
 
   /* 凯撒滑块实时显示数值 */
@@ -1813,6 +2261,416 @@ select { font-family: inherit; cursor: pointer; }
       pos += counts[r];
     }
     return pattern.map(r => rows[r].shift()).join("");
+  }
+
+  /* ============================================================
+   * 新工具：Base32/58 · 维吉尼亚 · SM 系列 · 哈希识别 · 文件校验 · 二维码
+   * ============================================================ */
+  const bytesToHex = bytes => Array.from(bytes).map(b => b.toString(16).padStart(2, "0")).join("");
+  const hexToBytes = hex => {
+    const clean = String(hex).replace(/[\s:]/g, "");
+    if (!/^[0-9a-f]*$/i.test(clean) || clean.length % 2) throw new Error("无效的十六进制字符串");
+    return Uint8Array.from(clean.match(/.{2}/g) || [], x => parseInt(x, 16));
+  };
+  const rotl32 = (x, n) => (((x << n) | (x >>> (32 - n))) >>> 0);
+
+  /* ---------- MD5（纯 JS，用于文件校验） ---------- */
+  function md5Bytes(bytes) {
+    const len = bytes.length, bitLen = len * 8;
+    const buf = new Uint8Array((((len + 8) >> 6) + 1) * 64);
+    buf.set(bytes); buf[len] = 0x80;
+    const dv = new DataView(buf.buffer);
+    dv.setUint32(buf.length - 8, bitLen >>> 0, true);
+    dv.setUint32(buf.length - 4, Math.floor(bitLen / 4294967296), true);
+    let a0 = 0x67452301, b0 = 0xefcdab89, c0 = 0x98badcfe, d0 = 0x10325476;
+    const S = [7,12,17,22, 7,12,17,22, 7,12,17,22, 7,12,17,22,
+               5, 9,14,20, 5, 9,14,20, 5, 9,14,20, 5, 9,14,20,
+               4,11,16,23, 4,11,16,23, 4,11,16,23, 4,11,16,23,
+               6,10,15,21, 6,10,15,21, 6,10,15,21, 6,10,15,21];
+    const K = new Uint32Array(64);
+    for (let i = 0; i < 64; i++) K[i] = Math.floor(Math.abs(Math.sin(i + 1)) * 4294967296) >>> 0;
+    for (let off = 0; off < buf.length; off += 64) {
+      const M = new Uint32Array(16);
+      for (let i = 0; i < 16; i++) M[i] = dv.getUint32(off + i * 4, true);
+      let A = a0, B = b0, C = c0, D = d0;
+      for (let i = 0; i < 64; i++) {
+        let F, g;
+        if (i < 16)      { F = (B & C) | (~B & D);     g = i; }
+        else if (i < 32) { F = (D & B) | (~D & C);     g = (5 * i + 1) % 16; }
+        else if (i < 48) { F = B ^ C ^ D;              g = (3 * i + 5) % 16; }
+        else             { F = C ^ (B | ~D);           g = (7 * i) % 16; }
+        const tmp = (A + F + K[i] + M[g]) >>> 0;
+        const r = ((tmp << S[i]) | (tmp >>> (32 - S[i]))) >>> 0;
+        A = D; D = C; C = B; B = (B + r) >>> 0;
+      }
+      a0 = (a0 + A) >>> 0; b0 = (b0 + B) >>> 0; c0 = (c0 + C) >>> 0; d0 = (d0 + D) >>> 0;
+    }
+    const out = new Uint8Array(16), odv = new DataView(out.buffer);
+    odv.setUint32(0, a0, true); odv.setUint32(4, b0, true);
+    odv.setUint32(8, c0, true); odv.setUint32(12, d0, true);
+    return out;
+  }
+
+  /* ---------- SM3 密码杂凑（GB/T 32905-2016） ---------- */
+  function sm3Bytes(bytes) {
+    const IV = [0x7380166f,0x4914b2b9,0x172442d7,0xda8a0600,0xa96f30bc,0x163138aa,0xe38dee4d,0xb0fb0e4e];
+    const total = Math.ceil((bytes.length + 9) / 64) * 64;
+    const msg = new Uint8Array(total);
+    msg.set(bytes); msg[bytes.length] = 0x80;
+    const dv = new DataView(msg.buffer);
+    const bitLen = bytes.length * 8;
+    dv.setUint32(total - 8, Math.floor(bitLen / 4294967296), false);
+    dv.setUint32(total - 4, bitLen >>> 0, false);
+    const W = new Uint32Array(68), Wp = new Uint32Array(64);
+    let V = IV.slice();
+    for (let off = 0; off < total; off += 64) {
+      for (let j = 0; j < 16; j++) W[j] = dv.getUint32(off + j * 4, false);
+      for (let j = 16; j < 68; j++) {
+        const p1in = (W[j-16] ^ W[j-9] ^ rotl32(W[j-3],15)) >>> 0;
+        const p1 = (p1in ^ rotl32(p1in,15) ^ rotl32(p1in,23)) >>> 0;
+        W[j] = (p1 ^ rotl32(W[j-13],7) ^ W[j-6]) >>> 0;
+      }
+      for (let j = 0; j < 64; j++) Wp[j] = (W[j] ^ W[j+4]) >>> 0;
+      let [A,B,C,D,E,F,G,H] = V;
+      for (let j = 0; j < 64; j++) {
+        const Tj = j < 16 ? 0x79cc4519 : 0x7a879d8a;
+        const FF = j < 16 ? (A^B^C) : ((A&B)|(A&C)|(B&C));
+        const GG = j < 16 ? (E^F^G) : ((E&F)|(~E&G));
+        const SS1 = rotl32((rotl32(A,12) + E + rotl32(Tj, j % 32)) >>> 0, 7);
+        const SS2 = (SS1 ^ rotl32(A,12)) >>> 0;
+        const TT1 = (FF + D + SS2 + Wp[j]) >>> 0;
+        const TT2 = (GG + H + SS1 + W[j]) >>> 0;
+        D = C; C = rotl32(B,9); B = A; A = TT1;
+        H = G; G = rotl32(F,19); F = E;
+        E = (TT2 ^ rotl32(TT2,9) ^ rotl32(TT2,17)) >>> 0;
+      }
+      V = [V[0]^A, V[1]^B, V[2]^C, V[3]^D, V[4]^E, V[5]^F, V[6]^G, V[7]^H].map(x => x >>> 0);
+    }
+    const out = new Uint8Array(32), odv = new DataView(out.buffer);
+    V.forEach((v, i) => odv.setUint32(i * 4, v, false));
+    return out;
+  }
+
+  /* ---------- SM4 分组密码（GB/T 32907-2016） ---------- */
+  const SM4_S = [
+    0xd6,0x90,0xe9,0xfe,0xcc,0xe1,0x3d,0xb7,0x16,0xb6,0x14,0xc2,0x28,0xfb,0x2c,0x05,
+    0x2b,0x67,0x9a,0x76,0x2a,0xbe,0x04,0xc3,0xaa,0x44,0x13,0x26,0x49,0x86,0x06,0x99,
+    0x9c,0x42,0x50,0xf4,0x91,0xef,0x98,0x7a,0x33,0x54,0x0b,0x43,0xed,0xcf,0xac,0x62,
+    0xe4,0xb3,0x1c,0xa9,0xc9,0x08,0xe8,0x95,0x80,0xdf,0x94,0xfa,0x75,0x8f,0x3f,0xa6,
+    0x47,0x07,0xa7,0xfc,0xf3,0x73,0x17,0xba,0x83,0x59,0x3c,0x19,0xe6,0x85,0x4f,0xa8,
+    0x68,0x6b,0x81,0xb2,0x71,0x64,0xda,0x8b,0xf8,0xeb,0x0f,0x4b,0x70,0x56,0x9d,0x35,
+    0x1e,0x24,0x0e,0x5e,0x63,0x58,0xd1,0xa2,0x25,0x22,0x7c,0x3b,0x01,0x21,0x78,0x87,
+    0xd4,0x00,0x46,0x57,0x9f,0xd3,0x27,0x52,0x4c,0x36,0x02,0xe7,0xa0,0xc4,0xc8,0x9e,
+    0xea,0xbf,0x8a,0xd2,0x40,0xc7,0x38,0xb5,0xa3,0xf7,0xf2,0xce,0xf9,0x61,0x15,0xa1,
+    0xe0,0xae,0x5d,0xa4,0x9b,0x34,0x1a,0x55,0xad,0x93,0x32,0x30,0xf5,0x8c,0xb1,0xe3,
+    0x1d,0xf6,0xe2,0x2e,0x82,0x66,0xca,0x60,0xc0,0x29,0x23,0xab,0x0d,0x53,0x4e,0x6f,
+    0xd5,0xdb,0x37,0x45,0xde,0xfd,0x8e,0x2f,0x03,0xff,0x6a,0x72,0x6d,0x6c,0x5b,0x51,
+    0x8d,0x1b,0xaf,0x92,0xbb,0xdd,0xbc,0x7f,0x11,0xd9,0x5c,0x41,0x1f,0x10,0x5a,0xd8,
+    0x0a,0xc1,0x31,0x88,0xa5,0xcd,0x7b,0xbd,0x2d,0x74,0xd0,0x12,0xb8,0xe5,0xb4,0xb0,
+    0x89,0x69,0x97,0x4a,0x0c,0x96,0x77,0x7e,0x65,0xb9,0xf1,0x09,0xc5,0x6e,0xc6,0x84,
+    0x18,0xf0,0x7d,0xec,0x3a,0xdc,0x4d,0x20,0x79,0xee,0x5f,0x3e,0xd7,0xcb,0x39,0x48
+  ];
+  const SM4_CK = [
+    0x00070e15,0x1c232a31,0x383f464d,0x545b6269,0x70777e85,0x8c939aa1,0xa8afb6bd,0xc4cbd2d9,
+    0xe0e7eef5,0xfc030a11,0x181f262d,0x343b4249,0x50575e65,0x6c737a81,0x888f969d,0xa4abb2b9,
+    0xc0c7ced5,0xdce3eaf1,0xf8ff060d,0x141b2229,0x30373e45,0x4c535a61,0x686f767d,0x848b9299,
+    0xa0a7aeb5,0xbcc3cad1,0xd8dfe6ed,0xf4fb0209,0x10171e25,0x2c333a41,0x484f565d,0x646b7279
+  ];
+  const sm4Tau = x => ((SM4_S[(x>>>24)&255]<<24) | (SM4_S[(x>>>16)&255]<<16) | (SM4_S[(x>>>8)&255]<<8) | SM4_S[x&255]) >>> 0;
+  function sm4ExpandKey(keyBytes) {
+    const FK = [0xa3b1bac6,0x56aa3350,0x677d9197,0xb27022dc];
+    const K = [];
+    for (let i = 0; i < 4; i++)
+      K.push((((keyBytes[4*i]<<24)|(keyBytes[4*i+1]<<16)|(keyBytes[4*i+2]<<8)|keyBytes[4*i+3]) >>> 0) ^ FK[i]);
+    const rk = [];
+    for (let i = 0; i < 32; i++) {
+      const t = (K[i+1] ^ K[i+2] ^ K[i+3] ^ SM4_CK[i]) >>> 0;
+      const tp = (sm4Tau(t) ^ rotl32(sm4Tau(t),13) ^ rotl32(sm4Tau(t),23)) >>> 0;
+      K[i+4] = (K[i] ^ tp) >>> 0;
+      rk.push(K[i+4]);
+    }
+    return rk;
+  }
+  function sm4Block(block, rk) {
+    const X = [];
+    for (let i = 0; i < 4; i++) X.push(((block[4*i]<<24)|(block[4*i+1]<<16)|(block[4*i+2]<<8)|block[4*i+3]) >>> 0);
+    const T = x => { const y = sm4Tau(x); return (y ^ rotl32(y,2) ^ rotl32(y,10) ^ rotl32(y,18) ^ rotl32(y,24)) >>> 0; };
+    for (let i = 0; i < 32; i++) X[i+4] = (X[i] ^ T((X[i+1] ^ X[i+2] ^ X[i+3] ^ rk[i]) >>> 0)) >>> 0;
+    const out = new Uint8Array(16);
+    for (let i = 0; i < 4; i++) { const v = X[35-i] >>> 0; out[4*i]=(v>>>24)&255; out[4*i+1]=(v>>>16)&255; out[4*i+2]=(v>>>8)&255; out[4*i+3]=v&255; }
+    return out;
+  }
+  function sm4Encrypt(data, keyBytes) {
+    const rk = sm4ExpandKey(keyBytes);
+    const pad = 16 - (data.length % 16);
+    const padded = new Uint8Array(data.length + pad);
+    padded.set(data); for (let i = data.length; i < padded.length; i++) padded[i] = pad;
+    const out = new Uint8Array(padded.length);
+    for (let i = 0; i < padded.length; i += 16) out.set(sm4Block(padded.slice(i, i+16), rk), i);
+    return out;
+  }
+  function sm4Decrypt(data, keyBytes) {
+    if (!data.length || data.length % 16) throw new Error("密文长度必须是 16 字节的倍数");
+    const rk = sm4ExpandKey(keyBytes).slice().reverse();
+    const out = new Uint8Array(data.length);
+    for (let i = 0; i < data.length; i += 16) out.set(sm4Block(data.slice(i, i+16), rk), i);
+    const pad = out[out.length - 1];
+    if (pad < 1 || pad > 16) throw new Error("PKCS#7 填充无效，密钥可能错误");
+    return out.slice(0, out.length - pad);
+  }
+  function sm4CbcEncrypt(data, keyBytes, iv) {
+    const rk = sm4ExpandKey(keyBytes);
+    const pad = 16 - (data.length % 16);
+    const padded = new Uint8Array(data.length + pad);
+    padded.set(data); for (let i = data.length; i < padded.length; i++) padded[i] = pad;
+    const out = new Uint8Array(16 + padded.length);
+    out.set(iv, 0);
+    let prev = iv;
+    for (let i = 0; i < padded.length; i += 16) {
+      const x = new Uint8Array(16);
+      for (let j = 0; j < 16; j++) x[j] = padded[i+j] ^ prev[j];
+      prev = sm4Block(x, rk);
+      out.set(prev, 16 + i);
+    }
+    return out;
+  }
+  function sm4CbcDecrypt(data, keyBytes) {
+    if (data.length < 32 || (data.length - 16) % 16) throw new Error("密文格式无效（需含 16 字节 IV）");
+    const rk = sm4ExpandKey(keyBytes).slice().reverse();
+    const iv = data.slice(0, 16);
+    const out = new Uint8Array(data.length - 16);
+    let prev = iv;
+    for (let i = 16; i < data.length; i += 16) {
+      const cur = data.slice(i, i + 16);
+      const dec = sm4Block(cur, rk);
+      for (let j = 0; j < 16; j++) out[i - 16 + j] = dec[j] ^ prev[j];
+      prev = cur;
+    }
+    const pad = out[out.length - 1];
+    if (pad < 1 || pad > 16) throw new Error("PKCS#7 填充无效，密钥或 IV 可能错误");
+    return out.slice(0, out.length - pad);
+  }
+
+  /* ---------- SM2 椭圆曲线（BigInt） ---------- */
+  const SM2_P = BigInt("0xFFFFFFFEFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF00000000FFFFFFFFFFFFFFFF");
+  const SM2_A = BigInt("0xFFFFFFFEFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF00000000FFFFFFFFFFFFFFFC");
+  const SM2_B = BigInt("0x28E9FA9E9D9F5E344D5A9E4BCF6509A7F39789F515AB8F92DDBCBD414D940E93");
+  const SM2_N = BigInt("0xFFFFFFFEFFFFFFFFFFFFFFFFFFFFFFFF7203DF6B21C6052B53BBF40939D54123");
+  const SM2_G = {
+    x: BigInt("0x32C4AE2C1F1981195F9904466A39C9948FE30BBFF2660BE1715A4589334C74C7"),
+    y: BigInt("0xBC3736A2F4F6779C59BDCEE36B692153D0A9877CC62A474002DF32E52139F0A0")
+  };
+  const modP = a => ((a % SM2_P) + SM2_P) % SM2_P;
+  const modN = a => ((a % SM2_N) + SM2_N) % SM2_N;
+  function modInv(a, m) {
+    a = ((a % m) + m) % m;
+    let [old_r, r] = [a, m], [old_s, s] = [1n, 0n];
+    while (r !== 0n) { const q = old_r / r; [old_r, r] = [r, old_r - q * r]; [old_s, s] = [s, old_s - q * s]; }
+    if (old_r !== 1n) throw new Error("模逆不存在");
+    return ((old_s % m) + m) % m;
+  }
+  function ecAdd(P, Q) {
+    if (!P) return Q; if (!Q) return P;
+    if (P.x === Q.x && modP(P.y + Q.y) === 0n) return null;
+    let lambda;
+    if (P.x === Q.x) lambda = modP(modP(3n * P.x * P.x + SM2_A) * modInv(2n * P.y, SM2_P));
+    else lambda = modP(modP(Q.y - P.y) * modInv(modP(Q.x - P.x), SM2_P));
+    const x = modP(lambda * lambda - P.x - Q.x);
+    return { x, y: modP(lambda * (P.x - x) - P.y) };
+  }
+  function ecMul(k, P) {
+    let R = null, Q = P;
+    while (k > 0n) { if (k & 1n) R = ecAdd(R, Q); Q = ecAdd(Q, Q); k >>= 1n; }
+    return R;
+  }
+  const bigToHex = (v, bytes = 32) => v.toString(16).padStart(bytes * 2, "0");
+  const hexToBig = h => BigInt("0x" + String(h).replace(/[\s:]/g, "") || "0x0");
+  function randomN() {
+    const a = new Uint8Array(32);
+    crypto.getRandomValues(a);
+    let v = BigInt("0x" + bytesToHex(a));
+    while (v === 0n || v >= SM2_N) { crypto.getRandomValues(a); v = BigInt("0x" + bytesToHex(a)); }
+    return v;
+  }
+  function sm2Za(pub) {
+    const id = new TextEncoder().encode("1234567812345678");
+    const parts = [
+      Uint8Array.from([0x00, 0x80]), id,
+      hexToBytes(bigToHex(SM2_A)), hexToBytes(bigToHex(SM2_B)),
+      hexToBytes(bigToHex(SM2_G.x)), hexToBytes(bigToHex(SM2_G.y)),
+      hexToBytes(bigToHex(pub.x)), hexToBytes(bigToHex(pub.y))
+    ];
+    const total = parts.reduce((s, p) => s + p.length, 0);
+    const all = new Uint8Array(total); let o = 0;
+    parts.forEach(p => { all.set(p, o); o += p.length; });
+    return sm3Bytes(all);
+  }
+  function sm2Digest(pub, msgBytes) {
+    const za = sm2Za(pub);
+    const all = new Uint8Array(za.length + msgBytes.length);
+    all.set(za); all.set(msgBytes, za.length);
+    return hexToBig(bytesToHex(sm3Bytes(all)));
+  }
+  function sm2Sign(d, pub, msgBytes) {
+    const e = sm2Digest(pub, msgBytes);
+    let r, s, k, point;
+    do {
+      k = randomN(); point = ecMul(k, SM2_G);
+      r = modN(e + point.x);
+    } while (r === 0n || r + k === SM2_N);
+    do { s = modN(modInv(1n + d, SM2_N) * modN(k - r * d)); } while (s === 0n);
+    return { r, s };
+  }
+  function sm2Verify(pub, msgBytes, r, s) {
+    if (r < 1n || r >= SM2_N || s < 1n || s >= SM2_N) return false;
+    const t = modN(r + s);
+    if (t === 0n) return false;
+    const p1 = ecMul(s, SM2_G), p2 = ecMul(t, pub);
+    const point = ecAdd(p1, p2);
+    if (!point) return false;
+    return modN(sm2Digest(pub, msgBytes) + point.x) === r;
+  }
+
+  /* ---------- Base32 / Base58 ---------- */
+  const B32_ALPHA = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+  function base32Encode(bytes) {
+    let bits = "", out = "";
+    for (const b of bytes) bits += b.toString(2).padStart(8, "0");
+    for (let i = 0; i < bits.length; i += 5)
+      out += B32_ALPHA[parseInt(bits.slice(i, i + 5).padEnd(5, "0"), 2)];
+    while (out.length % 8) out += "=";
+    return out;
+  }
+  function base32Decode(str) {
+    const s = String(str).toUpperCase().replace(/[\s=]/g, "");
+    let bits = "";
+    for (const c of s) {
+      const i = B32_ALPHA.indexOf(c);
+      if (i < 0) throw new Error("Base32 含非法字符：" + c);
+      bits += i.toString(2).padStart(5, "0");
+    }
+    const bytes = [];
+    for (let i = 0; i + 8 <= bits.length; i += 8) bytes.push(parseInt(bits.slice(i, i + 8), 2));
+    return new Uint8Array(bytes);
+  }
+  const B58_ALPHA = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+  function base58Encode(bytes) {
+    let zeros = 0;
+    while (zeros < bytes.length && bytes[zeros] === 0) zeros++;
+    const digits = [0];
+    for (let i = zeros; i < bytes.length; i++) {
+      let carry = bytes[i];
+      for (let j = 0; j < digits.length; j++) {
+        carry += digits[j] * 256;
+        digits[j] = carry % 58;
+        carry = Math.floor(carry / 58);
+      }
+      while (carry > 0) { digits.push(carry % 58); carry = Math.floor(carry / 58); }
+    }
+    let out = "";
+    for (let i = 0; i < zeros; i++) out += "1";
+    for (let i = digits.length - 1; i >= 0; i--) out += B58_ALPHA[digits[i]];
+    return out;
+  }
+  function base58Decode(str) {
+    const s = String(str).trim();
+    let zeros = 0;
+    while (zeros < s.length && s[zeros] === "1") zeros++;
+    const bytes = [0];
+    for (let i = zeros; i < s.length; i++) {
+      const v = B58_ALPHA.indexOf(s[i]);
+      if (v < 0) throw new Error("Base58 含非法字符：" + s[i]);
+      let carry = v;
+      for (let j = 0; j < bytes.length; j++) {
+        carry += bytes[j] * 58;
+        bytes[j] = carry & 255;
+        carry >>= 8;
+      }
+      while (carry > 0) { bytes.push(carry & 255); carry >>= 8; }
+    }
+    const out = new Uint8Array(zeros + bytes.length);
+    for (let i = 0; i < zeros; i++) out[i] = 0;
+    for (let i = 0; i < bytes.length; i++) out[zeros + i] = bytes[bytes.length - 1 - i];
+    return out;
+  }
+
+  /* ---------- 维吉尼亚密码 + 卡西斯基分析 ---------- */
+  function vigenereTransform(text, key, decode, keepOthers) {
+    const k = key.toUpperCase().replace(/[^A-Z]/g, "");
+    if (!k) throw new Error("请先输入由字母组成的密钥");
+    let ki = 0, out = "";
+    for (const ch of text) {
+      if (/[a-zA-Z]/.test(ch)) {
+        const base = ch <= "Z" ? 65 : 97;
+        const shift = k.charCodeAt(ki++ % k.length) - 65;
+        out += String.fromCharCode((ch.charCodeAt(0) - base + (decode ? -shift : shift) + 26) % 26 + base);
+      } else if (keepOthers) out += ch;
+    }
+    return out;
+  }
+  function kasiskiAnalysis(text) {
+    const s = text.toUpperCase().replace(/[^A-Z]/g, "");
+    const distances = new Map();
+    for (let len = 3; len <= 5; len++) {
+      const seen = new Map();
+      for (let i = 0; i + len <= s.length; i++) {
+        const gram = s.slice(i, i + len);
+        if (seen.has(gram)) distances.set(i - seen.get(gram), (distances.get(i - seen.get(gram)) || 0) + 1);
+        else seen.set(gram, i);
+      }
+    }
+    const gcd = (a, b) => b ? gcd(b, a % b) : a;
+    const scores = new Map();
+    [...distances.entries()].sort((a, b) => b[1] - a[1]).slice(0, 60).forEach(([d, count]) => {
+      for (let k = 2; k <= 12; k++) if (d % k === 0) scores.set(k, (scores.get(k) || 0) + count);
+    });
+    const ranked = [...scores.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5);
+    const ic = n => {
+      if (n < 2) return 0;
+      const freq = new Array(26).fill(0);
+      for (let i = 0; i < s.length; i += n) freq[s.charCodeAt(i) - 65]++;
+      const N = Math.ceil(s.length / n);
+      return freq.reduce((a, f) => a + f * (f - 1), 0) / (N * (N - 1));
+    };
+    let bestIC = 1, bestN = 1;
+    for (let n = 2; n <= 12; n++) { const v = Math.abs(ic(n) - 0.0667); if (v < bestIC) { bestIC = v; bestN = n; } }
+    return { ranked, bestN, ic: ic(bestN) };
+  }
+
+  /* ---------- 哈希自动识别 ---------- */
+  function detectHash(raw) {
+    const s = raw.trim();
+    if (!s) return [];
+    const out = [];
+    const add = (name, confidence, note) => out.push({ name, confidence, note });
+    if (/^\$2[aby]\$\d\d\$/.test(s)) add("bcrypt", "high", "含 $2a$/$2b$/$2y$ 前缀与 cost 因子，属于加盐慢哈希");
+    else if (/^\$argon2/.test(s)) add("Argon2", "high", "含 $argon2 前缀，现代抗 GPU 密码哈希");
+    else if (/^\$5\$/.test(s)) add("SHA-256crypt", "high", "Unix crypt 的 SHA-256 变体");
+    else if (/^\$6\$/.test(s)) add("SHA-512crypt", "high", "Unix crypt 的 SHA-512 变体");
+    else if (/^\$1\$/.test(s)) add("MD5crypt", "high", "Unix crypt 的 MD5 变体");
+    else if (/^[0-9a-fA-F]+$/.test(s)) {
+      const n = s.length;
+      const map = {
+        8:  [["CRC32", "medium"]],
+        32: [["MD5", "medium"], ["MD4", "low"], ["NTLM", "low"]],
+        40: [["SHA-1", "medium"], ["RIPEMD-160", "low"]],
+        48: [["SHA-256/192 截断", "low"]],
+        56: [["SHA-224", "medium"]],
+        64: [["SHA-256", "medium"], ["SM3", "medium"], ["BLAKE2s-256", "low"], ["Keccak-256", "low"]],
+        96: [["SHA-384", "high"]],
+        128:[["SHA-512", "high"]]
+      };
+      (map[n] || []).forEach(([name, c]) => add(name, c, `${n} 个十六进制字符 = ${n * 4} bit`));
+      if (!map[n]) add("未知摘要", "low", `${n} 个十六进制字符，不在常见摘要长度表中`);
+    } else if (/^[A-Za-z0-9+/]+={0,2}$/.test(s) && s.length % 4 === 0) {
+      const n = Math.floor(s.length * 3 / 4) - (s.endsWith("==") ? 2 : s.endsWith("=") ? 1 : 0);
+      if (n === 16) add("MD5 (Base64)", "medium", "解码后 16 字节");
+      else if (n === 20) add("SHA-1 (Base64)", "medium", "解码后 20 字节");
+      else if (n === 32) add("SHA-256 / SM3 (Base64)", "medium", "解码后 32 字节");
+      else if (n === 64) add("SHA-512 (Base64)", "medium", "解码后 64 字节");
+      else add("未知 Base64 摘要", "low", `解码后约 ${n} 字节`);
+    } else add("未知格式", "low", "不符合常见摘要的字符格式");
+    return out;
   }
 
   /* ============================================================
@@ -2094,6 +2952,36 @@ select { font-family: inherit; cursor: pointer; }
       options: ["单表替换密码", "换位密码（Transposition）", "分组密码", "哈希算法"],
       answer: 1,
       explain: "栅栏密码把字符按 zigzag 方式重新排列，不改变字符本身，属于换位密码；解密需要使用与加密相同的栅栏数。"
+    },
+    {
+      q: "维吉尼亚密码相比凯撒密码，主要改进是什么？",
+      options: ["使用了更长的密钥 alphabet", "用关键词循环移位，形成多表替换，抵抗单表频率分析", "把字母换成数字", "只加密元音字母"],
+      answer: 1,
+      explain: "维吉尼亚密码用关键词的每个字母决定一个凯撒位移，同一明文字母在不同位置会被加密成不同密文，属于多表替换密码。"
+    },
+    {
+      q: "国密 SM3 算法的输出摘要长度是多少？",
+      options: ["128 位", "160 位", "256 位", "512 位"],
+      answer: 2,
+      explain: "SM3（GB/T 32905-2016）输出 256 bit（32 字节）摘要，与 SHA-256 长度相同但算法结构不同。"
+    },
+    {
+      q: "Base58 编码相比 Base64 去掉了哪些字符以避免混淆？",
+      options: ["0、O、I、l 以及 + /", "所有小写字母", "数字 1 和 0", "大写字母 A 和 B"],
+      answer: 0,
+      explain: "Base58 去掉了 0（零）、O（大写字母）、I（大写 i）、l（小写 L）和 + /，常用于 Bitcoin 地址等需要人工抄写的场景。"
+    },
+    {
+      q: "看到一段 32 位十六进制摘要，最可能是哪种算法？",
+      options: ["SHA-256", "SHA-1", "MD5", "SM3"],
+      answer: 2,
+      explain: "32 个十六进制字符 = 128 bit，最常见的是 MD5。SHA-1 为 40 位，SHA-256 与 SM3 均为 64 位十六进制字符。"
+    },
+    {
+      q: "SM4 分组密码的分组长度和密钥长度分别是多少？",
+      options: ["64 bit / 128 bit", "128 bit / 128 bit", "128 bit / 256 bit", "256 bit / 256 bit"],
+      answer: 1,
+      explain: "SM4（GB/T 32907-2016）分组长度 128 bit、密钥长度 128 bit，采用 32 轮非线性迭代结构。"
     }
   ];
 
