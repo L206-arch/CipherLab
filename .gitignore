@@ -1,21 +1,8 @@
-# OS
+__pycache__/
+*.py[cod]
+cipherlab.db
+cipherlab.db-wal
+cipherlab.db-shm
 .DS_Store
-Thumbs.db
-desktop.ini
-
-# Logs
-*.log
-npm-debug.log*
-
-# Dependencies / build
-node_modules/
-dist/
-build/
-
-# Editors
 .idea/
 .vscode/
-*.swp
-
-# WorkBuddy
-.workbuddy/

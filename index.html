@@ -198,6 +198,41 @@ body {
 .io-box label { font-size: 12px; color: var(--muted); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
 .copy-btn { font-size: 11px; color: var(--accent); cursor: pointer; user-select: none; }
 .copy-btn:hover { text-decoration: underline; }
+.save-db-btn { font-size: 11px; color: var(--purple); cursor: pointer; user-select: none; margin-left: 10px; white-space: nowrap; }
+.save-db-btn:hover { text-decoration: underline; }
+
+/* ========== 我的数据库 ========== */
+.vault-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+.vault-stat { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+.vault-stat strong { display: block; font: 700 22px var(--mono); color: var(--accent); }
+.vault-stat span { font-size: 12px; color: var(--dim); }
+.vault-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 18px; }
+.vault-toolbar input[type="search"], .vault-toolbar select { width: auto; flex: 1 1 180px; }
+.vault-toolbar .btn { padding: 9px 14px; }
+.vault-auto { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); white-space: nowrap; }
+.vault-auto input { width: auto; accent-color: var(--accent); }
+.vault-compose { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.vault-hint { font-size: 12px; color: var(--dim); align-self: center; }
+.vault-list { margin-top: 22px; display: grid; gap: 12px; }
+.vault-item { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.vault-item.starred { border-color: rgba(139,108,255,.45); }
+.vault-item-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+.vault-chip { font: 11px var(--mono); color: var(--accent); border: 1px solid rgba(0,229,176,.25); border-radius: 5px; padding: 2px 8px; background: rgba(0,229,176,.05); }
+.vault-chip.manual { color: #c4b5ff; border-color: rgba(139,108,255,.35); background: rgba(139,108,255,.08); }
+.vault-time { font-size: 11px; color: var(--dim); margin-left: auto; }
+.vault-row { display: grid; grid-template-columns: 56px 1fr; gap: 10px; margin-top: 6px; align-items: start; }
+.vault-row b { font-size: 11px; color: var(--dim); font-weight: 500; padding-top: 3px; }
+.vault-text { font: 12px/1.6 var(--mono); color: var(--text); white-space: pre-wrap; word-break: break-all; max-height: 96px; overflow-y: auto; background: var(--panel-2); border-radius: 6px; padding: 8px 10px; }
+.vault-row.out .vault-text { color: var(--accent); }
+.vault-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 11px; }
+.vault-actions .btn { padding: 5px 11px; font-size: 11px; }
+.vault-actions .star.on { color: var(--warn); border-color: rgba(255,184,77,.4); }
+.vault-actions .del { color: var(--danger); }
+.vault-empty { text-align: center; color: var(--dim); font-size: 13px; padding: 36px 12px; border: 1px dashed var(--line); border-radius: 10px; }
+@media (max-width: 760px) {
+  .vault-stats, .vault-compose { grid-template-columns: 1fr; }
+  .vault-time { margin-left: 0; }
+}
 textarea, input[type="text"], input[type="password"], input[type="number"], input[type="file"], select {
   width: 100%; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 9px;
   color: var(--text); font-size: 14px; padding: 12px 13px; outline: none; resize: vertical;
@@ -502,6 +537,99 @@ select { font-family: inherit; cursor: pointer; }
   .alg-table { font-size: 11px; }
 }
 
+/* ========== 体验增强：主题 / 搜索 / 数据管理 ========== */
+:root[data-theme="light"] {
+  --bg: #f4f7fb;
+  --bg-soft: #eef3fa;
+  --panel: #ffffff;
+  --panel-2: #f8fafd;
+  --line: #d8e1ee;
+  --line-soft: #e7edf6;
+  --text: #18263c;
+  --muted: #5b6c84;
+  --dim: #8a99ae;
+  --accent: #008f70;
+  --accent-2: #0072b8;
+  --purple: #6a4fd6;
+  --danger: #d6385a;
+  --warn: #b0740a;
+  --shadow: 0 18px 50px rgba(30, 52, 84, .12);
+}
+:root[data-theme="light"] .bg-grid {
+  background-image:
+    linear-gradient(rgba(0,143,112,.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,143,112,.08) 1px, transparent 1px);
+}
+:root[data-theme="light"] .bg-glow { background: radial-gradient(circle, rgba(0,143,112,.12), transparent 65%); }
+:root[data-theme="light"] .topbar { background: rgba(244,247,251,.88); }
+:root[data-theme="light"] .terminal, :root[data-theme="light"] .term-head { background: #0d1522; color: #e6edf7; }
+:root[data-theme="light"] .tool-icon, :root[data-theme="light"] .btn { background: #e7eef7; }
+:root[data-theme="light"] .btn.primary, :root[data-theme="light"] .hero-cta, :root[data-theme="light"] .toast { color: #fff; }
+:root[data-theme="light"] textarea[readonly] { background: #f3f7fc; color: var(--accent); }
+:root[data-theme="light"] .progress-bar,
+:root[data-theme="light"] .pw-meter-bar,
+:root[data-theme="light"] .bar-track { background: #dde6f1; }
+:root[data-theme="light"] .drop-zone { background: rgba(0,0,0,.025); }
+:root[data-theme="light"] .km-canvas { background: #0c1320; }
+:root[data-theme="light"] .prac-clue { background: #e9f1fb; }
+:root[data-theme="light"] .quiz-entry,
+:root[data-theme="light"] .btn.accent-btn,
+:root[data-theme="light"] .prac-hint-btn,
+:root[data-theme="light"] .chip.pq { color: #5a3fc0; }
+
+.theme-toggle {
+  width: 34px; height: 34px; flex: none; display: grid; place-items: center;
+  border-radius: 9px; border: 1px solid var(--line); background: var(--panel-2);
+  color: var(--muted); cursor: pointer; font-size: 16px; transition: .18s;
+}
+.theme-toggle:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-1px); }
+
+.tool-search-wrap { position: relative; margin: 0 8px 10px; }
+.tool-search-wrap input {
+  width: 100%; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 8px;
+  color: var(--text); padding: 9px 30px 9px 11px; font-size: 12px; font-family: inherit; outline: none;
+}
+.tool-search-wrap input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(0,229,176,.1); }
+.tool-search-wrap .search-icon {
+  position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+  color: var(--dim); font-size: 14px; pointer-events: none;
+}
+.kbd { font-family: var(--mono); font-size: 10px; color: var(--dim); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; margin-left: 5px; }
+.tool-list > li.hidden-by-search { display: none; }
+.tools-empty { font-size: 12px; color: var(--dim); text-align: center; padding: 18px 0; }
+.data-tools { display: flex; gap: 6px; padding: 0 8px; margin-top: 16px; flex-wrap: wrap; }
+.data-tools .btn { flex: 1 1 auto; padding: 7px 8px; font-size: 11px; }
+
+.brute-item[data-brute-key] { cursor: pointer; }
+.brute-item[data-brute-key]:hover { background: rgba(0,229,176,.12); }
+.chain-steps {
+  margin-top: 16px; background: var(--bg-soft); border: 1px solid var(--line);
+  border-radius: 10px; padding: 8px 14px; max-height: 320px; overflow: auto;
+}
+.chain-step {
+  display: grid; grid-template-columns: 106px 1fr; gap: 12px;
+  padding: 8px 2px; border-bottom: 1px solid var(--line-soft);
+  font-family: var(--mono); font-size: 12px;
+}
+.chain-step:last-child { border-bottom: none; }
+.chain-step b { color: var(--accent); }
+.chain-step span { color: var(--muted); word-break: break-all; }
+.audio-status { margin-top: 14px; font-family: var(--mono); font-size: 12px; color: var(--accent-2); min-height: 20px; }
+
+@media (max-width: 600px) {
+  .topbar { height: 58px; padding: 0 14px; }
+  .status-text { display: none; }
+  .data-tools .btn { flex: 1 1 30%; }
+  .km-legend { margin-left: 0; }
+  .chain-step { grid-template-columns: 1fr; gap: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -527,6 +655,7 @@ select { font-family: inherit; cursor: pointer; }
     <div class="topbar-right">
       <span class="status-dot"></span>
       <span class="status-text">本地运行 · 数据不出端</span>
+      <button class="theme-toggle" id="themeToggle" data-action="theme-toggle" aria-label="切换明暗主题" title="切换明暗主题">☾</button>
     </div>
   </header>
 
@@ -537,7 +666,7 @@ select { font-family: inherit; cursor: pointer; }
       <h1 class="hero-title">让密码学学习<span class="accent">触手可及</span></h1>
       <p class="hero-desc">一个面向网络安全专业学生的 CTF 与密码学学习工具箱。<br>把课堂理论变成可交互、可练习、可验证的实战能力。</p>
       <div class="hero-stats">
-        <div class="stat"><strong data-count="25">0</strong><span>核心工具</span></div>
+        <div class="stat"><strong data-count="28" id="heroTools">0</strong><span>核心工具</span></div>
         <div class="stat"><strong data-count="26">0</strong><span>凯撒爆破空间</span></div>
         <div class="stat"><strong data-count="100">0</strong><span>% 本地运算</span></div>
       </div>
@@ -568,12 +697,18 @@ select { font-family: inherit; cursor: pointer; }
     <aside class="sidebar">
       <div class="side-heading">
         <h2>工具集</h2>
-        <span class="side-count">25</span>
+        <span class="side-count" id="sideCount">28</span>
+      </div>
+      <div class="tool-search-wrap">
+        <input type="search" id="toolSearch" placeholder="搜索工具名称…" aria-label="搜索工具" autocomplete="off" />
+        <span class="search-icon">⌕</span>
       </div>
       <ul class="tool-list" id="toolList">
         <li class="tool-group">编码转换</li>
         <li><button class="tool-item active" data-tool="base64"><span class="tool-icon">64</span><span class="tool-label">Base64 编解码</span></button></li>
         <li><button class="tool-item" data-tool="base32"><span class="tool-icon">32</span><span class="tool-label">Base32 / Base58</span></button></li>
+        <li><button class="tool-item" data-tool="xor"><span class="tool-icon">⊕</span><span class="tool-label">XOR 异或分析</span></button></li>
+        <li><button class="tool-item" data-tool="chain"><span class="tool-icon">⇢</span><span class="tool-label">编码链自动解码</span></button></li>
         <li><button class="tool-item" data-tool="hex"><span class="tool-icon">0x</span><span class="tool-label">Hex 十六进制</span></button></li>
         <li><button class="tool-item" data-tool="url"><span class="tool-icon">%</span><span class="tool-label">URL 编码</span></button></li>
         <li><button class="tool-item" data-tool="ascii"><span class="tool-icon">A</span><span class="tool-label">ASCII 转换</span></button></li>
@@ -585,6 +720,7 @@ select { font-family: inherit; cursor: pointer; }
         <li><button class="tool-item" data-tool="caesar"><span class="tool-icon">C</span><span class="tool-label">凯撒密码</span></button></li>
         <li><button class="tool-item" data-tool="vigenere"><span class="tool-icon">V</span><span class="tool-label">维吉尼亚密码</span></button></li>
         <li><button class="tool-item" data-tool="morse"><span class="tool-icon">·–</span><span class="tool-label">摩斯密码</span></button></li>
+        <li><button class="tool-item" data-tool="morseaudio"><span class="tool-icon">♪</span><span class="tool-label">摩斯音频发报</span></button></li>
         <li><button class="tool-item" data-tool="railfence"><span class="tool-icon">⌇</span><span class="tool-label">栅栏密码</span></button></li>
 
         <li class="tool-group">现代密码</li>
@@ -605,6 +741,10 @@ select { font-family: inherit; cursor: pointer; }
         <li><button class="tool-item" data-tool="filehead"><span class="tool-icon">⌘</span><span class="tool-label">文件头识别 / 修复</span></button></li>
         <li><button class="tool-item" data-tool="zipfake"><span class="tool-icon">▣</span><span class="tool-label">压缩包伪加密检测</span></button></li>
         <li><button class="tool-item" data-tool="zerowidth"><span class="tool-icon">⋅</span><span class="tool-label">零宽字符检测</span></button></li>
+
+        <li class="tool-group">本地数据</li>
+        <li><button class="tool-item" data-tool="vault"><span class="tool-icon">▤</span><span class="tool-label">我的数据库</span></button></li>
+        <li class="tools-empty" id="toolsEmpty" hidden>没有匹配的工具</li>
       </ul>
 
       <div class="side-divider"></div>
@@ -612,7 +752,7 @@ select { font-family: inherit; cursor: pointer; }
         <h2>学习进度</h2>
       </div>
       <div class="progress-box">
-        <div class="progress-row"><span>已体验工具</span><strong id="usedCount">0 / 25</strong></div>
+        <div class="progress-row"><span>已体验工具</span><strong id="usedCount">0 / 28</strong></div>
         <div class="progress-bar"><i id="usedBar" style="width:0%"></i></div>
         <div class="progress-row"><span>测验得分</span><strong id="quizScore">--</strong></div>
         <div class="progress-bar"><i id="quizBar" style="width:0%"></i></div>
@@ -630,12 +770,21 @@ select { font-family: inherit; cursor: pointer; }
       <button class="quiz-entry" data-tool="knowledge" style="background:rgba(0,184,255,.08);border-color:rgba(0,184,255,.3)">
         <span>🗺 知识体系图</span><span class="quiz-arrow">→</span>
       </button>
+      <button class="quiz-entry" data-tool="vault" style="background:rgba(139,108,255,.08);border-color:rgba(139,108,255,.3)">
+        <span>🗄 我的数据库</span><span class="quiz-arrow">→</span>
+      </button>
 
       <div class="side-divider"></div>
       <div class="side-heading"><h2>最近操作</h2></div>
       <ul class="history-list" id="historyList">
         <li class="history-empty">还没有操作记录，试试上面的工具吧</li>
       </ul>
+      <div class="data-tools">
+        <button class="btn" data-action="progress-export">导出进度</button>
+        <button class="btn" data-action="progress-import">导入进度</button>
+        <button class="btn" data-action="progress-reset">重置</button>
+      </div>
+      <input type="file" id="progressFile" accept="application/json,.json" hidden />
     </aside>
 
     <section class="workspace" id="workspace">
@@ -926,6 +1075,17 @@ select { font-family: inherit; cursor: pointer; }
           <button class="btn ghost" data-action="asym-clear">清空</button>
         </div>
         <div class="crypto-note" id="asym-detail">RSA-OAEP 单次加密有长度上限：RSA-2048 约 190 字节、RSA-3072 约 318 字节（SHA-256 OAEP）。长消息实际应用中应使用「混合加密」：RSA 封装 AES 密钥。</div>
+        <div class="crypto-subhead">长消息 · 混合加密（RSA 封装 AES 密钥）</div>
+        <div class="io-grid">
+          <div class="io-box"><label>长消息 / 混合密文（Base64）</label><textarea id="hybrid-input" placeholder="输入任意长度文本进行加密，或粘贴混合密文进行解密..."></textarea></div>
+          <div class="io-box"><label>输出结果 <button class="copy-btn" data-target="hybrid-output">复制</button></label><textarea id="hybrid-output" readonly placeholder="结果将显示在这里..."></textarea></div>
+        </div>
+        <div class="panel-actions">
+          <button class="btn primary" data-action="hybrid-encrypt">混合加密 →</button>
+          <button class="btn" data-action="hybrid-decrypt">混合解密 →</button>
+          <button class="btn ghost" data-action="hybrid-clear">清空</button>
+        </div>
+        <div class="crypto-note">流程：本地随机生成 AES-256 密钥 → 用 RSA-OAEP 公钥封装该密钥 → 用 AES-GCM 加密消息。密文格式为 <b>2 字节密钥长度 + 封装密钥 + 12 字节 IV + 密文及标签</b>，需先生成 RSA 密钥对。</div>
         <div class="crypto-subhead">主流非对称算法速览（2026）</div>
         <table class="alg-table">
           <thead><tr><th>算法</th><th>数学基础 / 用途</th><th>标准</th><th>现状</th></tr></thead>
@@ -1316,7 +1476,7 @@ select { font-family: inherit; cursor: pointer; }
         <div class="bar-row"><span>G 通道 LSB</span><div class="bar-track"><i id="stegBarG" style="width:0%"></i></div><b id="stegValG">-</b></div>
         <div class="bar-row"><span>B 通道 LSB</span><div class="bar-track"><i id="stegBarB" style="width:0%"></i></div><b id="stegValB">-</b></div>
         <div class="io-box" style="margin-top:16px"><label>提取的 LSB 隐藏文本（前 512 字节） <span class="copy-btn" data-target="steg-output">复制</span></label><textarea id="steg-output" readonly placeholder="分析结果将显示在这里..."></textarea></div>
-        <div class="crypto-note">原理：自然图像的 LSB 低位近似随机分布，而 LSB 隐写会把最低位替换为秘密信息，破坏统计规律。<b>卡方值越接近 1 越可疑</b>；检测结果为启发式判断，不能作为唯一证据。</div>
+        <div class="crypto-note">原理：自然图像的 LSB 低位近似随机分布，而 LSB 隐写会把最低位替换为秘密信息，破坏统计规律。<b>卡方检验 p 值越小越可疑</b>（越接近 1 越像自然图像）；检测结果为启发式判断，不能作为唯一证据。</div>
       </div>
 
       <!-- 文件头识别 / 修复 -->
@@ -1415,6 +1575,72 @@ select { font-family: inherit; cursor: pointer; }
         <div class="crypto-note">常见隐藏字符：<b>U+200B 零宽空格、U+200C 零宽不连字、U+200D 零宽连字、U+FEFF BOM、U+2060 字接符、U+00AD 软连字符</b>。它们不可见却可被用于水印、隐写或绕过文本过滤。</div>
       </div>
 
+      <!-- XOR 异或分析 -->
+      <div class="panel" data-panel="xor">
+        <div class="panel-head">
+          <div><h3>XOR 异或分析</h3><p>按位异或是最基础的混淆运算；密钥重复使用会留下统计规律，单字节密钥可直接暴力破解。</p></div>
+          <span class="panel-tag">编码 / 分析</span>
+        </div>
+        <div class="io-grid">
+          <div class="io-box"><label>输入内容</label><textarea id="xor-input" placeholder="输入明文，或粘贴十六进制密文..."></textarea></div>
+          <div class="io-box"><label>输出结果 <button class="copy-btn" data-target="xor-output">复制</button></label><textarea id="xor-output" readonly placeholder="结果将显示在这里..."></textarea></div>
+        </div>
+        <div class="control-row">
+          <div class="select-wrap"><label>输入格式</label><select id="xor-inputfmt"><option value="text" selected>UTF-8 文本</option><option value="hex">Hex 十六进制密文</option></select></div>
+          <div class="select-wrap"><label>密钥形式</label><select id="xor-keymode"><option value="hex" selected>单字节（Hex，如 2A）</option><option value="text">文本密钥（可多字节）</option></select></div>
+          <div class="select-wrap"><label>密钥</label><input type="text" id="xor-key" value="2A" placeholder="2A / 0x2A / 文本" /></div>
+          <div class="select-wrap"><label>输出格式</label><select id="xor-outfmt"><option value="text" selected>UTF-8 文本</option><option value="hex">Hex 十六进制</option></select></div>
+        </div>
+        <div class="panel-actions">
+          <button class="btn primary" data-action="xor-run">执行异或</button>
+          <button class="btn accent-btn" data-action="xor-brute">单字节爆破（256 种）</button>
+          <button class="btn ghost" data-action="xor-clear">清空</button>
+        </div>
+        <div class="brute-result" id="xorBrute" hidden></div>
+        <div class="crypto-note">异或满足 <b>A ⊕ B ⊕ B = A</b>，加密与解密是同一个操作。爆破结果按可打印字符占比排序，点击任意一行即可查看该密钥下的明文。</div>
+      </div>
+
+      <!-- 编码链自动解码 -->
+      <div class="panel" data-panel="chain">
+        <div class="panel-head">
+          <div><h3>编码链自动解码</h3><p>CTF 中常见「Hex → Base64 → URL」多层套娃。工具会逐层识别并解码，直到无法继续或达到步数上限。</p></div>
+          <span class="panel-tag">编码转换</span>
+        </div>
+        <div class="io-grid">
+          <div class="io-box"><label>待解码内容</label><textarea id="chain-input" placeholder="粘贴多层编码后的字符串..."></textarea></div>
+          <div class="io-box"><label>最终结果 <button class="copy-btn" data-target="chain-output">复制</button></label><textarea id="chain-output" readonly placeholder="结果将显示在这里..."></textarea></div>
+        </div>
+        <div class="control-row">
+          <div class="select-wrap"><label>最大解码层数（1–12）</label><input type="number" id="chain-max" min="1" max="12" value="8" /></div>
+        </div>
+        <div class="panel-actions">
+          <button class="btn primary" data-action="chain-run">自动解码</button>
+          <button class="btn ghost" data-action="chain-clear">清空</button>
+        </div>
+        <div class="chain-steps" id="chainSteps" hidden></div>
+        <div class="crypto-note">支持 <b>URL / Hex / Base64 / Base32 / Base58 / ASCII 数字序列</b> 的自动串联识别。每层只接受解码后仍为可读文本的结果，避免把普通英文误判为编码。</div>
+      </div>
+
+      <!-- 摩斯音频发报 -->
+      <div class="panel" data-panel="morseaudio">
+        <div class="panel-head">
+          <div><h3>摩斯音频发报</h3><p>用 Web Audio 在本地合成点划信号，调节速度（WPM）与音调，直观理解摩斯电码的时序。</p></div>
+          <span class="panel-tag">信号编码</span>
+        </div>
+        <div class="io-box"><label>待发报内容（英文 / 数字）</label><textarea id="ma-input" style="min-height:110px" placeholder="输入要播放的英文或数字...">SOS CTF</textarea></div>
+        <div class="control-row">
+          <div class="select-wrap"><label>速度 WPM（5–40）</label><input type="number" id="ma-wpm" min="5" max="40" value="15" /></div>
+          <div class="select-wrap"><label>音调 Hz（300–1200）</label><input type="number" id="ma-freq" min="300" max="1200" value="600" /></div>
+        </div>
+        <div class="panel-actions">
+          <button class="btn primary" data-action="ma-play">▶ 播放</button>
+          <button class="btn" data-action="ma-stop">■ 停止</button>
+          <button class="btn ghost" data-action="ma-clear">清空</button>
+        </div>
+        <div class="audio-status" id="maStatus">就绪 · 点 = 1 单位，划 = 3 单位，字符间隔 = 3 单位，单词间隔 = 7 单位。</div>
+        <div class="crypto-note">标准 PARIS 约定下，<b>单位时长（毫秒）= 1200 ÷ WPM</b>；例如 20 WPM 的一个点是 60 ms。所有音频由浏览器实时合成，不联网、不上传。</div>
+      </div>
+
       <!-- 练习平台 -->
       <div class="panel" data-panel="practice">
         <div class="panel-head">
@@ -1462,11 +1688,47 @@ select { font-family: inherit; cursor: pointer; }
         <div class="km-detail" id="kmDetail">
           <h4>从编码到取证：一张图看懂密码学学习路径</h4>
           <p>中心节点是「密码学」，向外延伸出五大知识域，每个知识域再连接到具体工具。点击任意节点查看该知识点说明，点击工具节点右下角的「→ 打开工具」可直接跳转实践。</p>
-          <div class="km-detail-meta"><span class="km-chip">编码 → 古典 → 现代 → 哈希 → 取证</span><span class="km-chip">25 工具 / 25 测验 / 27 关卡</span></div>
+          <div class="km-detail-meta"><span class="km-chip">编码 → 古典 → 现代 → 哈希 → 取证</span><span class="km-chip" id="kmOverview">28 工具 / 25 测验 / 27 关卡</span></div>
         </div>
         <div class="crypto-subhead">推荐学习路径 · 六阶段</div>
         <div class="km-path" id="kmPath"></div>
         <div class="crypto-note">图谱中的<b>掌握状态</b>来自本地「已体验工具」记录，随使用自动点亮。学习路径按「先表示、再替换、后加密、终取证」的认知顺序编排，适合课堂自学与 CTF 入门。</div>
+      </div>
+
+      <!-- 我的数据库 -->
+      <div class="panel" data-panel="vault">
+        <div class="panel-head">
+          <div><h3>我的数据库 · 转换留存</h3><p>基于浏览器 IndexedDB 的本地数据库：自动留存每次转换的输入与输出，支持收藏、搜索、回填与导出。所有数据只保存在这台设备的当前浏览器中。</p></div>
+          <span class="panel-tag">本地存储</span>
+        </div>
+        <div class="vault-stats">
+          <div class="vault-stat"><strong id="vaultTotal">0</strong><span>条留存记录</span></div>
+          <div class="vault-stat"><strong id="vaultStarred">0</strong><span>已手动收藏</span></div>
+          <div class="vault-stat"><strong id="vaultBackend">--</strong><span>存储引擎</span></div>
+        </div>
+        <div class="vault-toolbar">
+          <input type="search" id="vaultSearch" placeholder="搜索工具或转换内容…" aria-label="搜索留存记录" autocomplete="off" />
+          <select id="vaultFilter" aria-label="筛选留存记录">
+            <option value="all">全部记录</option>
+            <option value="starred">只看收藏</option>
+            <option value="auto">自动留存</option>
+            <option value="manual">手动存入</option>
+          </select>
+          <label class="vault-auto"><input type="checkbox" id="vaultAuto" checked /> 自动留存每次转换</label>
+          <button class="btn" data-action="vault-export">导出数据库</button>
+          <button class="btn" data-action="vault-import">导入记录</button>
+          <button class="btn ghost" data-action="vault-clear" id="vaultClear">清空数据库</button>
+        </div>
+        <input type="file" id="vaultFile" accept="application/json,.json" hidden />
+        <div class="vault-compose">
+          <div class="io-box"><label>手动添加 · 输入 / 备注</label><textarea id="vaultInput" placeholder="粘贴想留存的原文、密文或备注…"></textarea></div>
+          <div class="io-box"><label>手动添加 · 输出 / 结果</label><textarea id="vaultOutput" placeholder="粘贴对应的转换结果…"></textarea></div>
+        </div>
+        <div class="panel-actions">
+          <button class="btn primary" data-action="vault-add">＋ 存入数据库</button>
+          <span class="vault-hint">每个工具的输出框旁也有「存入数据库」，可一键收藏当前结果。</span>
+        </div>
+        <div class="vault-list" id="vaultList"><div class="vault-empty">还没有留存记录，使用任意工具转换一条内容试试。</div></div>
       </div>
 
       <!-- CTF 测验 -->
@@ -1476,7 +1738,7 @@ select { font-family: inherit; cursor: pointer; }
           <span class="panel-tag">练习</span>
         </div>
         <div class="quiz-box" id="quizBox">
-          <div class="quiz-progress">题目 <strong id="quizCurrent">1</strong> / <span id="quizTotal">25</span></div>
+          <div class="quiz-progress">题目 <strong id="quizCurrent">1</strong> / <span id="quizTotal">35</span></div>
           <h4 id="quizQuestion">加载中...</h4>
           <div class="quiz-options" id="quizOptions"></div>
           <div class="quiz-feedback" id="quizFeedback" hidden></div>
@@ -1542,7 +1804,7 @@ select { font-family: inherit; cursor: pointer; }
       <div class="feature-card"><div class="feature-icon">⚡</div><h3>即时反馈</h3><p>所有运算在浏览器本地完成，输入即得结果，学习过程零延迟。</p></div>
       <div class="feature-card"><div class="feature-icon">🔒</div><h3>数据安全</h3><p>纯前端架构，数据不离开你的设备，演练敏感内容也安心。</p></div>
       <div class="feature-card"><div class="feature-icon">🧩</div><h3>分类体系</h3><p>五大分类 25 个工具：编码转换、古典密码、现代密码（含国密 SM 系列）、哈希校验与取证识别，并配交互式知识体系图。</p></div>
-      <div class="feature-card"><div class="feature-icon">🚀</div><h3>闯关练习</h3><p>27 道三档难度实战关卡与 25 题 CTF 测验，配套逐级提示与积分系统，从解码新手练到密码高手。</p></div>
+      <div class="feature-card"><div class="feature-icon">🚀</div><h3>闯关练习</h3><p><span id="featurePractice">27</span> 道三档难度实战关卡与 <span id="featureQuiz">25</span> 题 CTF 测验，配套逐级提示与积分系统，从解码新手练到密码高手。</p></div>
       <div class="feature-card"><div class="feature-icon">📈</div><h3>进度可视</h3><p>自动记录工具使用、练习闯关与测验成绩，学习成果一目了然。</p></div>
     </div>
   </section>
@@ -1637,7 +1899,8 @@ select { font-family: inherit; cursor: pointer; }
     history: "cipherlab_history",
     used: "cipherlab_used",
     quiz: "cipherlab_quiz",
-    practice: "cipherlab_practice"
+    practice: "cipherlab_practice",
+    theme: "cipherlab_theme"
   };
   function load(key, fallback) {
     try {
@@ -1649,6 +1912,209 @@ select { font-family: inherit; cursor: pointer; }
     try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
   }
 
+  /* ---------- 转换内容留存：浏览器 IndexedDB + 后端 SQLite 双写 ---------- */
+  const VAULT = {
+    dbName: "cipherlab_vault_db",
+    store: "records",
+    fallbackKey: "cipherlab_vault_records",
+    settingsKey: "cipherlab_vault_settings",
+    auto: true
+  };
+  const SENSITIVE_OUTPUTS = new Set(["asym-priv"]);
+  let vaultDbPromise = null;
+  let vaultUseFallback = false;
+
+  function backendEnabled() {
+    return location.protocol === "http:" || location.protocol === "https:";
+  }
+  function makeVaultId() {
+    return "r_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 9);
+  }
+  function vaultApi(path = "", options = {}) {
+    if (!backendEnabled()) return Promise.resolve(null);
+    const init = Object.assign({ headers: { "Content-Type": "application/json" } }, options);
+    return fetch("/api/vault" + path, init)
+      .then(res => {
+        if (!res.ok) throw new Error("后端返回 " + res.status);
+        return res.status === 204 ? null : res.json();
+      })
+      .catch(() => null);
+  }
+  function normalizeVaultRow(row) {
+    return {
+      id: String(row.id),
+      tool: row.tool || "未分类",
+      toolId: row.tool_id || "",
+      input: row.input_text || "",
+      output: row.output_text || "",
+      starred: !!row.starred,
+      source: row.source || "auto",
+      createdAt: Number(row.created_at) || Date.now(),
+      updatedAt: Number(row.updated_at) || Number(row.created_at) || Date.now()
+    };
+  }
+
+  function vaultOpen() {
+    return new Promise((resolve, reject) => {
+      if (!window.indexedDB) return reject(new Error("浏览器不支持 IndexedDB"));
+      let req;
+      try { req = indexedDB.open(VAULT.dbName, 1); }
+      catch (err) { return reject(err); }
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(VAULT.store)) {
+          const st = db.createObjectStore(VAULT.store, { keyPath: "id" });
+          st.createIndex("createdAt", "createdAt", { unique: false });
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error || new Error("无法打开数据库"));
+      req.onblocked = () => reject(new Error("数据库被其他标签页占用"));
+    });
+  }
+  function vaultReady() {
+    if (vaultUseFallback) return Promise.resolve(null);
+    if (!vaultDbPromise) vaultDbPromise = vaultOpen().catch(() => { vaultUseFallback = true; return null; });
+    return vaultDbPromise;
+  }
+  function vaultFallbackAll() { return load(VAULT.fallbackKey, []); }
+
+  function vaultAdd(record) {
+    const rec = Object.assign({}, record);
+    rec.id = String(rec.id || makeVaultId());
+    rec.createdAt = rec.createdAt || Date.now();
+    rec.updatedAt = rec.updatedAt || rec.createdAt;
+    return vaultReady().then(db => {
+      if (!db) {
+        const all = vaultFallbackAll();
+        all.unshift(rec);
+        save(VAULT.fallbackKey, all.slice(0, 500));
+        return rec;
+      }
+      return new Promise((resolve, reject) => {
+        const req = db.transaction(VAULT.store, "readwrite").objectStore(VAULT.store).add(rec);
+        req.onsuccess = () => resolve(rec);
+        req.onerror = () => reject(req.error);
+      });
+    }).then(saved => {
+      vaultApi("", { method: "POST", body: JSON.stringify(saved) });
+      return saved.id;
+    });
+  }
+  function vaultAll() {
+    return vaultReady().then(db => {
+      if (!db) return vaultFallbackAll();
+      return new Promise((resolve, reject) => {
+        const req = db.transaction(VAULT.store, "readonly").objectStore(VAULT.store).getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => reject(req.error);
+      });
+    }).then(rows => rows.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)))
+      .catch(() => vaultFallbackAll());
+  }
+  function vaultPut(record) {
+    const rec = Object.assign({}, record, { id: String(record.id), updatedAt: Date.now() });
+    return vaultReady().then(db => {
+      if (!db) {
+        save(VAULT.fallbackKey, vaultFallbackAll().map(r => String(r.id) === rec.id ? rec : r));
+        return;
+      }
+      return new Promise((resolve, reject) => {
+        const req = db.transaction(VAULT.store, "readwrite").objectStore(VAULT.store).put(rec);
+        req.onsuccess = () => resolve();
+        req.onerror = () => reject(req.error);
+      });
+    }).then(() => vaultApi("/" + encodeURIComponent(rec.id), { method: "PUT", body: JSON.stringify(rec) }));
+  }
+  function vaultDelete(id) {
+    const key = String(id);
+    return vaultReady().then(db => {
+      if (!db) {
+        save(VAULT.fallbackKey, vaultFallbackAll().filter(r => String(r.id) !== key));
+        return;
+      }
+      return new Promise((resolve, reject) => {
+        const req = db.transaction(VAULT.store, "readwrite").objectStore(VAULT.store).delete(key);
+        req.onsuccess = () => resolve();
+        req.onerror = () => reject(req.error);
+      });
+    }).then(() => vaultApi("/" + encodeURIComponent(key), { method: "DELETE" }));
+  }
+  function vaultClearAll() {
+    return vaultReady().then(db => {
+      if (!db) { save(VAULT.fallbackKey, []); return; }
+      return new Promise((resolve, reject) => {
+        const req = db.transaction(VAULT.store, "readwrite").objectStore(VAULT.store).clear();
+        req.onsuccess = () => resolve();
+        req.onerror = () => reject(req.error);
+      });
+    }).then(() => vaultApi("", { method: "DELETE" }));
+  }
+  function vaultReplaceAll(records) {
+    const rows = records.map(r => Object.assign({}, r, { id: String(r.id) }));
+    return vaultReady().then(db => {
+      if (!db) { save(VAULT.fallbackKey, rows); return; }
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(VAULT.store, "readwrite");
+        const st = tx.objectStore(VAULT.store);
+        st.clear();
+        rows.forEach(r => st.put(r));
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    });
+  }
+
+  /* 在线时从后端拉取并与本地合并；离线时保持本地数据 */
+  function vaultFetchRemote() {
+    return vaultApi().then(data => (data && Array.isArray(data.records)) ? data.records.map(normalizeVaultRow) : []);
+  }
+  function vaultSyncFromServer() {
+    if (!backendEnabled()) return Promise.resolve(false);
+    return vaultFetchRemote().then(remote => vaultAll().then(local => {
+      const byId = new Map(local.map(r => [String(r.id), r]));
+      let changed = false;
+      remote.forEach(r => {
+        const old = byId.get(r.id);
+        if (!old || (r.updatedAt || 0) > (old.updatedAt || 0)) { byId.set(r.id, r); changed = true; }
+      });
+      const remoteIds = new Set(remote.map(r => r.id));
+      const missing = local.filter(r => !remoteIds.has(String(r.id)));
+      if (changed) return vaultReplaceAll(Array.from(byId.values())).then(() => missing);
+      return missing;
+    })).then(missing => Promise.all(missing.map(r => vaultApi("", { method: "POST", body: JSON.stringify(r) }))))
+      .then(() => true).catch(() => false);
+  }
+
+  /* 从当前面板抓取输入与输出；私钥等敏感结果不入库 */
+  function vaultCapture(tool, detail) {
+    const panel = $(".panel.active");
+    if (!panel || panel.dataset.panel === "vault") return null;
+    const areas = $$("textarea", panel);
+    const input = (areas.find(t => !t.readOnly && t.value.trim()) || {}).value || String(detail || "");
+    const outputs = areas.filter(t => t.readOnly && t.value.trim() && !SENSITIVE_OUTPUTS.has(t.id));
+    const output = outputs.length ? outputs[outputs.length - 1].value : String(detail || "");
+    if (!input.trim() && !output.trim()) return null;
+    const now = Date.now();
+    return {
+      id: makeVaultId(),
+      tool: tool || panel.querySelector(".panel-head h3")?.textContent || "未分类",
+      toolId: panel.dataset.panel,
+      input: input.slice(0, 4000),
+      output: output.slice(0, 4000),
+      starred: false,
+      source: "auto",
+      createdAt: now,
+      updatedAt: now
+    };
+  }
+  function autoSaveConversion(tool, detail) {
+    if (!VAULT.auto) return;
+    const rec = vaultCapture(tool, detail);
+    if (!rec) return;
+    vaultAdd(rec).then(renderVault).catch(() => {});
+  }
+
   const TOOL_ID_MAP = {
     "Base64": "base64", "凯撒密码": "caesar", "摩斯密码": "morse", "Hex": "hex",
     "URL编码": "url", "ASCII": "ascii", "哈希": "hash",
@@ -1658,7 +2124,9 @@ select { font-family: inherit; cursor: pointer; }
     "哈希自动识别": "hashdetect", "文件哈希校验": "filehash", "二维码识别": "qrcode",
     "图片 Base64 互转": "imgbase64", "时间戳转换": "timestamp", "编码自动识别": "encauto",
     "图片隐写检测": "steg", "文件头识别 / 修复": "filehead", "文件头识别/修复": "filehead",
-    "压缩包伪加密检测": "zipfake", "零宽字符检测": "zerowidth"
+    "压缩包伪加密检测": "zipfake", "零宽字符检测": "zerowidth",
+    "XOR 异或分析": "xor", "编码链自动解码": "chain", "摩斯音频发报": "morseaudio",
+    "混合加密": "asymmetric"
   };
   function recordAction(tool, detail) {
     const hist = load(STORE.history, []);
@@ -1670,6 +2138,7 @@ select { font-family: inherit; cursor: pointer; }
     const used = load(STORE.used, []);
     if (!used.includes(id)) { used.push(id); save(STORE.used, used); }
     renderProgress();
+    autoSaveConversion(tool, detail);
   }
 
   function renderHistory() {
@@ -1688,10 +2157,63 @@ select { font-family: inherit; cursor: pointer; }
     return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
 
+  /* ---------- 我的数据库：列表渲染与操作 ---------- */
+  function vaultTime(ts) {
+    return new Date(ts || Date.now()).toLocaleString("zh-CN", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
+  }
+  function vaultClip(s, n = 600) {
+    const text = String(s || "");
+    return text.length > n ? text.slice(0, n) + "\n…（共 " + text.length + " 字符）" : text;
+  }
+
+  function renderVault() {
+    const list = $("#vaultList");
+    if (!list) return;
+    const q = ($("#vaultSearch")?.value || "").trim().toLowerCase();
+    const filter = $("#vaultFilter")?.value || "all";
+    vaultAll().then(all => {
+      $("#vaultTotal").textContent = all.length;
+      $("#vaultStarred").textContent = all.filter(r => r.starred).length;
+      $("#vaultBackend").textContent = backendEnabled() ? "后端 + 本地" : (vaultUseFallback ? "本地回退" : "IndexedDB");
+
+      const rows = all.filter(r => {
+        if (filter === "starred" && !r.starred) return false;
+        if (filter === "auto" && r.source !== "auto") return false;
+        if (filter === "manual" && r.source !== "manual") return false;
+        return !q || (String(r.tool) + " " + String(r.input) + " " + String(r.output)).toLowerCase().includes(q);
+      });
+      if (!rows.length) {
+        list.innerHTML = '<div class="vault-empty">' + (all.length ? "没有符合条件的记录" : "还没有留存记录，使用任意工具转换一条内容试试。") + "</div>";
+        return;
+      }
+      list.innerHTML = rows.map(r => {
+        const manual = r.source === "manual";
+        return `<div class="vault-item ${r.starred ? "starred" : ""}">
+          <div class="vault-item-head">
+            <span class="vault-chip">${escapeHtml(r.tool || "未分类")}</span>
+            <span class="vault-chip ${manual ? "manual" : ""}">${manual ? "手动存入" : "自动留存"}</span>
+            <span class="vault-time">${vaultTime(r.createdAt)}</span>
+          </div>
+          <div class="vault-row"><b>输入</b><pre class="vault-text">${escapeHtml(vaultClip(r.input))}</pre></div>
+          <div class="vault-row out"><b>输出</b><pre class="vault-text">${escapeHtml(vaultClip(r.output))}</pre></div>
+          <div class="vault-actions">
+            <button class="btn star ${r.starred ? "on" : ""}" data-vault-action="star" data-id="${r.id}">${r.starred ? "★ 已收藏" : "☆ 收藏"}</button>
+            <button class="btn" data-vault-action="load" data-id="${r.id}">回填到工具</button>
+            <button class="btn" data-vault-action="copy" data-id="${r.id}">复制输出</button>
+            <button class="btn del" data-vault-action="delete" data-id="${r.id}">删除</button>
+          </div>
+        </div>`;
+      }).join("");
+    }).catch(() => {
+      list.innerHTML = '<div class="vault-empty">数据库读取失败，请刷新页面重试。</div>';
+    });
+  }
+
   function renderProgress() {
     const used = load(STORE.used, []);
-    $("#usedCount").textContent = used.length + " / 25";
-    $("#usedBar").style.width = (used.length / 25 * 100) + "%";
+    const toolCount = $$(".tool-item").length;
+    $("#usedCount").textContent = used.length + " / " + toolCount;
+    $("#usedBar").style.width = (used.length / toolCount * 100) + "%";
     const quiz = load(STORE.quiz, null);
     if (quiz) {
       $("#quizScore").textContent = quiz.score + " / " + quiz.total;
@@ -1707,6 +2229,7 @@ select { font-family: inherit; cursor: pointer; }
 
   /* ---------- 工具切换 ---------- */
   function switchTool(name) {
+    if ($("#toolSearch").value) { $("#toolSearch").value = ""; applyToolFilter(""); }
     $$(".tool-item").forEach(b => b.classList.toggle("active", b.dataset.tool === name));
     $$(".panel").forEach(p => p.classList.toggle("active", p.dataset.panel === name));
     if (name === "quiz") {
@@ -1715,6 +2238,8 @@ select { font-family: inherit; cursor: pointer; }
       closeChallenge();
     } else if (name === "knowledge") {
       renderKnowledge();
+    } else if (name === "vault") {
+      vaultSyncFromServer().then(renderVault);
     } else {
       const used = load(STORE.used, []);
       if (!used.includes(name)) { used.push(name); save(STORE.used, used); renderProgress(); }
@@ -1728,6 +2253,182 @@ select { font-family: inherit; cursor: pointer; }
   $$(".quiz-entry").forEach(b => b.addEventListener("click", () => switchTool(b.dataset.tool)));
   $$("[data-go]").forEach(b => b.addEventListener("click", () => switchTool(b.dataset.go)));
 
+  /* ---------- 工具搜索 / 主题 / 快捷键 / 进度管理 ---------- */
+  function applyToolFilter(query) {
+    const q = query.trim().toLowerCase();
+    const items = $$("#toolList > li");
+    let visibleCount = 0;
+    items.forEach(li => {
+      if (li.classList.contains("tool-group")) return;
+      const btn = li.querySelector(".tool-item");
+      if (!btn) return;
+      const text = (btn.textContent + " " + btn.dataset.tool).toLowerCase();
+      const show = !q || text.includes(q);
+      li.classList.toggle("hidden-by-search", !show);
+      if (show) visibleCount++;
+    });
+    let groupVisible = false;
+    for (let i = items.length - 1; i >= 0; i--) {
+      const li = items[i];
+      if (li.classList.contains("tool-group")) {
+        li.classList.toggle("hidden-by-search", !groupVisible);
+        groupVisible = false;
+      } else if (!li.classList.contains("hidden-by-search")) {
+        groupVisible = true;
+      }
+    }
+    $("#toolsEmpty").hidden = visibleCount > 0;
+  }
+
+  function setTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    save(STORE.theme, theme);
+    $("#themeToggle").textContent = theme === "light" ? "☀" : "☾";
+    $("#themeToggle").title = theme === "light" ? "切换到深色主题" : "切换到浅色主题";
+  }
+
+  function exportProgress() {
+    const data = {
+      app: "CipherLab", version: 1, exportedAt: new Date().toISOString(),
+      history: load(STORE.history, []), used: load(STORE.used, []),
+      quiz: load(STORE.quiz, null), practice: load(STORE.practice, { done: {} })
+    };
+    const day = new Date().toISOString().slice(0, 10);
+    downloadBlob(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }), "cipherlab-progress-" + day + ".json");
+    toast("学习进度已导出为 JSON");
+  }
+
+  function importProgress(file) {
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const data = JSON.parse(reader.result);
+        if (!data || data.app !== "CipherLab" || typeof data.used !== "object") throw new Error("不是有效的 CipherLab 进度文件");
+        if (Array.isArray(data.history)) save(STORE.history, data.history.slice(0, 20));
+        if (Array.isArray(data.used)) save(STORE.used, data.used.map(u => TOOL_ID_MAP[u] || u));
+        if (data.quiz && typeof data.quiz.score === "number") save(STORE.quiz, data.quiz);
+        if (data.practice && typeof data.practice.done === "object") save(STORE.practice, data.practice);
+        renderHistory(); renderProgress(); renderPractice(); renderKnowledge();
+        toast("学习进度导入成功");
+      } catch (err) { toast("导入失败：" + err.message); }
+    };
+    reader.onerror = () => toast("文件读取失败");
+    reader.readAsText(file);
+  }
+
+  $("#toolSearch").addEventListener("input", e => applyToolFilter(e.target.value));
+  $("#toolSearch").addEventListener("keydown", e => {
+    if (e.key === "Enter") {
+      const first = $("#toolList > li:not(.hidden-by-search) .tool-item");
+      if (first) { e.preventDefault(); first.click(); $("#toolSearch").blur(); }
+    } else if (e.key === "Escape") {
+      e.target.value = ""; applyToolFilter(""); e.target.blur();
+    }
+  });
+  $("#progressFile").addEventListener("change", e => {
+    if (e.target.files[0]) importProgress(e.target.files[0]);
+    e.target.value = "";
+  });
+
+  /* ---------- 我的数据库：工具栏 ---------- */
+  $("#vaultSearch").addEventListener("input", renderVault);
+  $("#vaultFilter").addEventListener("change", renderVault);
+  $("#vaultAuto").addEventListener("change", e => {
+    VAULT.auto = e.target.checked;
+    save(VAULT.settingsKey, { auto: VAULT.auto });
+    toast(VAULT.auto ? "已开启自动留存" : "已关闭自动留存");
+  });
+
+  let vaultClearTimer = null;
+  document.addEventListener("click", e => {
+    const btn = e.target.closest("[data-action]");
+    if (!btn || !String(btn.dataset.action || "").startsWith("vault-")) return;
+    e.stopImmediatePropagation();
+    const action = btn.dataset.action;
+
+    if (action === "vault-add") {
+      const input = $("#vaultInput").value.trim();
+      const output = $("#vaultOutput").value.trim();
+      if (!input && !output) return toast("请输入要留存的内容");
+      const now = Date.now();
+      vaultAdd({
+        id: makeVaultId(), tool: "手动记录", toolId: "",
+        input, output, starred: true, source: "manual",
+        createdAt: now, updatedAt: now
+      }).then(() => {
+        $("#vaultInput").value = "";
+        $("#vaultOutput").value = "";
+        toast("已存入数据库" + (backendEnabled() ? "（本地 + 后端）" : "（本地）"));
+        renderVault();
+      }).catch(err => toast("存入失败：" + err.message));
+      return;
+    }
+    if (action === "vault-export") {
+      vaultAll().then(rows => {
+        const data = { app: "CipherLab Vault", version: 2, exportedAt: new Date().toISOString(), records: rows };
+        const day = new Date().toISOString().slice(0, 10);
+        downloadBlob(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }), "cipherlab-vault-" + day + ".json");
+        toast("数据库已导出为 JSON");
+      });
+      return;
+    }
+    if (action === "vault-import") { $("#vaultFile").click(); return; }
+    if (action === "vault-clear") {
+      if (btn.dataset.armed === "1") {
+        delete btn.dataset.armed;
+        btn.textContent = "清空数据库";
+        vaultClearAll().then(() => { toast("数据库已清空（本地 + 后端）"); renderVault(); })
+          .catch(err => toast("清空失败：" + err.message));
+        return;
+      }
+      btn.dataset.armed = "1";
+      btn.textContent = "再点一次确认清空";
+      clearTimeout(vaultClearTimer);
+      vaultClearTimer = setTimeout(() => { delete btn.dataset.armed; btn.textContent = "清空数据库"; }, 3000);
+    }
+  });
+
+  $("#vaultFile").addEventListener("change", e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const data = JSON.parse(reader.result);
+        const rows = Array.isArray(data.records) ? data.records : (Array.isArray(data) ? data : null);
+        if (!rows) throw new Error("不是有效的数据库导出文件");
+        Promise.all(rows.map(r => {
+          const now = Date.now();
+          return vaultPut({
+            id: r.id && !/^\d+$/.test(String(r.id)) ? String(r.id) : makeVaultId(),
+            tool: r.tool || r.tool_name || "导入记录",
+            toolId: r.toolId || r.tool_id || "",
+            input: r.input || r.input_text || "",
+            output: r.output || r.output_text || "",
+            starred: !!r.starred,
+            source: r.source || "manual",
+            createdAt: Number(r.createdAt || r.created_at) || now,
+            updatedAt: now
+          });
+        })).then(() => {
+          toast("已导入 " + rows.length + " 条记录");
+          return vaultSyncFromServer();
+        }).then(renderVault).catch(err => toast("导入失败：" + err.message));
+      } catch (err) { toast("导入失败：" + err.message); }
+    };
+    reader.readAsText(file);
+    e.target.value = "";
+  });
+
+  document.addEventListener("keydown", e => {
+    const tag = (e.target.tagName || "").toLowerCase();
+    const typing = tag === "input" || tag === "textarea" || tag === "select" || e.target.isContentEditable;
+    if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") || (e.key === "/" && !typing)) {
+      e.preventDefault(); $("#toolSearch").focus(); $("#toolSearch").select();
+    }
+    if (e.key === "Escape" && !$("#pracDetail").hidden) closeChallenge();
+  });
+
   /* ---------- 复制按钮 ---------- */
   document.addEventListener("click", e => {
     const btn = e.target.closest(".copy-btn");
@@ -1736,6 +2437,72 @@ select { font-family: inherit; cursor: pointer; }
       if (target && target.value.trim()) copyText(target.value);
       else toast("暂无可复制的内容");
     }
+  });
+
+  /* ---------- 我的数据库：一键存入 / 记录操作 ---------- */
+  function installVaultSaveButtons() {
+    $$(".copy-btn[data-target]").forEach(btn => {
+      const id = btn.dataset.target;
+      if (SENSITIVE_OUTPUTS.has(id) || btn.parentElement.querySelector(".save-db-btn")) return;
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "save-db-btn";
+      b.dataset.saveTarget = id;
+      b.textContent = "存入数据库";
+      btn.parentElement.insertBefore(b, btn.nextSibling);
+    });
+  }
+
+  document.addEventListener("click", e => {
+    const btn = e.target.closest(".save-db-btn");
+    if (!btn) return;
+    const out = document.getElementById(btn.dataset.saveTarget);
+    if (!out || !out.value.trim()) return toast("暂无可保存的结果");
+    const panel = btn.closest(".panel");
+    const input = ($$("textarea", panel).find(t => !t.readOnly && t.value.trim()) || {}).value || "";
+    vaultAdd({
+      tool: panel.querySelector(".panel-head h3")?.textContent || "转换记录",
+      toolId: panel.dataset.panel,
+      input: input.slice(0, 4000),
+      output: out.value.slice(0, 4000),
+      starred: true,
+      source: "manual",
+      createdAt: Date.now()
+    }).then(() => {
+      toast("已存入本地数据库");
+      renderVault();
+    }).catch(err => toast("存入失败：" + err.message));
+  });
+
+  document.addEventListener("click", e => {
+    const btn = e.target.closest("[data-vault-action]");
+    if (!btn) return;
+    const id = Number(btn.dataset.id);
+    const action = btn.dataset.vaultAction;
+    if (action === "delete") {
+      vaultDelete(id).then(() => { toast("记录已删除"); renderVault(); }).catch(err => toast("删除失败：" + err.message));
+      return;
+    }
+    vaultAll().then(all => {
+      const rec = all.find(r => r.id === id);
+      if (!rec) return;
+      if (action === "star") {
+        rec.starred = !rec.starred;
+        return vaultPut(rec).then(renderVault);
+      }
+      if (action === "copy") return copyText(rec.output || "");
+      if (action === "load") {
+        const target = rec.toolId || TOOL_ID_MAP[rec.tool] || "base64";
+        switchTool(target);
+        const panel = $('.panel[data-panel="' + target + '"]');
+        const input = panel && $$("textarea", panel).find(t => !t.readOnly);
+        if (input) {
+          input.value = rec.input || "";
+          input.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+        toast("已回填输入内容，可继续编辑");
+      }
+    }).catch(err => toast("操作失败：" + err.message));
   });
 
   /* ---------- Base64（UTF-8 安全） ---------- */
@@ -1800,12 +2567,13 @@ select { font-family: inherit; cursor: pointer; }
 
   /* ---------- ASCII ---------- */
   function toAscii(text) {
-    return Array.from(text).map(ch => ch.charCodeAt(0)).join(" ");
+    return Array.from(text).map(ch => ch.codePointAt(0)).join(" ");
   }
   function fromAscii(codes) {
     return codes.trim().split(/[\s,]+/).filter(Boolean).map(n => {
+      if (!/^\d+$/.test(n)) throw new Error("无效的 ASCII 码：" + n);
       const code = parseInt(n, 10);
-      if (isNaN(code) || code < 0 || code > 0x10ffff) throw new Error("无效的 ASCII 码");
+      if (code < 0 || code > 0x10ffff || (code >= 0xd800 && code <= 0xdfff)) throw new Error("无效的 Unicode 码点：" + n);
       return String.fromCodePoint(code);
     }).join("");
   }
@@ -2113,10 +2881,26 @@ select { font-family: inherit; cursor: pointer; }
   /* ============================================================
    * 事件绑定：各工具按钮
    * ============================================================ */
+  let caesarDecodeMode = false;
   document.addEventListener("click", async e => {
     const btn = e.target.closest("[data-action]");
     if (!btn) return;
     const action = btn.dataset.action;
+
+    /* --- 全局：主题 / 进度 --- */
+    if (action === "theme-toggle") {
+      setTheme(load(STORE.theme, "dark") === "dark" ? "light" : "dark");
+      return;
+    }
+    if (action === "progress-export") { exportProgress(); return; }
+    if (action === "progress-import") { $("#progressFile").click(); return; }
+    if (action === "progress-reset") {
+      if (!window.confirm("确认清空本机的学习进度？此操作不可撤销，建议先导出备份。")) return;
+      [STORE.history, STORE.used, STORE.quiz, STORE.practice].forEach(k => localStorage.removeItem(k));
+      renderHistory(); renderProgress(); renderPractice(); renderKnowledge();
+      toast("学习进度已重置");
+      return;
+    }
 
     /* --- Base64 --- */
     if (action === "b64-encode") {
@@ -2142,7 +2926,8 @@ select { font-family: inherit; cursor: pointer; }
       const v = getText("caesar-input");
       if (!v) return toast("请先输入内容");
       const shift = parseInt($("#caesar-shift").value, 10);
-      const result = action === "caesar-encode" ? caesarTransform(v, shift) : caesarTransform(v, -shift);
+      caesarDecodeMode = action === "caesar-decode";
+      const result = caesarDecodeMode ? caesarTransform(v, -shift) : caesarTransform(v, shift);
       setText("caesar-output", result);
       recordAction("凯撒密码", v);
     }
@@ -2490,6 +3275,89 @@ select { font-family: inherit; cursor: pointer; }
     }
     if (action === "sm4-clear") { setText("sm4-input", ""); setText("sm4-output", ""); }
 
+    /* --- XOR 异或分析 --- */
+    if (action === "xor-run") {
+      try {
+        const bytes = readXorInput();
+        const key = readXorKey();
+        setText("xor-output", formatXorOutput(xorBytes(bytes, key)));
+        recordAction("XOR 异或分析", "key=" + key.length + "B");
+        toast("异或运算完成");
+      } catch (err) { toast(err.message); }
+    }
+    if (action === "xor-brute") {
+      try {
+        const data = readXorInput();
+        const scored = [];
+        for (let k = 0; k < 256; k++) {
+          const bytes = xorBytes(data, new Uint8Array([k]));
+          scored.push({ k, bytes, score: printableScore(bytes) });
+        }
+        scored.sort((a, b) => b.score - a.score);
+        $("#xorBrute").hidden = false;
+        $("#xorBrute").innerHTML = scored.slice(0, 12).map((r, i) => {
+          const text = new TextDecoder().decode(r.bytes).slice(0, 160);
+          return `<div class="brute-item${i === 0 ? " hit" : ""}" data-brute-key="${r.k}"><span>${r.k.toString(16).padStart(2, "0")}</span><span>${escapeHtml(text) || "(空)"}</span></div>`;
+        }).join("");
+        recordAction("XOR 异或分析", "brute256");
+        toast("已按可打印度排序，点击任意一行查看明文");
+      } catch (err) { toast(err.message); }
+    }
+    if (action === "xor-clear") {
+      setText("xor-input", ""); setText("xor-output", ""); $("#xorBrute").hidden = true;
+    }
+
+    /* --- 编码链自动解码 --- */
+    if (action === "chain-run") {
+      const v = getText("chain-input");
+      if (!v) return toast("请先输入待解码内容");
+      const max = parseInt($("#chain-max").value, 10);
+      if (!Number.isFinite(max) || max < 1 || max > 12) return toast("解码层数需在 1–12 之间");
+      try {
+        const r = autoDecodeChain(v, max);
+        setText("chain-output", r.final);
+        const box = $("#chainSteps");
+        box.hidden = false;
+        box.innerHTML = r.steps.length
+          ? r.steps.map((s, i) => `<div class="chain-step"><b>STEP ${i + 1} · ${escapeHtml(s.name)}</b><span>${escapeHtml(s.from.slice(0, 120))} → ${escapeHtml(s.to.slice(0, 120))}</span></div>`).join("")
+          : `<div class="chain-step"><b>未发现可继续解码的层</b><span>输入内容已是明文，或不属于支持的编码格式。</span></div>`;
+        recordAction("编码链自动解码", v.slice(0, 40));
+        toast(r.steps.length ? "成功解码 " + r.steps.length + " 层" : "未发现可解码的层");
+      } catch (err) { toast("解码失败：" + err.message); }
+    }
+    if (action === "chain-clear") {
+      setText("chain-input", ""); setText("chain-output", ""); $("#chainSteps").hidden = true;
+    }
+
+    /* --- 摩斯音频发报 --- */
+    if (action === "ma-play") {
+      const text = getText("ma-input");
+      if (!text) return toast("请输入要发报的内容");
+      const wpm = Math.min(40, Math.max(5, parseInt($("#ma-wpm").value, 10) || 15));
+      const freq = Math.min(1200, Math.max(300, parseInt($("#ma-freq").value, 10) || 600));
+      try {
+        await playMorseSignal(text, wpm, freq);
+        recordAction("摩斯音频发报", text.slice(0, 40));
+      } catch (err) { toast(err.message); }
+    }
+    if (action === "ma-stop") { morseStop = true; $("#maStatus").textContent = "已停止"; }
+    if (action === "ma-clear") {
+      morseStop = true; setText("ma-input", "");
+      $("#maStatus").textContent = "就绪 · 点 = 1 单位，划 = 3 单位，字符间隔 = 3 单位，单词间隔 = 7 单位。";
+    }
+
+    /* --- RSA 混合加密 --- */
+    if (action === "hybrid-encrypt" || action === "hybrid-decrypt") {
+      const v = getText("hybrid-input");
+      if (!v) return toast("请先输入内容");
+      try {
+        setText("hybrid-output", action === "hybrid-encrypt" ? await hybridEncrypt(v) : await hybridDecrypt(v));
+        recordAction("混合加密", action === "hybrid-encrypt" ? "encrypt" : "decrypt");
+        toast(action === "hybrid-encrypt" ? "混合加密完成" : "混合解密完成");
+      } catch (err) { setText("hybrid-output", "错误：" + err.message); toast(err.message); }
+    }
+    if (action === "hybrid-clear") { setText("hybrid-input", ""); setText("hybrid-output", ""); }
+
     /* --- 哈希自动识别 --- */
     if (action === "hd-run") {
       const v = getText("hd-input");
@@ -2545,7 +3413,9 @@ select { font-family: inherit; cursor: pointer; }
       if (!file) return toast("请先选择二维码图片");
       if (!("BarcodeDetector" in window)) return toast("当前浏览器不支持 BarcodeDetector，请用 Edge / Chrome 打开");
       try {
+        if (window._previewUrl) URL.revokeObjectURL(window._previewUrl);
         const url = URL.createObjectURL(file);
+        window._previewUrl = url;
         const img = new Image();
         await new Promise((resolve, reject) => { img.onload = resolve; img.onerror = reject; img.src = url; });
         $("#qrPreview").innerHTML = `<img class="qr-preview" src="${url}" alt="二维码预览" />`;
@@ -2681,7 +3551,9 @@ select { font-family: inherit; cursor: pointer; }
       const file = $("#stegFile").files[0];
       if (!file) return toast("请先选择图片");
       try {
+        if (window._previewUrl) URL.revokeObjectURL(window._previewUrl);
         const url = URL.createObjectURL(file);
+        window._previewUrl = url;
         const img = new Image();
         await new Promise((resolve, reject) => { img.onload = resolve; img.onerror = reject; img.src = url; });
         $("#stegPreview").innerHTML = `<img class="img-preview" src="${url}" alt="待分析图片" />`;
@@ -2887,6 +3759,20 @@ select { font-family: inherit; cursor: pointer; }
     }
   });
 
+  /* XOR 爆破结果：点击行应用该密钥 */
+  document.addEventListener("click", e => {
+    const row = e.target.closest("#xorBrute [data-brute-key]");
+    if (!row) return;
+    try {
+      const k = parseInt(row.dataset.bruteKey, 10);
+      const data = readXorInput();
+      setText("xor-output", formatXorOutput(xorBytes(data, new Uint8Array([k]))));
+      $("#xor-key").value = k.toString(16).padStart(2, "0");
+      $("#xor-keymode").value = "hex";
+      toast("已应用密钥 0x" + k.toString(16).padStart(2, "0"));
+    } catch (err) { toast(err.message); }
+  });
+
   /* 子标签切换（Base32/58、SM 系列） */
   document.addEventListener("click", e => {
     const tab = e.target.closest(".sub-tab");
@@ -2917,8 +3803,13 @@ select { font-family: inherit; cursor: pointer; }
     });
   });
 
-  /* 凯撒滑块实时显示数值 */
-  $("#caesar-shift").addEventListener("input", e => { $("#shiftValue").textContent = e.target.value; });
+  /* 凯撒滑块：实时数值 + 实时预览（按最近一次加密/解密方向） */
+  $("#caesar-shift").addEventListener("input", e => {
+    const shift = parseInt(e.target.value, 10);
+    $("#shiftValue").textContent = e.target.value;
+    const v = getText("caesar-input");
+    if (v) setText("caesar-output", caesarTransform(v, caesarDecodeMode ? -shift : shift));
+  });
 
   /* 密码强度实时检测 */
   $("#pw-input").addEventListener("input", e => {
@@ -3402,6 +4293,168 @@ select { font-family: inherit; cursor: pointer; }
     return { ranked, bestN, ic: ic(bestN) };
   }
 
+  /* ---------- XOR 异或分析 ---------- */
+  function xorBytes(bytes, key) {
+    const out = new Uint8Array(bytes.length);
+    for (let i = 0; i < bytes.length; i++) out[i] = bytes[i] ^ key[i % key.length];
+    return out;
+  }
+  function printableScore(bytes) {
+    if (!bytes.length) return -1;
+    let good = 0, bad = 0;
+    for (const b of bytes) {
+      if (b === 9 || b === 10 || b === 13 || (b >= 32 && b <= 126)) good++;
+      else bad++;
+    }
+    return (good - bad * 2) / bytes.length;
+  }
+  function readXorInput() {
+    const raw = getText("xor-input");
+    if (!raw) throw new Error("请先输入内容");
+    if ($("#xor-inputfmt").value === "hex") return hexToBytes(raw);
+    return new TextEncoder().encode(raw);
+  }
+  function readXorKey() {
+    const raw = getText("xor-key").trim();
+    if (!raw) throw new Error("请先输入密钥");
+    if ($("#xor-keymode").value === "hex") {
+      const clean = raw.replace(/^0x/i, "").replace(/[\s:]/g, "");
+      if (!/^[0-9a-f]{1,2}$/i.test(clean)) throw new Error("单字节密钥需为 1–2 位十六进制");
+      return new Uint8Array([parseInt(clean, 16)]);
+    }
+    return new TextEncoder().encode(raw);
+  }
+  function formatXorOutput(bytes) {
+    return $("#xor-outfmt").value === "hex" ? bytesToHex(bytes) : new TextDecoder().decode(bytes);
+  }
+
+  /* ---------- 编码链自动解码 ---------- */
+  function isReadableText(s) {
+    if (!s || !s.trim()) return false;
+    const chars = Array.from(String(s));
+    let good = 0;
+    for (const ch of chars) {
+      const c = ch.codePointAt(0);
+      if (c === 9 || c === 10 || c === 13 || (c >= 32 && c <= 126) || c >= 0x3400) good++;
+    }
+    return good / chars.length >= 0.9;
+  }
+  const CHAIN_DECODERS = [
+    { name: "URL", fn: s => decodeURIComponent(s) },
+    { name: "Hex", fn: s => {
+      const clean = s.replace(/[\s,]/g, "");
+      if (clean.length < 4 || clean.length % 2 || !/^[0-9a-f]+$/i.test(clean)) throw new Error("not hex");
+      return new TextDecoder("utf-8", { fatal: true }).decode(hexToBytes(clean));
+    } },
+    { name: "Base64", fn: s => {
+      const clean = s.replace(/\s/g, "");
+      if (clean.length < 4 || clean.length % 4 || !/^[A-Za-z0-9+/]+={0,2}$/.test(clean)) throw new Error("not base64");
+      return new TextDecoder("utf-8", { fatal: true }).decode(b64ToBuf(clean));
+    } },
+    { name: "Base32", fn: s => {
+      if (s.length % 8 || !/^[A-Z2-7]+={0,6}$/.test(s)) throw new Error("not base32");
+      return new TextDecoder("utf-8", { fatal: true }).decode(base32Decode(s));
+    } },
+    { name: "Base58", fn: s => {
+      if (!/^[1-9A-HJ-NP-Za-km-z]+$/.test(s)) throw new Error("not base58");
+      return new TextDecoder("utf-8", { fatal: true }).decode(base58Decode(s));
+    } },
+    { name: "ASCII 数字", fn: s => {
+      if (!/^[\d\s,]+$/.test(s)) throw new Error("not ascii codes");
+      const nums = s.split(/[\s,]+/).filter(Boolean).map(Number);
+      if (!nums.length || nums.some(n => !Number.isInteger(n) || n < 32 || n > 126)) throw new Error("not ascii codes");
+      return nums.map(n => String.fromCharCode(n)).join("");
+    } }
+  ];
+  function autoDecodeChain(input, maxSteps) {
+    let cur = input.trim();
+    const steps = [];
+    for (let i = 0; i < maxSteps; i++) {
+      let best = null;
+      for (const d of CHAIN_DECODERS) {
+        try {
+          const out = d.fn(cur);
+          if (out && out !== cur && isReadableText(out) && (!best || out.length < best.out.length)) {
+            best = { name: d.name, out };
+          }
+        } catch (e) { /* 当前层不是该编码，继续尝试下一种 */ }
+      }
+      if (!best) break;
+      steps.push({ from: cur, name: best.name, to: best.out });
+      cur = best.out;
+    }
+    return { steps, final: cur };
+  }
+
+  /* ---------- 摩斯音频 ---------- */
+  let morseCtx = null, morsePlaying = false, morseStop = false;
+  function morseWait(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
+  function morseBeep(ctx, freq, dur) {
+    const t = ctx.currentTime;
+    const osc = ctx.createOscillator(), gain = ctx.createGain();
+    osc.type = "sine"; osc.frequency.setValueAtTime(freq, t);
+    gain.gain.setValueAtTime(0, t);
+    gain.gain.linearRampToValueAtTime(0.16, t + 0.008);
+    gain.gain.setValueAtTime(0.16, t + Math.max(0.01, dur - 0.008));
+    gain.gain.linearRampToValueAtTime(0, t + dur);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(t); osc.stop(t + dur + 0.01);
+  }
+  async function playMorseSignal(text, wpm, freq) {
+    if (morsePlaying) return;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) throw new Error("当前浏览器不支持 Web Audio");
+    const code = morseEncode(text);
+    if (!code) throw new Error("请输入可发报的英文或数字");
+    morseCtx = morseCtx || new AC();
+    if (morseCtx.state === "suspended") await morseCtx.resume();
+    const unit = 1200 / wpm;
+    morsePlaying = true; morseStop = false;
+    const status = $("#maStatus");
+    status.textContent = "正在发报：" + code;
+    try {
+      for (const token of code.split(" ")) {
+        if (morseStop) break;
+        if (token === "/") { await morseWait(unit * 7); continue; }
+        for (const sym of token) {
+          if (morseStop) break;
+          const dur = unit * (sym === "-" ? 3 : 1);
+          morseBeep(morseCtx, freq, dur);
+          await morseWait(dur + unit);
+        }
+        if (!morseStop) await morseWait(unit * 2);
+      }
+      status.textContent = morseStop ? "已停止" : "✓ 发报完成：" + code;
+    } finally { morsePlaying = false; }
+  }
+
+  /* ---------- RSA 混合加密 ---------- */
+  async function hybridEncrypt(text) {
+    if (!rsaKeys) throw new Error("请先生成 RSA 密钥对");
+    const aesKey = await crypto.subtle.generateKey({ name: "AES-GCM", length: 256 }, true, ["encrypt", "decrypt"]);
+    const raw = new Uint8Array(await crypto.subtle.exportKey("raw", aesKey));
+    const wrapped = new Uint8Array(await crypto.subtle.encrypt({ name: "RSA-OAEP" }, rsaKeys.publicKey, raw));
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const cipher = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, aesKey, new TextEncoder().encode(text)));
+    const packed = new Uint8Array(2 + wrapped.length + iv.length + cipher.length);
+    new DataView(packed.buffer).setUint16(0, wrapped.length, true);
+    packed.set(wrapped, 2); packed.set(iv, 2 + wrapped.length); packed.set(cipher, 2 + wrapped.length + iv.length);
+    return bufToB64(packed.buffer);
+  }
+  async function hybridDecrypt(packedB64) {
+    if (!rsaKeys) throw new Error("请先生成 RSA 密钥对");
+    const raw = new Uint8Array(b64ToBuf(packedB64));
+    const len = raw.length >= 2 ? new DataView(raw.buffer, raw.byteOffset, raw.byteLength).getUint16(0, true) : 0;
+    if (len < 32 || raw.length < 2 + len + 28) throw new Error("混合密文格式无效");
+    const wrapped = raw.slice(2, 2 + len);
+    const iv = raw.slice(2 + len, 2 + len + 12);
+    const cipher = raw.slice(2 + len + 12);
+    const aesRaw = await crypto.subtle.decrypt({ name: "RSA-OAEP" }, rsaKeys.privateKey, wrapped);
+    const aesKey = await crypto.subtle.importKey("raw", aesRaw, "AES-GCM", false, ["decrypt"]);
+    const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, aesKey, cipher);
+    return new TextDecoder().decode(plain);
+  }
+
   /* ---------- 哈希自动识别 ---------- */
   function detectHash(raw) {
     const s = raw.trim();
@@ -3583,7 +4636,68 @@ select { font-family: inherit; cursor: pointer; }
       title: "国密签名算法", clue: "SM2",
       desc: "国密 SM 系列中，用于数字签名与密钥交换的是哪个算法？填编号。",
       answer: ["SM2", "sm2"],
-      hints: ["SM3 是杂凑，SM4 是分组加密。", "它基于椭圆曲线公钥密码。", "国密 SM 系列面板有子标签说明。"] }
+      hints: ["SM3 是杂凑，SM4 是分组加密。", "它基于椭圆曲线公钥密码。", "国密 SM 系列面板有子标签说明。"] },
+    // —— 新增：异或 / 编码链 / 时序 ——
+    { id: "xor-1", level: 1, cat: "古典密码", points: 10, tool: "xor",
+      title: "异或还原", clue: "Idmmn （密钥 0x01）",
+      desc: "每个字节都与 0x01 做了异或，用同一个密钥再算一次即可还原。",
+      answer: ["Hello"],
+      hints: ["异或是自反运算：加密和解密用同一把密钥。", "I 与 0x01 异或得到 H。", "用 XOR 工具，密钥填 01，输出选「文本」。"] },
+    { id: "xor-2", level: 2, cat: "古典密码", points: 20, tool: "xor",
+      title: "大小写开关", clue: "0x61 ⊕ 0x41 = ?",
+      desc: "小写字母的 ASCII 码与大写字母相差一个比特，结果是什么小写字母？",
+      answer: ["a"],
+      hints: ["0x41 是大写 A，0x61 是小写 a。", "两者只在第 5 位不同。", "填结果对应的小写字母。"] },
+    { id: "chain-1", level: 2, cat: "编码", points: 20, tool: "chain",
+      title: "套娃编码", clue: "CTF%2520Lab",
+      desc: "这段字符串被 URL 编码了两层，最终明文是什么？",
+      answer: ["CTF Lab", "CTFLab"],
+      hints: ["%25 解码后是字符 %。", "第一层解码得到 CTF%20Lab。", "编码链自动解码工具会逐层处理。"] },
+    { id: "vig-1", level: 2, cat: "古典密码", points: 20, tool: "vigenere",
+      title: "关键词移位", clue: "ATTACK （密钥 KEY）",
+      desc: "用维吉尼亚密码加密明文 ATTACK，密钥为 KEY，结果是什么？",
+      answer: ["KXRKGI"],
+      hints: ["A + K = K，T + E = X。", "密钥按 K-E-Y 循环使用。", "维吉尼亚工具加密后区分大小写，答案统一填大写。"] },
+    { id: "rail-2", level: 2, cat: "古典密码", points: 20, tool: "railfence",
+      title: "两栏换位", clue: "HLOOLELWRD （栅栏数 = 2）",
+      desc: "密文由 zigzag 两行按行读出拼成，还原成一个连续英文单词。",
+      answer: ["HelloWorld", "Hello World"],
+      hints: ["奇数位属于第一行，偶数位属于第二行。", "第一行是 HLOOL，第二行是 ELWRD。", "栅栏工具选择「解密」，栏数 2。"] },
+    { id: "ma-1", level: 2, cat: "古典密码", points: 20, tool: "morseaudio",
+      title: "一个点有多长", clue: "20 WPM",
+      desc: "按 PARIS 标准，20 WPM 时摩斯电码的一个「点」持续多少毫秒？只填数字。",
+      answer: ["60", "60ms", "60毫秒"],
+      hints: ["单位时长 = 1200 ÷ WPM。", "划的长度是点的 3 倍。", "摩斯音频面板下方有公式说明。"] },
+    { id: "sm3-1", level: 2, cat: "哈希", points: 20, tool: "sm",
+      title: "国密摘要长度", clue: "GB/T 32905-2016",
+      desc: "SM3 密码杂凑算法输出的摘要长度是多少位？只填数字。",
+      answer: ["256"],
+      hints: ["它与 SHA-256 的输出长度相同。", "32 字节 = ? 位。", "SM3 面板的「计算 SM3」结果可直接数字符长度。"] },
+    { id: "sha1-1", level: 2, cat: "哈希", points: 20, tool: "hashdetect",
+      title: "四十位摘要", clue: "da39a3ee5e6b4b0d3255bfef95601890afd80709",
+      desc: "这是空字符串的摘要，40 个十六进制字符最可能对应哪种算法？",
+      answer: ["SHA-1", "SHA1", "sha1"],
+      hints: ["40 × 4 = 160 位。", "MD5 是 32 位十六进制，SHA-256 是 64 位。", "哈希自动识别工具会给出候选算法。"] },
+    { id: "b58-2", level: 1, cat: "编码", points: 10, tool: "base32",
+      title: "Base58 的禁字符", clue: "0 / O / I / l",
+      desc: "Base58 为了避免人工抄写混淆，是否使用数字 0？只填「是」或「否」。",
+      answer: ["否", "不使用"],
+      hints: ["它去掉了 0、O、I、l 四个字符。", "还去掉了 + 和 /。", "Base58 面板下方的说明有完整列表。"] },
+    { id: "aes-2", level: 3, cat: "对称加密", points: 30, tool: "symmetric",
+      title: "GCM 的 IV 长度", clue: "AES-256-GCM",
+      desc: "本工具中 AES-GCM 使用的随机 IV 长度是多少字节？只填数字。",
+      answer: ["12", "12字节", "12 byte"],
+      hints: ["它比盐（16 字节）短。", "密文封装格式为盐 16B + IV ?B + 密文。", "对称加密面板的密文格式说明可直接找到。"] },
+    { id: "zw-2", level: 3, cat: "取证", points: 30, tool: "zerowidth",
+      title: "不可见的连接件", clue: "U+200D",
+      desc: "这个零宽字符的中文通用名称是什么？填四个字。",
+      answer: ["零宽连字", "零宽度连字"],
+      hints: ["U+200B 是零宽空格，U+200C 是零宽不连字。", "它常用于把 emoji 组合成一个新字形。", "零宽字符检测工具会在可视化区标出名称。"] },
+    { id: "pqc-2", level: 3, cat: "前沿", points: 30, tool: "asymmetric",
+      title: "后量子签名标准", clue: "FIPS 204",
+      desc: "NIST 的 FIPS 204 对应哪个后量子数字签名算法？填英文名称。",
+      answer: ["ML-DSA", "MLDSA", "Dilithium"],
+      hints: ["FIPS 203 是 ML-KEM。", "它原名叫 CRYSTALS-Dilithium。", "非对称面板的算法速览表中有标注。"] }
   ];
 
   const LEVEL_NAME = { 1: "入门", 2: "进阶", 3: "挑战" };
@@ -3677,7 +4791,7 @@ select { font-family: inherit; cursor: pointer; }
         const prev = state.done[c.id] || 0;
         if (gain > prev) { state.done[c.id] = gain; save(STORE.practice, state); }
         fb.className = "prac-feedback good";
-        fb.innerHTML = `✓ 通关！本题获得 <b>${gain}</b> 分${pracHints ? `（用了 ${pracHints} 条提示，扣 ${pracHints * 3} 分）` : ""}。${c.tool ? ` 想动手验证？去左侧「${TOOL_LABEL[c.tool] || "工具箱"}」试试。` : ""}<br><button class="prac-nav-btn" id="pracNext" style="margin-top:10px">下一题 →</button>`;
+        fb.innerHTML = `✓ 通关！本题获得 <b>${gain}</b> 分${pracHints ? `（用了 ${pracHints} 条提示，扣 ${pracHints * 3} 分）` : ""}。${c.tool ? ` 想动手验证？去左侧「${toolLabel(c.tool)}」试试。` : ""}<br><button class="prac-nav-btn" id="pracNext" style="margin-top:10px">下一题 →</button>`;
         renderPractice();
         $("#pracNext").addEventListener("click", nextChallenge);
       } else {
@@ -3692,6 +4806,10 @@ select { font-family: inherit; cursor: pointer; }
     base64: "Base64 编解码", caesar: "凯撒密码", morse: "摩斯密码", hex: "Hex 十六进制",
     url: "URL 编码", ascii: "ASCII 转换", hash: "哈希计算", symmetric: "对称加密 AES",
     asymmetric: "非对称加密 RSA", hexview: "010 十六进制查看器", railfence: "栅栏密码", quiz: "CTF 小测验"
+  };
+  const toolLabel = id => {
+    const btn = $("#toolList .tool-item[data-tool=\"" + id + "\"]");
+    return (btn && btn.querySelector(".tool-label") && btn.querySelector(".tool-label").textContent) || TOOL_LABEL[id] || "工具箱";
   };
   function closeChallenge() {
     pracCurrent = null;
@@ -3730,7 +4848,8 @@ select { font-family: inherit; cursor: pointer; }
         { id: "base64", name: "Base64" }, { id: "base32", name: "Base32/58" },
         { id: "hex", name: "Hex" }, { id: "url", name: "URL" },
         { id: "ascii", name: "ASCII" }, { id: "imgbase64", name: "图片 Base64" },
-        { id: "timestamp", name: "时间戳" }, { id: "encauto", name: "编码识别" }
+        { id: "timestamp", name: "时间戳" }, { id: "encauto", name: "编码识别" },
+        { id: "chain", name: "编码链解码" }
       ]
     },
     {
@@ -3739,7 +4858,8 @@ select { font-family: inherit; cursor: pointer; }
       points: ["替换密码 vs 换位密码", "密钥空间与爆破", "多表替换与 Kasiski 分析"],
       tools: [
         { id: "caesar", name: "凯撒" }, { id: "vigenere", name: "维吉尼亚" },
-        { id: "morse", name: "摩斯" }, { id: "railfence", name: "栅栏" }
+        { id: "morse", name: "摩斯" }, { id: "railfence", name: "栅栏" },
+        { id: "xor", name: "XOR 异或" }, { id: "morseaudio", name: "摩斯音频" }
       ]
     },
     {
@@ -3772,8 +4892,8 @@ select { font-family: inherit; cursor: pointer; }
   ];
 
   const KM_PATH = [
-    { no: "STEP 01", title: "数据表示", desc: "Base64 / Hex / ASCII / URL", tool: "base64" },
-    { no: "STEP 02", title: "古典替换", desc: "凯撒、维吉尼亚与频率分析", tool: "caesar" },
+    { no: "STEP 01", title: "数据表示", desc: "Base64 / Hex / ASCII / 编码链", tool: "base64" },
+    { no: "STEP 02", title: "古典替换", desc: "凯撒、维吉尼亚、XOR 与频率分析", tool: "caesar" },
     { no: "STEP 03", title: "现代加密", desc: "AES-GCM、RSA 与国密 SM", tool: "symmetric" },
     { no: "STEP 04", title: "摘要校验", desc: "SHA / MD5 / SM3 与文件完整性", tool: "hash" },
     { no: "STEP 05", title: "取证实战", desc: "文件头、隐写、伪加密、零宽", tool: "hexview" },
@@ -3830,7 +4950,7 @@ select { font-family: inherit; cursor: pointer; }
       <circle cx="${cx}" cy="${cy}" r="${rootR - 10}" fill="none" stroke="#00e5b0" stroke-opacity=".25" stroke-dasharray="4 5" />
       <text x="${cx}" y="${cy - 8}" text-anchor="middle" font-size="20" font-weight="800" fill="#00e5b0">密码学</text>
       <text x="${cx}" y="${cy + 14}" text-anchor="middle" font-size="11" fill="#8a9bb5" font-family="monospace">KNOWLEDGE MAP</text>
-      <text x="${cx}" y="${cy + 32}" text-anchor="middle" font-size="10" fill="#5d708c">5 域 · 25 工具</text>
+      <text x="${cx}" y="${cy + 32}" text-anchor="middle" font-size="10" fill="#5d708c">${KM_DOMAINS.length} 域 · ${allTools.length} 工具</text>
     </g>`;
     $("#kmSvg").innerHTML = links + root + nodes;
 
@@ -4017,6 +5137,66 @@ select { font-family: inherit; cursor: pointer; }
       options: ["大整数分解难题", "椭圆曲线离散对数（ECC）", "格密码（Lattice）", "置换与代换网络"],
       answer: 1,
       explain: "SM2 是基于椭圆曲线公钥密码的数字签名与密钥交换算法；SM3 为杂凑、SM4 为分组密码，三者共同构成国密基础算法体系。"
+    },
+    {
+      q: "异或运算满足 A ⊕ B ⊕ B = ?",
+      options: ["0", "A", "B", "2B"],
+      answer: 1,
+      explain: "异或具有自反性：同一数据连续与同一密钥异或两次即可还原，因此加密和解密使用完全相同的操作。"
+    },
+    {
+      q: "在 AES-GCM 中，同一密钥下重复使用同一个 IV 会导致什么？",
+      options: ["没有任何影响", "仅影响解密速度", "严重破坏安全性，可能泄露明文关系", "自动延长认证标签"],
+      answer: 2,
+      explain: "GCM 是基于计数器的模式，IV（nonce）必须唯一。复用 nonce 会让相同密钥流被重复使用，攻击者可据此推导明文关系。"
+    },
+    {
+      q: "Base64 字符串末尾的等号「=」表示什么？",
+      options: ["加密强度标记", "填充字节，使长度凑成 4 的倍数", "字符串已损坏", "版本编号"],
+      answer: 1,
+      explain: "Base64 每 4 个字符编码 3 个字节；当原始字节数不是 3 的倍数时，用一个或两个 = 补齐，解码时会被丢弃。"
+    },
+    {
+      q: "RSA 混合加密的主要目的是什么？",
+      options: ["让 RSA 加密任意长文件而不分组", "用 RSA 封装 AES 密钥，兼顾密钥分发与加密效率", "替代哈希做完整性校验", "让公钥可以公开"],
+      answer: 1,
+      explain: "非对称加密速度慢且有长度上限；混合加密用 RSA 传递一次性 AES 密钥，再用 AES-GCM 高效加密正文，是 TLS 等协议的标准做法。"
+    },
+    {
+      q: "LSB 隐写检测中，卡方检验的 p 值说明什么？",
+      options: ["p 值越大越可疑", "p 值越小越可疑", "p 值恒为 1", "p 值与隐写无关"],
+      answer: 1,
+      explain: "p 值表示观测到的分布偏离随机分布的概率。p 值很小说明最低位分布异常规则，存在隐写的可能性更高。"
+    },
+    {
+      q: "12 字节的 GCM IV 等于多少 bit？",
+      options: ["64 bit", "96 bit", "128 bit", "256 bit"],
+      answer: 1,
+      explain: "1 字节 = 8 bit，12 × 8 = 96 bit。96 位 IV 是 GCM 推荐长度，可高效生成计数器块。"
+    },
+    {
+      q: "NIST 后量子标准 FIPS 205 对应哪个算法？",
+      options: ["ML-KEM", "ML-DSA", "SLH-DSA", "HQC"],
+      answer: 2,
+      explain: "FIPS 203 是 ML-KEM（密钥建立），FIPS 204 是 ML-DSA（签名），FIPS 205 是基于哈希的 SLH-DSA（SPHINCS+）签名方案。"
+    },
+    {
+      q: "「编码链自动解码」在处理多层套娃编码时，合理的策略是？",
+      options: ["一次性套用所有解码器", "逐层识别，且只接受解码后仍可读的结果", "只解一层就停止", "先解码 Base64 再解码 Hex，顺序固定不变"],
+      answer: 1,
+      explain: "逐层检测并把「解码后是否为可读文本」作为约束，既能处理多层嵌套，也能减少把普通文本误判成编码的情况。"
+    },
+    {
+      q: "按 PARIS 标准，15 WPM 的摩斯电码一个点持续约多少毫秒？",
+      options: ["40 ms", "60 ms", "80 ms", "120 ms"],
+      answer: 2,
+      explain: "单位时长 = 1200 ÷ WPM，15 WPM 对应 80 ms；划为 3 个单位即 240 ms。"
+    },
+    {
+      q: "对单字节 XOR 密文进行爆破时，通常用什么指标筛选候选明文？",
+      options: ["密文长度是否为偶数", "可打印字符占比与常见英文字符频率", "首字母是否大写", "文件扩展名"],
+      answer: 1,
+      explain: "只有 256 种密钥，逐个异或后统计可打印 ASCII 与常用字符（空格、e、t 等）的比例，最像自然语言的候选通常就是明文。"
     }
   ];
 
@@ -4076,7 +5256,10 @@ select { font-family: inherit; cursor: pointer; }
       $("#quizBox").hidden = true;
       const box = $("#quizResult");
       box.hidden = false;
-      let comment = score === QUIZ.length ? "满分！你已掌握密码学入门知识。" : score >= 3 ? "不错，继续加油！" : "再接再厉，多试试工具箱里的功能吧。";
+      const rate = score / QUIZ.length;
+      let comment = rate === 1 ? "满分！你已掌握密码学入门知识。" :
+        rate >= .8 ? "优秀！核心概念已经很扎实。" :
+        rate >= .6 ? "不错，继续加油！" : "再接再厉，多试试工具箱里的功能吧。";
       box.innerHTML = `<h3>${score} / ${QUIZ.length}</h3><p>${comment}</p><p style="margin-top:14px"><button class="btn primary" data-action="quiz-restart">再测一次</button></p>`;
     }
   });
@@ -4106,13 +5289,27 @@ select { font-family: inherit; cursor: pointer; }
     const migrated = used.map(u => TOOL_ID_MAP[u] || u).filter((v, i, a) => a.indexOf(v) === i);
     if (migrated.length !== used.length || migrated.some((v, i) => v !== used[i])) save(STORE.used, migrated);
 
+    const toolCount = $$(".tool-item").length;
+    setText("sideCount", String(toolCount));
+    $("#heroTools").dataset.count = String(toolCount);
+    setText("featurePractice", String(PRACTICE.length));
+    setText("featureQuiz", String(QUIZ.length));
+    setText("kmOverview", toolCount + " 工具 / " + QUIZ.length + " 测验 / " + PRACTICE.length + " 关卡");
+    KM_PATH[5].desc = PRACTICE.length + " 关练习与 " + QUIZ.length + " 题测验";
+
+    setTheme(load(STORE.theme, "dark") === "light" ? "light" : "dark");
+    applyToolFilter("");
+    VAULT.auto = load(VAULT.settingsKey, { auto: true }).auto !== false;
+    const autoBox = $("#vaultAuto");
+    if (autoBox) autoBox.checked = VAULT.auto;
+    installVaultSaveButtons();
     renderHistory();
     renderProgress();
     renderPractice();
     renderKnowledge();
+    renderVault();
+    vaultSyncFromServer().then(renderVault);
     animateCounters();
-    // 预填一些结果方便演示
-    setText("b64-output", "");
   }
   init();
 })();
